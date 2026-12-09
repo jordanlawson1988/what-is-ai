@@ -1,4 +1,4 @@
-# What is Artificial Intelligence? 101
+# What is Artificial Intelligence?
 
 An interactive, single-page guide that teaches how AI and large language models work, from one neuron to agent harnesses, in the visual style of a 3Blue1Brown lecture. Author: Jordan Lawson. The goal is a page he can share with anyone, that is accurate enough to hold up in a classroom, and that will be published on GitHub.
 
