@@ -2,7 +2,7 @@
 
 An interactive, single-page guide to how AI and large language models work, starting from one artificial neuron and ending with the tools and harnesses that put models to work. Every idea has a 3D figure you can rotate and play with, and most of the figures run the real calculation in your browser: a small network trains, a tokenizer learns its merges, a gradient vanishes layer by layer.
 
-Open `index.html` in any browser. It is one self-contained file with no install and no server.
+**Read it at [what-is-ai-theta.vercel.app](https://what-is-ai-theta.vercel.app/).** You can also open `index.html` in any browser: it is one self-contained file with no install and no server.
 
 ## What it covers
 
@@ -49,7 +49,7 @@ The page is built from small files in `src/` that are joined in the order given 
 
 ## Accuracy
 
-The technical content was checked in December 2026 against textbooks and the original papers, and sources are linked where each claim appears. `docs/FACT-CHECK.md` lists what was corrected and what has not yet been verified. If you find an error, please open an issue with a source.
+The technical content was checked in December 2026 against textbooks and the original papers, and sources are linked where each claim appears. `docs/FACT-CHECK.md` lists what was corrected and what has not yet been verified. If you find an error, please [open an issue](https://github.com/jordanlawson1988/what-is-ai/issues/new) with a source.
 
 ## Publishing
 
@@ -61,5 +61,9 @@ Created and directed by Jordan Lawson. Built with Claude, which wrote the code a
 
 ## License
 
-Not yet chosen. Until a license is added, all rights are reserved.
-# what-is-ai
+Copyright 2026 Jordan Lawson.
+
+- **Code** is under the [MIT License](LICENSE). That covers the build script, the 3D engine, the code that draws the figures, and the tests.
+- **Text and figures** are under [Creative Commons Attribution 4.0 International](LICENSE-CONTENT) (CC BY 4.0). That covers the teaching text, the figures as they appear on the page, and the images in `public/`. You may share and adapt them, including commercially, if you credit Jordan Lawson and link to this page.
+
+The fonts are loaded from Google Fonts under their own licenses and are not part of this repository.

@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "description": "An interactive, single-page guide to how AI and large language models work, with 3D figures.",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
     "check": "node build.mjs --check",
     "test": "node build.mjs --check && node tests/smoke.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "serve": "npx --yes serve -l 4173 ."
   },
   "devDependencies": {
