@@ -1,4 +1,4 @@
-# What is Artificial Intelligence? 101
+# What is Artificial Intelligence?
 
 An interactive, single-page guide to how AI and large language models work, starting from one artificial neuron and ending with the tools and harnesses that put models to work. Every idea has a 3D figure you can rotate and play with, and most of the figures run the real calculation in your browser: a small network trains, a tokenizer learns its merges, a gradient vanishes layer by layer.
 
