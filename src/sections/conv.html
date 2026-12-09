@@ -1,0 +1,53 @@
+<section class="sec" id="conv">
+  <h2>Convolutional networks (how machines learned to see)</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">A convolutional network slides small pattern detectors across an image. The same detector checks every position, and stacking layers of detectors builds up from edges to textures to whole objects.</p>
+<figure class="fig">
+  <canvas id="cv-conv" tabindex="0" role="img" aria-label="A small image drawn as a 3D landscape, where height is brightness. Buttons apply different kernels and the landscape changes to show where each one responds."></canvas>
+  <div class="ctl" role="group" aria-label="Kernel to apply"><button class="btn" type="button" data-k="id" aria-pressed="true">The image</button><button class="btn" type="button" data-k="sx" aria-pressed="false">Vertical edges</button><button class="btn" type="button" data-k="sy" aria-pressed="false">Horizontal edges</button><button class="btn" type="button" data-k="bl" aria-pressed="false">Blur</button></div>
+  <div class="status" id="conv-status" aria-live="polite"></div>
+  <figcaption>A 24 by 24 image of a disc and a bar, drawn so that height is brightness. The edge kernels are the standard Sobel filters. In a trained network the kernels are not designed by hand like these. They are learned.</figcaption>
+</figure>
+  <p>Press each button. An edge detector responds only where brightness changes and gives zero across flat areas. The landscape you see afterward is called a feature map: a new image that records where the pattern was found.</p>
+  <p>The detectors in this figure were worked out by hand in 1968. In a convolutional network nobody designs them. Each detector is a small grid of weights, and training sets those weights with the gradient descent and backpropagation of the last two chapters. A trained network ends up holding thousands of detectors that no person chose.</p>
+  <p>In 2012 a convolutional network called AlexNet, trained on two graphics cards, won the ImageNet contest with an error rate of 15.3 percent against 26.2 percent for the runner-up. That result, which appears on <a href="#history">the timeline</a>, turned the field toward deep learning. Language models use a different design, the Transformer of chapter 8, and are trained the same way.</p>
+  <p class="srcline">Sources: <a href="https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" target="_blank" rel="noopener">Krizhevsky, Sutskever and Hinton, 2012</a>, <a href="https://doi.org/10.1109/5.726791" target="_blank" rel="noopener">LeCun et al., 1998</a>, <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">Goodfellow, Bengio and Courville, chapter 9</a>.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">Kernels, strides and shared weights</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">One step, worked by hand</h3>
+<p>A detector is a small grid of weights called a kernel. Lay it over a patch of the image, multiply each weight by the pixel beneath it, and add up the nine products. Here is the vertical-edge kernel on a patch that is dark on the left and bright on the right.</p>
+<div class="code">kernel          patch of image
+-1   0   1      10   10   100
+-2   0   2      10   10   100
+-1   0   1      10   10   100</div>
+<div class="eq">(−10 + 100) + (−20 + 200) + (−10 + 100) = <span class="co">360</span></div>
+<p>On a patch where all nine pixels are equal, the positive and negative weights cancel and the answer is 0. Slide the kernel across the whole image one pixel at a time and the answers form the feature map.</p>
+<p>One technical note. The operation that software libraries run is cross-correlation, which is convolution without flipping the kernel first. Because the kernel is learned, the flip changes nothing, and the field calls both convolution.</p>
+<h3 class="sub2">The algebra</h3>
+<p>Take an input <var>W</var> pixels wide, a kernel <var>K</var> wide, padding of <var>P</var> pixels on each side and a stride of <var>S</var> pixels per step. The output width is:</p>
+<div class="eq">output width = (<var>W</var> − <var>K</var> + 2<var>P</var>) / <var>S</var> + 1</div>
+<p>A 5-pixel input with a 3-pixel kernel, no padding and a stride of 1 gives 3. Padding of 1 keeps it at 5.</p>
+<p>The saving comes from reusing one kernel everywhere. A layer that turns 3 colour channels into 64 feature maps with 3 by 3 kernels has 3 × 3 × 3 × 64 = 1,728 <span class="cw">weights</span> and 64 biases, whether the image is 32 pixels wide or 3,000. A fully connected layer looking at a 224 by 224 colour image would need 150,528 weights for every single neuron.</p>
+<p>Stacking layers widens the view. Each output of one 3 by 3 layer depends on a 3 by 3 patch. Stack two and each output depends on 5 by 5 pixels of the original image, and three reach 7 by 7. Between groups of layers the maps are shrunk, by pooling, which keeps the largest value in each small block, or by strides of 2. Later layers therefore work on smaller maps that each summarize a larger area.</p>
+<h3 class="sub2">Five networks that mark the progress</h3>
+<div class="tblwrap"><table class="facts"><tr><th>Network</th><th>Year</th><th>What it added</th></tr><tr><td>LeNet-5</td><td>1998</td><td>Read handwritten digits with about 60,000 weights.</td></tr><tr><td>AlexNet</td><td>2012</td><td>Eight layers and 60 million weights, trained on two graphics cards.</td></tr><tr><td>VGG</td><td>2014</td><td>16 to 19 layers built only from 3 by 3 kernels.</td></tr><tr><td>ResNet</td><td>2015</td><td>152 layers, made trainable by shortcut connections that skip past layers.</td></tr><tr><td>Vision Transformer</td><td>2020</td><td>No convolutions at all: a Transformer run over 16 by 16 pixel patches.</td></tr></table></div>
+<p class="srcline">Sources: <a href="https://arxiv.org/abs/1409.1556" target="_blank" rel="noopener">Simonyan and Zisserman, 2014</a>, <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">He et al., 2015</a>, <a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener">Dosovitskiy et al., 2020</a>.</p>
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">What the layers learn, and the challenge from Transformers</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">What the layers learn</h3>
+<p><a href="https://arxiv.org/abs/1311.2901" target="_blank" rel="noopener">Zeiler and Fergus, 2014</a> projected the activity of each layer of a trained network back onto the image. Low layers responded to edges and colours, middle layers to textures and parts, and high layers to patterns at the scale of whole objects. Later work treats this as a tendency and not a strict ladder.</p>
+<h3 class="sub2">What can be proven</h3>
+<p>A convolution with a stride of 1 is translation-equivariant: shift the input by some pixels and the feature map shifts by the same amount. That follows from the arithmetic and needs no training. Recognizing an object wherever it sits is a stronger property, called invariance, and strides and pooling provide it only approximately.</p>
+<p>The Vision Transformer dropped the built-in assumptions altogether. It cuts an image into patches and lets attention relate them. Trained on ImageNet alone it does worse than a ResNet. Pre-trained on hundreds of millions of images it does better. The lesson researchers drew is that built-in structure helps most when data is scarce.</p>
+<h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Are convolutional networks obsolete?</dt><dd>Vision Transformers scale better with data and share one design with language models (<a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener">Dosovitskiy et al., 2020</a>). Against that, <a href="https://arxiv.org/abs/2201.03545" target="_blank" rel="noopener">ConvNeXt, 2022</a> showed a modernized convolutional design matching them, and <a href="https://arxiv.org/abs/2310.16764" target="_blank" rel="noopener">Smith et al., 2023</a> matched them at equal compute. Convolutional networks remain standard where speed and small size matter, such as real-time detection on phones and medical imaging.</dd><dt>Does a convolutional network really not care where an object sits?</dt><dd>The textbook answer is yes. <a href="https://arxiv.org/abs/1805.12177" target="_blank" rel="noopener">Azulay and Weiss, 2019</a> showed that moving an image by a single pixel can change a modern network’s answer, because strides throw away position information unevenly. <a href="https://arxiv.org/abs/1904.11486" target="_blank" rel="noopener">Zhang, 2019</a> showed that blurring before each shrinking step repairs much of the damage.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+

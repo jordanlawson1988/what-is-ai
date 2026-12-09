@@ -1,0 +1,50 @@
+<section class="sec" id="retrieval">
+  <h2>Retrieval (giving a model something to read)</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">A model answering from its weights alone is taking a closed-book exam. Retrieval makes the exam open-book: the system finds relevant text first and places it in the context window, and the model answers with that text in front of it.</p>
+  <p>The full name is retrieval-augmented generation, or RAG. Web search inside a chat product is the same idea with a search engine doing the finding.</p>
+  <p>To find relevant text, every stored passage is turned into a vector, and so is the question. The passages whose vectors point most nearly the same way as the question’s are retrieved. That closeness is measured by cosine similarity, which is 1 for the same direction and 0 for unrelated ones.</p>
+<figure class="fig">
+  <canvas id="cv-rag" tabindex="0" role="img" aria-label="Five bars, one for each stored sentence, showing its cosine similarity to the question typed below. The tallest bar is the sentence that would be retrieved."></canvas>
+  <div class="ctl"><input class="txtin" id="rag-q" type="text" value="how does a model learn from its mistakes" aria-label="Your question"></div>
+  <div class="status" id="rag-status" aria-live="polite"></div>
+  <figcaption>The five stored sentences are about gradient descent, backpropagation, tokenizers, reinforcement learning and the harness. The cosine arithmetic is real, but the vectors here are plain word counts. Real systems use learned embeddings, which also match words that differ in spelling and agree in meaning. Ask the same question in different words and watch the scores change, which is the weakness learned embeddings fix.</figcaption>
+</figure>
+  <p>The starting question shares the word “learn” with the sentence about reinforcement learning, so that sentence wins. The backpropagation sentence, which is the one about mistakes, comes second. Word counts match spelling and miss meaning. Real systems use learned vectors of the kind in chapter 8, which place “error” and “mistake” close together.</p>
+  <p class="srcline">Sources: <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al., 2020</a>, <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener">Karpukhin et al., Dense Passage Retrieval, 2020</a>.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">The pipeline, and cosine similarity by hand</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">The pipeline</h3>
+<ol class="practice">
+<li>Split the documents into chunks, often a few hundred tokens each, with some overlap.</li>
+<li>Turn each chunk into a vector with an embedding model.</li>
+<li>Store the vectors in an index built for fast nearest-neighbor search.</li>
+<li>Turn the question into a vector the same way and fetch the closest chunks. Many systems then re-score that shortlist with a slower, more careful model.</li>
+<li>Place the chosen chunks in the prompt, with an instruction to answer from them and say which chunk each claim came from.</li>
+</ol>
+<p>The system that named the method, from <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al., 2020</a>, searched an index of 21 million Wikipedia passages. Its retriever used two networks, one for questions and one for passages, trained so that matching pairs land close together.</p>
+<h3 class="sub2">Cosine similarity, by hand</h3>
+<div class="eq">cos(<var>a</var>, <var>b</var>) = <span class="frac"><span><var>a</var> · <var>b</var></span><span>|<var>a</var>| |<var>b</var>|</span></span></div>
+<p>Take <var>a</var> = (1, 2, 2) and <var>b</var> = (2, 1, 2). The dot product is 1×2 + 2×1 + 2×2 = 8. Each vector has length √9 = 3. So the cosine is 8 / 9, about <span class="co">0.89</span>, which means the two point nearly the same way.</p>
+<p>Now take <var>c</var> = (2, −1, 0). The dot product with <var>a</var> is 2 − 2 + 0 = 0, so the cosine is <span class="co">0</span>. The two are at right angles and count as unrelated.</p>
+<h3 class="sub2">Searching millions of vectors</h3>
+<p>Comparing a question against every stored vector is too slow at scale. Indexes such as <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener">HNSW</a> and libraries such as <a href="https://arxiv.org/abs/1702.08734" target="_blank" rel="noopener">FAISS</a> find vectors that are almost certainly the nearest ones while checking only a small fraction of the total. The second, slower scoring pass is called reranking (<a href="https://arxiv.org/abs/1901.04085" target="_blank" rel="noopener">Nogueira and Cho, 2019</a>).</p>
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Failure modes, and retrieval against long context</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">Four ways it goes wrong</h3>
+<p>The search misses. If the right passage is never retrieved, the model cannot use it, and it may answer from memory without saying so.</p>
+<p>The model gets distracted. <a href="https://arxiv.org/abs/2302.00093" target="_blank" rel="noopener">Shi et al., 2023</a> showed that adding irrelevant text to a prompt lowers accuracy on problems the model otherwise solves.</p>
+<p>Position matters. <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Liu et al., 2023</a> moved the passage holding the answer through a long context. Accuracy was highest when it sat at the start or the end and lowest in the middle.</p>
+<p>Citations are not proof. <a href="https://arxiv.org/abs/2304.09848" target="_blank" rel="noopener">Liu, Zhang and Liang, 2023</a> audited four AI search engines. Only 51.5 percent of their sentences were fully supported by the sources they cited, and only 74.5 percent of citations supported the sentence they were attached to. A citation marker is text the model writes. Nothing guarantees it matches the source unless a separate check is run.</p>
+<h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Do long context windows make retrieval unnecessary?</dt><dd>Context windows now hold whole books, and <a href="https://arxiv.org/abs/2407.16833" target="_blank" rel="noopener">Li et al., 2024</a> found that handing a model everything often beats retrieving a little. The pushback is cost, since every token in the window is paid for on every question, and the finding that models use long contexts less well than their advertised size suggests (<a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">Hsieh et al., 2024</a>). Current practice combines the two.</dd><dt>Does retrieval stop a model making things up?</dt><dd>It reduces the problem and does not end it. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al., 2020</a> showed retrieval makes answers more factual. The citation audit above shows a model can still state things its sources do not say.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+

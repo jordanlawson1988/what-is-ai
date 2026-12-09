@@ -1,0 +1,117 @@
+// Opens the built page in a real browser at phone and desktop sizes and checks the things
+// that have broken before: script errors, sideways scrolling, dead links, blank figures,
+// and the chapter list, contents menu and page falling out of step with each other.
+//   npm test            (needs: npm install, then npx playwright install chromium)
+//   PAGE_URL=https://... node tests/smoke.mjs    runs the same checks against a deployed copy
+import { chromium } from 'playwright';
+import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const page_url = process.env.PAGE_URL || pathToFileURL(join(root, 'index.html')).href;
+const sizes = [['phone', 390, 844], ['desktop', 1280, 900]];
+const failures = [];
+const fail = (size, msg) => failures.push(`[${size}] ${msg}`);
+
+const browser = await chromium.launch();
+for (const [size, width, height] of sizes) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  // Font and network failures are not page bugs, so only script errors count.
+  page.on('console', (m) => { if (m.type() === 'error' && !/ERR_|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+
+  await page.goto(page_url);
+  await page.waitForTimeout(800);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+
+  // Open every 201 and 301 block so the figures inside them are tested too.
+  await page.click('.levels [data-open="2"]');
+  await page.waitForTimeout(400);
+
+  const facts = await page.evaluate(() => {
+    const ids = (sel) => Array.from(document.querySelectorAll(sel));
+    const chapters = ids('.path li a.t').map((a) => a.getAttribute('href').slice(1));
+    return {
+      deadLinks: ids('a[href^="#"]').map((a) => a.getAttribute('href')).filter((h) => h.length > 1 && !document.getElementById(h.slice(1))),
+      chapters,
+      chaptersInPageOrder: ids('section.sec').map((s) => s.id).filter((id) => chapters.includes(id)),
+      tiersPerChapter: chapters.map((id) => [id, document.querySelectorAll(`#${id} .tiers > .tier`).length]),
+      closedTiers: ids('.tier:not([open])').length,
+    };
+  });
+  if (facts.deadLinks.length) fail(size, `links with no target: ${[...new Set(facts.deadLinks)].join(', ')}`);
+  if (facts.chapters.join() !== facts.chaptersInPageOrder.join()) fail(size, `the path lists chapters as ${facts.chapters.join(' ')} but the page has them as ${facts.chaptersInPageOrder.join(' ')}`);
+  for (const [id, n] of facts.tiersPerChapter) if (id !== 'history' && n !== 2) fail(size, `chapter "${id}" has ${n} depth blocks, expected a 201 and a 301`);
+  if (facts.closedTiers) fail(size, `${facts.closedTiers} depth blocks did not open from the path switch`);
+
+  // The tab title, description and share card agree with the page, and the files the head points at exist.
+  const head = await page.evaluate(() => {
+    const meta = (sel) => (document.querySelector(sel) || { content: '' }).content;
+    const link = (rel) => { const l = document.querySelector(`link[rel="${rel}"]`); return l ? l.getAttribute('href') : ''; };
+    const h1 = document.querySelector('h1');
+    return {
+      title: document.title, h1: h1 ? h1.textContent.trim() : '',
+      description: meta('meta[name="description"]'), ogTitle: meta('meta[property="og:title"]'),
+      ogDescription: meta('meta[property="og:description"]'), ogUrl: meta('meta[property="og:url"]'),
+      ogImage: meta('meta[property="og:image"]'), icon: link('icon'), touchIcon: link('apple-touch-icon'),
+    };
+  });
+  if (head.title !== head.h1) fail(size, `tab title "${head.title}" does not match the page heading "${head.h1}"`);
+  if (head.ogTitle !== head.title) fail(size, `og:title "${head.ogTitle}" does not match the tab title`);
+  if (!head.description) fail(size, 'no meta description');
+  if (head.ogDescription !== head.description) fail(size, 'og:description does not match the meta description');
+  if (!head.icon.startsWith('data:image/png;base64,')) fail(size, 'the favicon is not an inline PNG');
+  if (!/^https:\/\/[^/]+\/$/.test(head.ogUrl)) fail(size, `og:url "${head.ogUrl}" is not an absolute https address ending in /`);
+  if (!head.ogImage.startsWith(head.ogUrl) || !head.ogUrl) fail(size, `og:image "${head.ogImage}" is not under og:url`);
+  for (const served of [head.ogImage.slice(head.ogUrl.length), head.touchIcon.replace(/^\//, ''), 'favicon.ico']) {
+    if (!served || !existsSync(join(root, 'public', served))) fail(size, `the head points at "${served}" but public/ has no such file`);
+  }
+
+  // The contents menu: every route lists something, and every row points at a real element.
+  for (const route of await page.$$eval('#toc [data-r]', (bs) => bs.map((b) => b.dataset.r))) {
+    await page.click(`#toc [data-r="${route}"]`);
+    const rows = await page.$$eval('#toc li a[data-go]', (as) => as.map((a) => a.dataset.go));
+    const missing = await page.evaluate((list) => list.filter((id) => !document.getElementById(id)), rows);
+    if (!rows.length) fail(size, `contents route "${route}" is empty`);
+    if (missing.length) fail(size, `contents route "${route}" points at missing ids: ${missing.join(', ')}`);
+    if (route === 'all') {
+      const menuChapters = await page.$$eval('#toc li', (lis) => lis.filter((li) => li.querySelector('.toc-n')).map((li) => li.dataset.id));
+      if (menuChapters.join() !== facts.chapters.join()) fail(size, `contents menu chapters (${menuChapters.join(' ')}) do not match the path (${facts.chapters.join(' ')})`);
+    }
+  }
+
+  // Every figure draws something, and pressing its buttons does not throw.
+  const canvases = await page.$$eval('canvas', (cs) => cs.map((c) => c.id));
+  for (const id of canvases) {
+    await page.evaluate((i) => document.getElementById(i).scrollIntoView({ block: 'center' }), id);
+    await page.waitForTimeout(250);
+    const drawn = await page.evaluate((i) => {
+      const c = document.getElementById(i);
+      if (!c.width || !c.height) return false;
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      for (let k = 3; k < d.length; k += 4 * 97) if (d[k]) return true;
+      return false;
+    }, id);
+    if (!drawn) fail(size, `figure #${id} is blank`);
+    await page.evaluate((i) => {
+      const fig = document.getElementById(i).closest('figure');
+      if (fig) fig.querySelectorAll('button:not([disabled])').forEach((b) => b.click());
+    }, id);
+  }
+  await page.waitForTimeout(300);
+
+  const [scrollW, innerW] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+  if (scrollW > innerW) fail(size, `page scrolls sideways (${scrollW}px wide in a ${innerW}px window)`);
+  for (const e of errors) fail(size, `script error: ${e}`);
+  console.log(`[${size}] checked ${canvases.length} figures, ${facts.chapters.length} chapters`);
+  await page.close();
+}
+await browser.close();
+
+if (failures.length) {
+  console.error(`\n${failures.length} problem(s):\n` + failures.map((f) => '  ' + f).join('\n'));
+  process.exit(1);
+}
+console.log('smoke test passed');

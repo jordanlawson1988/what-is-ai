@@ -1,0 +1,50 @@
+<section class="sec" id="interp">
+  <h2>Interpretability (looking inside a model)</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">A model’s weights are grown by training and not written by people, so nobody knows in advance what any of them mean. Interpretability is the work of opening a trained network to find which internal patterns stand for which concepts, and how they combine.</p>
+  <p>It resembles neuroscience on a brain where every cell can be recorded and edited. The first surprise was that single neurons rarely stand for single things. A network has more concepts to track than it has neurons, so it gives each concept a direction that mixes many neurons, and lets the directions overlap. This is called superposition.</p>
+<figure class="fig">
+  <canvas id="cv-sup" tabindex="0" role="img" aria-label="Five colored arrows in 3D, one for each feature a tiny network is trying to store in only three dimensions. After training with rarely active features, all five arrows spread out and share the space."></canvas>
+  <div class="ctl"><button class="btn go" type="button" id="sup-train">Train</button><button class="btn" type="button" id="sup-reset">Start over</button></div>
+  <div class="sliders"><label for="sup-s">How rarely each feature is active</label><input id="sup-s" type="range" min="0" max="0.95" step="0.05" value="0.9"><output id="sup-s-o" for="sup-s">0.90</output></div>
+  <div class="status" id="sup-status" aria-live="polite"></div>
+  <figcaption>A real network being trained in your browser. It must squeeze five features through three numbers and rebuild them. Each arrow is the direction it assigns to one feature. As in the paper, feature 1 matters most to the network’s score and feature 5 least. This is the toy model from Elhage et al., 2022.</figcaption>
+</figure>
+  <p>Train with the slider at 0, then start over and train with it near 0.9. When features are always active the network keeps the three most important and drops the other two. When they are rarely active it keeps all five, crowded into three dimensions at angles to one another. Rarely active features seldom collide, so sharing space costs little.</p>
+  <p>Real concepts are like that. Most words, objects and ideas are absent from most sentences. A language model can therefore pack in far more concepts than it has neurons, which is why reading its neurons one at a time tells you little.</p>
+  <p class="srcline">Sources: <a href="https://distill.pub/2020/circuits/zoom-in/" target="_blank" rel="noopener">Olah et al., Zoom In, 2020</a>, <a href="https://arxiv.org/abs/2209.10652" target="_blank" rel="noopener">Elhage et al., Toy Models of Superposition, 2022</a>, <a href="https://darioamodei.com/post/the-urgency-of-interpretability" target="_blank" rel="noopener">Amodei, The Urgency of Interpretability, 2025</a>.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">Features, dictionaries and steering</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">The toy model, written out</h3>
+<p>The network in the figure takes five numbers <var>x</var>, squeezes them into three with a matrix <var class="cw">W</var>, and tries to rebuild all five:</p>
+<div class="eq"><var>h</var> = <var class="cw">W</var><var>x</var>     <var class="co">x′</var> = ReLU( <var class="cw">W</var><sup>T</sup><var>h</var> + <var class="cw">b</var> )</div>
+<div class="eq"><var class="cl">L</var> = Σ <var>I</var><sub><var>i</var></sub> ( <var>x</var><sub><var>i</var></sub> − <var class="co">x′</var><sub><var>i</var></sub> )<sup>2</sup></div>
+<p>Each column of <var class="cw">W</var> is one arrow in the figure. The importance <var>I</var> falls by 30 percent from each feature to the next, so a mistake on feature 1 costs the most. Each input is zero with the probability set by the slider and is otherwise a random number between 0 and 1.</p>
+<h3 class="sub2">Pulling overlapping features apart</h3>
+<p>To recover the directions inside a real model, researchers train a second network called a sparse autoencoder. It rewrites the model’s internal activity as a much longer list of features and is pushed to use only a few at a time. Each feature that results can then be inspected by finding the texts that switch it on.</p>
+<p><a href="https://transformer-circuits.pub/2023/monosemantic-features" target="_blank" rel="noopener">Bricken et al., 2023</a> did this for a small one-layer model with 512 neurons. <a href="https://transformer-circuits.pub/2024/scaling-monosemanticity/" target="_blank" rel="noopener">Templeton et al., 2024</a> scaled it to Claude 3 Sonnet, a production model, with dictionaries of about 1 million, 4 million and 34 million features. One feature responded to the Golden Gate Bridge. When researchers held it at a high value the model brought the bridge into every answer. <a href="https://arxiv.org/abs/2406.04093" target="_blank" rel="noopener">OpenAI</a> trained a dictionary of 16 million features on GPT-4, and <a href="https://arxiv.org/abs/2408.05147" target="_blank" rel="noopener">Google DeepMind</a> released more than 400 for its open Gemma 2 models.</p>
+<h3 class="sub2">Two older tools</h3>
+<p>A probe is a small classifier trained to read some fact, such as the tense of a sentence, out of a model’s activity. If it succeeds, the information is in there. Probes need controls, because a powerful enough probe can learn the task by itself (<a href="https://arxiv.org/abs/1909.03368" target="_blank" rel="noopener">Hewitt and Liang, 2019</a>).</p>
+<p>Steering goes the other way. Add a chosen direction to the model’s activity while it runs and its behaviour shifts (<a href="https://arxiv.org/abs/2308.10248" target="_blank" rel="noopener">Turner et al., 2023</a>). The Golden Gate experiment is steering with a feature found by a sparse autoencoder.</p>
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Tracing circuits, and what is still contested</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">From features to circuits</h3>
+<p>Knowing which features exist does not say how they work together. In March 2025 Anthropic published a method that follows the influence of one feature on the next through a single prompt and draws the result as a graph. Applied to Claude 3.5 Haiku, it showed the model answering “the capital of the state containing Dallas” in two steps, first activating Texas and then Austin. It showed the model picking a rhyming word before writing the line that ends with it. It also found cases where the reasoning a model wrote out did not match the steps traced inside.</p>
+<p>The authors state the limits plainly. The graphs account for only part of the model’s computation on any prompt, and they do not explain how attention chose where to look.</p>
+<h3 class="sub2">What is established, and what is not</h3>
+<p>Established: many concepts correspond to directions inside a model that can be found and edited, superposition occurs in small models, and dictionary methods yield large numbers of features people can recognize.</p>
+<p>Contested: whether those features are the units the model itself computes with, whether the traced graphs are faithful, and whether any of it yet beats simpler methods on practical safety tasks.</p>
+<p class="srcline">Sources: <a href="https://transformer-circuits.pub/2025/attribution-graphs/methods.html" target="_blank" rel="noopener">Ameisen et al., Circuit Tracing, 2025</a>, <a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html" target="_blank" rel="noopener">Lindsey et al., On the Biology of a Large Language Model, 2025</a>.</p>
+<h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Have we found the model’s real units of thought?</dt><dd>The case for: features found this way can be switched on, and the behaviour changes as predicted (<a href="https://transformer-circuits.pub/2024/scaling-monosemanticity/" target="_blank" rel="noopener">Templeton et al., 2024</a>). The case against: train the dictionary again at a different size and the features split and merge differently, which suggests they depend partly on the tool. The labels on features are also often written by another model and can be wrong.</dd><dt>Is this useful for safety yet?</dt><dd>Dario Amodei has argued that understanding models from the inside is urgent because their abilities are growing faster than our insight into them (<a href="https://darioamodei.com/post/the-urgency-of-interpretability" target="_blank" rel="noopener">The Urgency of Interpretability</a>). The counterpoint came from Google DeepMind’s interpretability team in March 2025: on the task of detecting harmful intent, plain probes did better than sparse-autoencoder features, and the team moved effort away from that line of research.</dd><dt>Is one neuron one concept?</dt><dd>Early work on vision networks found neurons that looked like detectors for curves or dog heads (<a href="https://distill.pub/2020/circuits/zoom-in/" target="_blank" rel="noopener">Olah et al., 2020</a>). Superposition explains why that is the exception. Most neurons respond to several unrelated things, and most concepts are spread across many neurons.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+
+

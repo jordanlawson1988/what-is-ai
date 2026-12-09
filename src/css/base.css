@@ -1,0 +1,20 @@
+
+/* Layout idea: one left-aligned reading column on a chalkboard; 3D figures break wider than the text.
+   Colour carries meaning the whole way down: blue = weights, yellow = output, red = loss, green = step size, brown = negative weights and high ground. */
+:root{
+  color-scheme:dark;
+  --bg:#10141b; --stage:#0b0e13; --panel:#171d27; --rule:#2b3442;
+  --text:#e9e6dd; --muted:#9ba6b3;
+  --blue:#58c4dd; --blue-deep:#1c758a; --brown:#c98a5b; --yellow:#f6dc6b; --green:#83c167; --red:#fc6255;
+  --display:"STIX Two Text","Cambria Math",Georgia,serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.62 var(--body);-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:0 20px 96px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

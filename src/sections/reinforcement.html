@@ -1,0 +1,71 @@
+<section class="sec" id="reinforcement">
+  <h2>Reinforcement learning</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">Some problems come with no answer key, only a score at the end. Reinforcement learning is how a system learns from that score by trial and error.</p>
+  <figure class="fig">
+    <canvas id="cv-rl" tabindex="0" role="img" aria-label="A six by six grid drawn as a 3D landscape. An agent starts in one corner and a reward sits in the opposite corner, with three pits in between. As the agent plays, the landscape rises toward the reward."></canvas>
+    <div class="ctl">
+      <button class="btn go" type="button" id="rl-one">Play one episode</button>
+      <button class="btn" type="button" id="rl-many">Play 200 episodes</button>
+      <button class="btn" type="button" id="rl-show">Show what it learned</button>
+      <button class="btn" type="button" id="rl-reset">Start over</button>
+    </div>
+    <div class="status" id="rl-status" aria-live="polite"></div>
+    <figcaption>A six-by-six floor. The agent starts in one corner, the reward is in the opposite corner, and three squares are pits. Height is how good the agent currently believes each square is.</figcaption>
+  </figure>
+  <p>At first the agent knows nothing and wanders. When it stumbles on the reward, the square beside the reward gets marked as valuable. On a later run, the square before that one does. Value spreads backward from the goal an episode at a time, until the whole floor slopes toward it and the agent only has to walk uphill.</p>
+  <p>The same idea trained AlphaGo, which improved by playing against itself. It is also what comes after the pre-training of chapter 7. In RLHF, people compare pairs of answers, a separate reward model learns to predict their preferences, and reinforcement learning tunes the language model to score well on that learned reward, as described under <a href="#lifecycle">how a model is made</a>.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">Exploration, value and the Q-learning rule</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">Explore or exploit</h3>
+
+      <p>Every learner that works by trial and reward faces the same choice at every step. It can exploit, by doing what has paid best so far, or explore, by trying something else in case it is better. The simplest setting for studying this is a row of slot machines with unknown odds, which textbooks call the multi-armed bandit.</p>
+      <figure class="fig">
+        <canvas id="cv-bandit" tabindex="0" role="img" aria-label="Five bars in 3D, one for each slot machine, showing the learner's current estimate of how often each machine pays. A second row of bars can be revealed showing the true odds."></canvas>
+        <div class="ctl"><button class="btn go" type="button" id="bd-1">Pull once</button><button class="btn" type="button" id="bd-100">Pull 100 times</button><button class="btn" type="button" id="bd-true" aria-pressed="false">Reveal the true odds</button><button class="btn" type="button" id="bd-reset">Start over</button></div>
+        <div class="sliders"><label for="bd-eps">Exploration rate <var class="ce">ε</var></label><input id="bd-eps" type="range" min="0" max="0.5" step="0.01" value="0.1"><output id="bd-eps-o" for="bd-eps">0.10</output></div>
+        <div class="status" id="bd-status" aria-live="polite"></div>
+        <figcaption>Five machines, A to E, each paying out with a fixed hidden probability. Blue bars are the learner’s estimates. With probability ε it picks a machine at random, and otherwise it pulls the one it currently rates highest.</figcaption>
+      </figure>
+      <p>Set the exploration rate to 0, start over, and pull 100 times. The learner often locks onto the first machine that pays and never finds the best one. Set it near 0.1 and it keeps sampling the others, so its estimates approach the true odds and its average reward climbs. Set it to 0.5 and it knows the odds well but spends half its pulls choosing at random, most of which land on worse machines. The grid world in the main figure uses the same rule, called ε-greedy.</p>
+      <p class="srcline">Source: <a href="http://incompleteideas.net/book/the-book-2nd.html" target="_blank" rel="noopener">Sutton and Barto, Reinforcement Learning: An Introduction, chapter 2</a>.</p>
+    
+<h3 class="sub2">The algebra</h3>
+        <p>The agent keeps a score <var>Q</var> for every move from every square. After each move it corrects that score by a fraction of its surprise, the gap between what happened and what it expected:</p>
+        <div class="eq"><var>Q</var>(<var>s</var>, <var>a</var>) ← <var>Q</var>(<var>s</var>, <var>a</var>) + <var class="ce">α</var> [ <var class="co">r</var> + γ max <var>Q</var>(<var>s</var>′, <var>a</var>′) − <var>Q</var>(<var>s</var>, <var>a</var>) ]</div>
+        <p>Here <var>s</var> is the square, <var>a</var> the move, <var class="co">r</var> the reward just received and <var>s</var>′ the square it landed on. The step size <var class="ce">α</var> plays the same role as in gradient descent. The discount γ, a little under 1, makes a reward now worth more than the same reward later. This rule is called Q-learning, and it is what the figure runs.</p>
+      <h3 class="sub2">With probability</h3>
+        <p>The formal setting is a Markov decision process: states, actions, a rule for how actions move you between states, rewards and a discount γ. The best possible scores satisfy the Bellman optimality equation:</p>
+        <div class="eq"><var>Q</var>*(<var>s</var>, <var>a</var>) = 𝔼 [ <var class="co">r</var> + γ max <var>Q</var>*(<var>s</var>′, <var>a</var>′) ]</div>
+        <p>A table of scores stops being practical when there are too many states to list, as in Go or in language. The alternative is to adjust the behaviour directly. Let a network with weights <var class="cw">θ</var> output a probability π for each action, and push the weights toward actions that led to high total reward <var class="co">G</var>:</p>
+        <div class="eq">∇<var>J</var>(<var class="cw">θ</var>) = 𝔼 [ <var class="co">G</var> ∇ log π<sub><var class="cw">θ</var></sub>(<var>a</var> | <var>s</var>) ]</div>
+        <p>This is the REINFORCE rule, published in 1992 by Ronald Williams, one of the three authors of the 1986 backpropagation paper. Policy-gradient methods descended from it, chiefly PPO, are what tune language models in RLHF.</p>
+      
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Convergence, RLHF and its critics</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">What can be proven</h3>
+        <p>Write <var>T</var> for the operator that applies the right-hand side of the Bellman equation to a table <var>Q</var>. It is a contraction in the sup norm:</p>
+        <div class="eq">‖<var>T</var><var>Q</var><sub>1</sub> − <var>T</var><var>Q</var><sub>2</sub>‖<sub>∞</sub> ≤ γ ‖<var>Q</var><sub>1</sub> − <var>Q</var><sub>2</sub>‖<sub>∞</sub></div>
+        <p>By the Banach fixed-point theorem, <var>T</var> has exactly one fixed point <var>Q</var>*, and repeatedly applying <var>T</var> converges to it at a geometric rate. Watkins and Dayan showed in 1992 that Q-learning with a table converges to <var>Q</var>* with probability 1, provided every state-action pair keeps being visited and the step sizes satisfy Σ<var class="ce">α</var> = ∞ and Σ<var class="ce">α</var><sup>2</sup> &lt; ∞.</p>
+        <p>Those guarantees do not carry over once the table is replaced by a neural network. That is the main reason deep reinforcement learning is hard to keep stable.</p>
+      <h3 class="sub2">RLHF, stage by stage</h3>
+<p>Reinforcement learning from human feedback is often described as people rewarding the model. The real pipeline has a stand-in for the people in the middle of it. Tap each stage.</p>
+<figure class="fig">
+  <canvas id="cv-rlhf" tabindex="0" role="img" aria-label="Four blocks in a row showing the stages of reinforcement learning from human feedback: the model writes two answers, a person picks the better one, a reward model learns to predict those picks, and the language model is tuned against the reward model."></canvas>
+  <div class="ctl chips" id="rh-chips" role="group" aria-label="Stages of RLHF"></div>
+  <div class="st-card" id="rh-card" aria-live="polite"></div>
+  <figcaption>The four stages of RLHF as described in Ouyang et al., 2022. The loop from the last stage back to the first is what makes it reinforcement learning.</figcaption>
+</figure>
+
+<h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Does tuning a model on preferences need reinforcement learning at all?</dt><dd>Classic RLHF trains a reward model and then runs reinforcement learning against it (<a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Ouyang et al., 2022</a>). <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Direct Preference Optimization</a> reaches the same goal with an ordinary training loss and no reinforcement learning loop. Meta used it for <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">Llama 3</a>.</dd><dt>Whose judgment is the model learning?</dt><dd>Not people’s directly. It learns to please a reward model trained on their comparisons, and a flawed judge can be gamed, a failure called reward hacking. <a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">Constitutional AI</a> replaces some human labels with feedback generated from a written set of principles.</dd><dt>Can reasoning be trained by reward alone?</dt><dd><a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener">DeepSeek-R1, 2025</a> reported that step-by-step reasoning improves under reinforcement learning with rewards a computer can check, and <a href="https://arxiv.org/abs/2411.15124" target="_blank" rel="noopener">Tülu 3</a> uses a verification function in place of a reward model. Closed labs publish little about their own recipes.</dd><dt>Why is deep reinforcement learning unstable?</dt><dd>Sutton and Barto name three ingredients that are each fine alone and unstable together: function approximation, bootstrapping from your own estimates, and learning from data gathered by a different policy. They call it the deadly triad (<a href="http://incompleteideas.net/book/the-book-2nd.html" target="_blank" rel="noopener">chapter 11</a>).</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+

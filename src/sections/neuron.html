@@ -1,0 +1,94 @@
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px;border-top:1px solid var(--rule);align-items:center}
+.btn{font:500 .95rem/1.2 var(--body);color:var(--text);background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:10px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--muted)}
+.btn[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#06222a;font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.sliders{display:grid;gap:10px 14px;grid-template-columns:auto 1fr 3.4rem;align-items:center;padding:14px 16px;border-top:1px solid var(--rule)}
+.sliders label{font-size:.95rem}
+.sliders input[type=range]{width:100%;accent-color:var(--blue);min-height:28px}
+.sliders output{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}
+.fixed{padding:14px 16px;border-top:1px solid var(--rule);font-size:.95rem;color:var(--muted)}
+.live{padding:12px 16px;border-top:1px solid var(--rule);font-family:var(--display);font-size:1.12rem;overflow-x:auto;white-space:nowrap}
+var{font-family:var(--display);font-style:italic;font-size:1.06em}
+.cw{color:var(--blue)} .co{color:var(--yellow)} .cl{color:var(--red)} .ce{color:var(--green)}
+.eq{font-family:var(--display);font-size:1.18rem;margin:14px 0;padding:2px 0 2px 16px;border-left:2px solid var(--rule);overflow-x:auto;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15}
+.frac > span:first-child{border-bottom:1px solid currentColor;padding:0 4px 1px}
+.frac > span:last-child{padding:1px 4px 0}
+.deep{margin-top:22px;border-top:1px solid var(--rule)}
+.deep details{border-bottom:1px solid var(--rule)}
+.deep summary{cursor:pointer;padding:14px 0;display:flex;gap:12px;align-items:baseline;list-style:none}
+.deep summary::-webkit-details-marker{display:none}
+.deep summary::before{content:"+";font:600 1.2rem/1 var(--display);color:var(--blue);width:1rem;flex:none}
+.deep details[open] summary::before{content:"\2212"}
+.deep .lv{font:600 1.1rem var(--display)}
+.deep .who{color:var(--muted);font-size:.9rem}
+.deep .in{padding:0 0 16px 28px}
+.deep .in p{font-size:.98rem}
+</style>
+<section class="sec" id="neuron">
+  <h2>A neuron is a small function</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">It takes a few numbers in, multiplies each one by a weight, adds them up, and squashes the total into a value between 0 and 1.</p>
+
+  <figure class="fig">
+    <canvas id="cv-neuron" tabindex="0" role="img" aria-label="A 3D surface showing the output of a neuron for every pair of inputs. The surface changes shape as the weights and bias change."></canvas>
+    <div class="ctl" role="group" aria-label="How many neurons">
+      <button class="btn" type="button" data-mode="1" aria-pressed="true">One neuron</button>
+      <button class="btn" type="button" data-mode="2" aria-pressed="false">Two neurons</button>
+      <button class="btn" type="button" data-mode="5" aria-pressed="false">Five neurons</button>
+    </div>
+    <div class="sliders" id="n-sliders">
+      <label for="n-w1">Weight <var class="cw">w</var><sub class="cw">1</sub></label><input id="n-w1" type="range" min="-4" max="4" step="0.1" value="1.6"><output id="n-w1-o" for="n-w1">1.6</output>
+      <label for="n-w2">Weight <var class="cw">w</var><sub class="cw">2</sub></label><input id="n-w2" type="range" min="-4" max="4" step="0.1" value="-0.9"><output id="n-w2-o" for="n-w2">-0.9</output>
+      <label for="n-b">Bias <var class="cw">b</var></label><input id="n-b" type="range" min="-4" max="4" step="0.1" value="0.4"><output id="n-b-o" for="n-b">0.4</output>
+    </div>
+    <div class="fixed" id="n-fixed" hidden></div>
+    <div class="live" id="n-live" aria-live="polite"></div>
+    <figcaption>The floor is every possible pair of inputs. The height is what the neuron answers for that pair.</figcaption>
+  </figure>
+
+  <p>One neuron can only draw a single slope across the floor. Change a weight and the slope turns. Change the bias and it slides sideways.</p>
+  <p>Switch to two neurons and their slopes combine into a ridge. With five, the network raises a bump over one patch of the floor and stays flat everywhere else. Enough bumps can approximate any continuous function on a bounded region as closely as you like, and that is the reason stacking these simple units works at all.</p>
+  <p>This page uses the sigmoid because it is smooth and historically important. Modern networks mostly use a simpler function in their hidden layers, called ReLU, which outputs max(0, <var>z</var>), or smooth relatives of it such as GELU. The sigmoid survives where a yes-or-no probability is needed.</p>
+  <p>Wire many of these units together in layers, feed each layer’s outputs into the next, and you have a neural network. Here is a small one at work.</p>
+  <figure class="fig">
+    <canvas id="cv-net" tabindex="0" role="img" aria-label="A small neural network with four layers of neurons. Signals travel from the input layer on the left to the output layer on the right, lighting each neuron according to its output."></canvas>
+    <figcaption>A small network answering one input after another. Each circle is a neuron and its brightness is its output. Blue connections push the next neuron up, brown ones push it down. Drag sideways to rotate.</figcaption>
+  </figure>
+
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">The maths of a neuron and a layer</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">The algebra</h3>
+        <p>Call the two inputs <var>x</var><sub>1</sub> and <var>x</var><sub>2</sub>. The neuron first computes a weighted sum:</p>
+        <div class="eq"><var>z</var> = <var class="cw">w</var><sub class="cw">1</sub><var>x</var><sub>1</sub> + <var class="cw">w</var><sub class="cw">2</sub><var>x</var><sub>2</sub> + <var class="cw">b</var></div>
+        <p>Then it passes <var>z</var> through the sigmoid, an S-shaped curve that maps any number into the range 0 to 1:</p>
+        <div class="eq"><var class="co">output</var> = σ(<var>z</var>) = <span class="frac"><span>1</span><span>1 + <var>e</var><sup>−<var>z</var></sup></span></span></div>
+        <p>Wherever <var>z</var> = 0 the output is exactly 0.5. Those points form a straight line on the floor. The weights set which way that line faces, since the weight vector is perpendicular to it, and the bias sets how far it sits from the centre. Larger weights make the step from 0 to 1 steeper.</p>
+      <h3 class="sub2">With matrices</h3>
+        <p>Put many neurons side by side and they form a layer. Stack their weights as the rows of a matrix <var class="cw">W</var> and the whole layer is one line:</p>
+        <div class="eq"><var class="co">a</var> = σ(<var class="cw">W</var><var>x</var> + <var class="cw">b</var>)</div>
+        <p>A network is layers fed into each other. Three layers look like this:</p>
+        <div class="eq"><var class="co">f</var>(<var>x</var>) = σ(<var class="cw">W</var><sub class="cw">3</sub> σ(<var class="cw">W</var><sub class="cw">2</sub> σ(<var class="cw">W</var><sub class="cw">1</sub><var>x</var> + <var class="cw">b</var><sub class="cw">1</sub>) + <var class="cw">b</var><sub class="cw">2</sub>) + <var class="cw">b</var><sub class="cw">3</sub>)</div>
+        <p>The squashing step between layers matters. Without it, three matrix multiplications collapse into one, and the network is no more capable than a single layer. When people say a language model has billions of parameters, they mean the entries of matrices like <var class="cw">W</var>.</p>
+      
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">What theory guarantees, and what it does not</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">What can be proven</h3>
+        <p>The bump you saw with five neurons is the heart of the universal approximation theorem, proved by George Cybenko in 1989 for sigmoid units and extended by Kurt Hornik in 1991. For any continuous function <var>f</var> on a compact set <var>K</var> ⊂ ℝ<sup><var>n</var></sup> and any tolerance ε &gt; 0, there is a network <var class="co">g</var> with one hidden layer such that</p>
+        <div class="eq">sup<sub><var>x</var> ∈ <var>K</var></sub> | <var>f</var>(<var>x</var>) − <var class="co">g</var>(<var>x</var>) | &lt; ε</div>
+        <p>The theorem says such weights exist. It does not say how many neurons are needed or how to find the weights. Finding them is the job of gradient descent, in chapter 3.</p>
+      <h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Is one hidden layer enough?</dt><dd>The universal approximation theorem says yes in principle (<a href="https://link.springer.com/article/10.1007/BF02551274" target="_blank" rel="noopener">Cybenko, 1989</a>, <a href="https://doi.org/10.1016/0893-6080(91)90009-T" target="_blank" rel="noopener">Hornik, 1991</a>). The pushback is that the theorem only says such a network exists. The number of neurons it needs can grow exponentially with the number of inputs, and it says nothing about finding the weights. In practice deep networks reach the same accuracy with far fewer units, which is why the field went deep and not wide.</dd><dt>Does the squashing function matter?</dt><dd>Hornik showed that universality comes from the layered design, not from the sigmoid in particular, and later work extended it to almost any non-linear function. What the choice does change is how well training goes. The sigmoid flattens out at both ends, which starves the gradient, so modern networks use ReLU or smooth variants such as <a href="https://arxiv.org/abs/1606.08415" target="_blank" rel="noopener">GELU</a>.</dd><dt>How close is this to a brain?</dt><dd>Not very. The 1943 unit was a drastic simplification of a nerve cell, and today’s networks are best read as mathematics inspired by neuroscience, not as a model of it.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+

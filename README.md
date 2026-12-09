@@ -42,6 +42,7 @@ The page is built from small files in `src/` that are joined in the order given 
 - `src/js/engine/` the small 3D engine, drawn on a plain 2D canvas
 - `src/js/figures/` one file per interactive figure
 - `src/js/data/` the timeline, the people and the glossary
+- `public/` the share card and icons that are served beside the page
 - `docs/` how the project is organized, the writing rules, the fact-check log and the roadmap
 
 `CLAUDE.md` holds the working rules for anyone using Claude Code on this project.
@@ -52,7 +53,7 @@ The technical content was checked in December 2026 against textbooks and the ori
 
 ## Publishing
 
-Pushing to `main` runs the tests and publishes `index.html` to GitHub Pages through `.github/workflows/pages.yml`. In the repository settings, set Pages to use "GitHub Actions" as its source first.
+The site is hosted on Vercel, configured in `vercel.json`. Work happens on `feature/*` branches, which do not deploy. Merging into `develop` publishes a preview, and merging `develop` into `main` publishes the live site. Vercel serves only `index.html`, and the deploy fails if `index.html` is out of date with `src/`, so run `npm run build` and `npm test` before merging.
 
 ## Credits
 

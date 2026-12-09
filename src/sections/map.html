@@ -1,0 +1,24 @@
+<style>
+#cv-stack{aspect-ratio:3/4}
+@media (min-width:700px){#cv-stack{aspect-ratio:16/11}}
+.chips{gap:8px}
+.chips .btn{padding:7px 11px;min-height:38px;font-size:.88rem}
+.chips .btn[aria-pressed="true"]{border-color:var(--yellow);color:var(--yellow)}
+.st-card{padding:16px 18px 18px;border-top:1px solid var(--rule);min-height:13rem}
+.st-card h3{font-size:1.32rem;line-height:1.2;margin-bottom:8px}
+.st-card p{font-size:.98rem}
+.st-card .where{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.st-card a.btn{display:inline-block;text-decoration:none}
+</style>
+<section class="sec" id="map">
+  <h2>How it all fits together</h2>
+  <p class="lead">An LLM is built in layers, and each one rests on the layers beneath it. Tap any layer to see what it does and jump to its chapter.</p>
+  <figure class="fig">
+    <canvas id="cv-stack" tabindex="0" role="img" aria-label="A tower of eight flat layers stacked in 3D, from the history of the research at the bottom, through neurons, learning, backpropagation, next-word prediction, attention and feedback, to the harness at the top. Each layer can be selected with the buttons below."></canvas>
+    <div class="ctl chips" id="st-chips" role="group" aria-label="Layers, bottom to top"></div>
+    <div class="st-card" id="st-card" aria-live="polite"></div>
+    <figcaption>Read it from the bottom up. The research is at the base and the tool on your screen is at the top. Drag sideways to rotate.</figcaption>
+  </figure>
+  <p>Two chapters stand beside the tower. <a href="#conv">Convolutional networks</a>, chapter 5, is the design that first proved deep learning on images. <a href="#interp">Interpretability</a>, chapter 13, studies what a finished model has learned inside.</p>
+</section>
+

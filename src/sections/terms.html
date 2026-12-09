@@ -1,0 +1,51 @@
+<style>
+.lvl{margin:-4px 0 14px;color:var(--muted);font-size:.92rem}
+.lvl b,.tier > summary b{display:inline-block;font:600 .95rem/1 var(--display);color:var(--bg);background:var(--yellow);border-radius:3px;padding:4px 7px;margin-right:8px;font-variant-numeric:tabular-nums}
+.tiers{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.tier,.tier-in{min-width:0}
+.tier{border:1px solid var(--blue);border-radius:6px;background:var(--panel)}
+.tier > summary{cursor:pointer;list-style:none;padding:15px 16px;display:flex;gap:6px;align-items:center}
+.tier > summary::-webkit-details-marker{display:none}
+.tier > summary .tt{font:600 1.14rem/1.3 var(--display)}
+.tier > summary .hint{font-size:.85rem;color:var(--muted);margin-left:auto;white-space:nowrap;padding-left:10px}
+.tier[open] > summary .hint{display:none}
+.tier > summary b{background:var(--blue)}
+.tier + .tier > summary b{background:var(--brown)}
+.tier-in{padding:0 16px 18px}
+.tier-in .fig{margin-inline:0;background:var(--stage)}
+.tier-in p{font-size:.99rem}
+.sub2{font-size:1.24rem;line-height:1.25;margin:26px 0 10px;padding-top:16px;border-top:1px solid var(--rule)}
+.tier-in > .sub2:first-child{border-top:0;padding-top:4px;margin-top:6px}
+.debate{margin:0}
+.debate dt{font:600 1.06rem/1.35 var(--display);color:var(--yellow);margin-top:16px}
+.debate dd{margin:4px 0 0;font-size:.97rem;max-width:66ch}
+.levels{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+</style>
+<style>
+.dive{margin:26px 0 6px;border:1px solid var(--blue);border-radius:6px;background:var(--panel)}
+.dive > summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;gap:12px;align-items:baseline;font:600 1.18rem/1.3 var(--display)}
+.dive > summary::-webkit-details-marker{display:none}
+.dive > summary::before{content:"+";color:var(--blue);font-size:1.3rem;width:1rem;flex:none}
+.dive[open] > summary::before{content:"\2212"}
+.dive > summary span{font:400 .88rem var(--body);color:var(--muted);margin-left:auto;white-space:nowrap}
+.dive-in{padding:0 18px 18px}
+.dive-in .fig{margin-inline:0;background:var(--stage)}
+.dive-in p{font-size:.99rem}
+#cv-tfb{aspect-ratio:4/5}
+#cv-rlhf,#cv-temp,#cv-vg{aspect-ratio:4/3}
+@media (min-width:700px){#cv-rlhf,#cv-temp,#cv-vg{aspect-ratio:16/8}}
+@media (min-width:700px){#cv-tfb{aspect-ratio:16/10}}
+</style>
+<style>
+.terms h3{font-size:1.3rem;margin:30px 0 4px}
+.terms dl{margin:0;border-top:1px solid var(--rule)}
+.terms dl > div{display:grid;gap:2px 18px;padding:11px 0;border-bottom:1px solid var(--rule)}
+@media (min-width:700px){.terms dl > div{grid-template-columns:13rem 1fr}}
+.terms dt{font:600 1.06rem/1.35 var(--display);color:var(--blue)}
+.terms dd{margin:0;font-size:.96rem}
+</style>
+<section class="sec terms" id="terms">
+  <h2>The vocabulary</h2>
+  <p class="lead">The words researchers and engineers use for the ideas on this page, in plain language.</p>
+  <div id="terms-list"></div>
+</section>

@@ -1,0 +1,57 @@
+<style>
+.sec{padding-top:64px;scroll-margin-top:0}
+.sec h2{font-size:clamp(1.75rem,5.6vw,2.5rem);line-height:1.1;margin-bottom:14px}
+.sec .lead{font-size:1.1rem}
+.path{list-style:none;margin:26px 0 0;padding:0;counter-reset:ch;border-top:1px solid var(--rule)}
+.path li{scroll-margin-top:16px;counter-increment:ch;display:grid;grid-template-columns:2.1rem 1fr;gap:0 10px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.path li::before{content:counter(ch);font:600 1.35rem/1.25 var(--display);color:var(--muted);font-variant-numeric:tabular-nums}
+.path li.built::before{color:var(--yellow)}
+.path .t{font:600 1.16rem/1.3 var(--display)}
+.path a.t{color:var(--text);text-decoration-color:var(--blue)}
+.path .f{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.path .st{color:var(--green)}
+.path details{margin-top:6px}
+.path summary{cursor:pointer;color:var(--blue);font-size:.92rem;padding:4px 0}
+.path details p{font-size:.96rem;margin:8px 0 0}
+.path details p + p{color:var(--muted)}
+</style>
+<style>
+.two{display:grid;gap:14px;margin:24px 0}
+@media (min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.two > div{border:1px solid var(--rule);border-radius:6px;padding:16px 18px;background:var(--panel)}
+.two > div.learn{border-color:var(--blue)}
+.two h3{font-size:1.24rem;margin-bottom:6px}
+.two p{font-size:.97rem;margin:0 0 .6em}
+.two .io{color:var(--muted);font-size:.9rem;margin:0}
+.aside{color:var(--muted);font-size:.94rem}
+</style>
+<section class="sec" id="what-is-ai">
+  <h2>What is AI?</h2>
+  <p class="lead">Artificial intelligence, or AI, is the broad field of building computer systems that perceive, reason and act. Machine learning is the part of AI in which a system gets better at a task by learning from data, instead of following step-by-step rules that a programmer wrote. Nearly all the AI in today’s headlines is machine learning, and specifically deep learning, which uses neural networks.</p>
+  <p>Take a spam filter. The old way to build one is to write the rules yourself: block any email with these words, from these senders. The machine-learning way is to show a program thousands of emails that people have already marked as spam or not spam, and let it work out its own rules.</p>
+  <div class="two">
+    <div>
+      <h3>Ordinary software</h3>
+      <p>A person writes the rules. The computer follows them.</p>
+      <p class="io">Goes in: the rules and an email. Comes out: spam or not spam.</p>
+    </div>
+    <div class="learn">
+      <h3>Software that learns</h3>
+      <p>A person supplies examples with the right answers. The computer works out the rules.</p>
+      <p class="io">Goes in: thousands of emails already labeled. Comes out: the rules.</p>
+    </div>
+  </div>
+  <p>The learning itself is simple to describe. The program starts with random settings. It makes a prediction, a loss function measures how wrong the prediction was, and an optimizer nudges every setting slightly in the direction that reduces the loss. Training repeats that loop a very large number of times, on batches of examples.</p>
+  <p>The real test is examples the system has never seen. Doing well on those is called generalization. A system that has only memorized its training examples and fails on new ones is overfitting, which is why researchers always hold back a test set that the system never trains on.</p>
+  <figure class="fig">
+    <canvas id="cv-fit" tabindex="0" role="img" aria-label="A curve fitted through ten training points, with a second set of unseen points nearby. Behind it, two rows of bars show the error on the training points and on the unseen points for nine models of increasing flexibility. Training error keeps falling while the error on unseen points falls and then rises."></canvas>
+    <div class="sliders"><label for="fit-d">Flexibility of the model</label><input id="fit-d" type="range" min="1" max="9" step="1" value="3"><output id="fit-d-o" for="fit-d">3</output></div>
+    <div class="status" id="fit-status" aria-live="polite"></div>
+    <figcaption>Blue dots are the examples the model trains on. Brown dots are examples it never sees. The yellow curve is the model. Behind it, the blue bars are its error on the training dots at each flexibility and the brown bars are its error on the unseen dots. This is a real fit, computed live.</figcaption>
+  </figure>
+  <p>Slide the flexibility up. The curve bends to pass through every blue dot and the blue bars shrink toward zero. The brown bars fall at first and then climb, because the curve has started fitting the noise in its own examples. The bottom of the brown bars is the model you want. Every method on this page, at any scale, is judged the same way: by its error on data it was not trained on.</p>
+  <p>One caveat for later. This U shape is the classic picture for small models. Push a model past the size at which it can fit every training example exactly, and the error on unseen data often falls again, a pattern called double descent (<a href="https://arxiv.org/abs/1812.11118" target="_blank" rel="noopener">Belkin et al., 2019</a>, <a href="https://arxiv.org/abs/1912.02292" target="_blank" rel="noopener">Nakkiran et al., 2019</a>). Today’s huge networks live in that regime, and language models are also trained on far more text than they could memorize.</p>
+  <p>You already use software built this way. It unlocks your phone when it sees your face, estimates your arrival time in a maps app, flags an odd charge on your card, and suggests the next word while you type a text. Hold on to that last one, because it is the idea behind ChatGPT, Claude and Gemini.</p>
+  <p class="srcline">Definitions follow <a href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener">Russell and Norvig, Artificial Intelligence: A Modern Approach</a> and <a href="https://www.cs.cmu.edu/~tom/mlbook.html" target="_blank" rel="noopener">Mitchell, Machine Learning</a>. AI also includes methods that do not learn, such as search and logic. This page is about the kind that does.</p>
+</section>
+

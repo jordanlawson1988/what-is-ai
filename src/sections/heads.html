@@ -1,0 +1,51 @@
+<section class="sec" id="heads">
+  <h2>Attention heads (many questions at once)</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">A Transformer layer does not run attention once. It runs it many times side by side, and each copy, called a head, can look for something different.</p>
+  <figure class="fig">
+    <canvas id="cv-heads" tabindex="0" role="img" aria-label="One sentence laid out in a row in 3D, with three lanes behind it, one for each attention head. In each lane, arcs join the words that head links: every word to the one before it, each the to its noun, and the word it back to cat."></canvas>
+    <div class="ctl" role="group" aria-label="Which head to show"><button class="btn" type="button" data-h="all" aria-pressed="true">All three</button><button class="btn" type="button" data-h="a" aria-pressed="false">Head A</button><button class="btn" type="button" data-h="b" aria-pressed="false">Head B</button><button class="btn" type="button" data-h="c" aria-pressed="false">Head C</button></div>
+    <div class="status" id="heads-status" aria-live="polite"></div>
+    <figcaption>Each lane is one head reading “the cat sat on the mat because it was tired”. The three patterns are drawn by hand to match kinds of heads that researchers have found in trained models. They are not read from a model.</figcaption>
+  </figure>
+  <p>Think of a committee reading the same sentence, each member looking for one thing. One head tracks word order. Another ties each “the” to its noun. A third works out what a pronoun stands for. Their findings are joined together and passed to the next layer, which has its own set of heads.</p>
+  <p>Each head works with a shorter list of numbers, so many heads cost about the same as a single wide one. The original Transformer split the 512 numbers of each word across 8 heads of 64 numbers each.</p>
+  <p class="srcline">Sources: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., 2017</a>, <a href="https://arxiv.org/abs/1906.04341" target="_blank" rel="noopener">Clark et al., What Does BERT Look At?, 2019</a>.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">Head arithmetic, real model sizes and the KV cache</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">The algebra</h3>
+<p>A model that gives each word <var>d</var> numbers and has <var>h</var> heads per layer gives each head <var>d</var> / <var>h</var> numbers to work with. Every head has its own three matrices for making queries, keys and values, and runs the attention formula of the last chapter by itself:</p>
+<div class="eq">head<sub><var>i</var></sub> = softmax( <var>Q</var><sub><var>i</var></sub><var>K</var><sub><var>i</var></sub><sup>T</sup> / √<var>d</var><sub><var>k</var></sub> ) <var>V</var><sub><var>i</var></sub></div>
+<p>The outputs of all the heads are placed end to end, which brings the length back to <var>d</var>, and one more matrix mixes them.</p>
+<h3 class="sub2">Real model sizes</h3>
+<div class="tblwrap"><table class="facts"><tr><th>Model</th><th>Layers</th><th>Heads per layer</th><th>Heads in total</th></tr><tr><td>Original Transformer, 2017</td><td>6</td><td>8</td><td>48</td></tr><tr><td>GPT-2 small</td><td>12</td><td>12</td><td>144</td></tr><tr><td>GPT-2, largest</td><td>48</td><td>25</td><td>1,200</td></tr><tr><td>GPT-3</td><td>96</td><td>96</td><td>9,216</td></tr><tr><td>Llama 3, 70 billion weights</td><td>80</td><td>64</td><td>5,120</td></tr><tr><td>Llama 3, 405 billion weights</td><td>126</td><td>128</td><td>16,128</td></tr></table></div>
+<h3 class="sub2">Why long conversations use so much memory</h3>
+<p>While a model writes, it keeps the keys and values of every earlier token so it does not have to recompute them for each new word. This store is the KV cache, and it grows with every token in the conversation. The figure does the arithmetic for the 70-billion-weight Llama 3: 2 stores (keys and values) × 80 layers × 8 heads × 128 numbers × 2 bytes each, which is 327,680 bytes for every token.</p>
+<figure class="fig">
+  <canvas id="cv-kv" tabindex="0" role="img" aria-label="Two bars in 3D showing the memory used by the cache of keys and values. One bar is for the model as built, with 8 shared heads. The other, eight times taller, is for 64 separate heads. Both grow as the slider raises the number of tokens."></canvas>
+  <div class="sliders"><label for="kv-n">Tokens in the conversation</label><input id="kv-n" type="range" min="1000" max="128000" step="1000" value="32000"><output id="kv-n-o" for="kv-n">32,000</output></div>
+  <div class="status" id="kv-status" aria-live="polite"></div>
+  <figcaption>Memory for the key and value cache of Llama 3 with 70 billion weights, stored at 16-bit precision. The layer and head counts are from the Llama 3 paper. The model has 64 query heads and only 8 sets of keys and values, which groups of query heads share.</figcaption>
+</figure>
+<p>That sharing is called grouped-query attention, and the figure shows why designers use it: without it the cache would be eight times larger. A related technique, FlashAttention, computes exactly the same attention while using far less working memory. It changes the speed and leaves the maths alone.</p>
+<p class="srcline">Sources: <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Brown et al., 2020 (GPT-3)</a>, <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">the Llama 3 paper</a>, <a href="https://arxiv.org/abs/2305.13245" target="_blank" rel="noopener">Ainslie et al., 2023 (grouped-query attention)</a>, <a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">Dao et al., 2022 (FlashAttention)</a>.</p>
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">What heads do, and how many are needed</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">Heads with recognizable jobs</h3>
+<p><a href="https://arxiv.org/abs/1906.04341" target="_blank" rel="noopener">Clark et al., 2019</a> examined every head in BERT. Many attended broadly or to punctuation. A few did one grammatical job with high accuracy: one linked verbs to their direct objects, one linked determiners such as “the” to their nouns, and one linked pronouns to what they refer to.</p>
+<p><a href="https://arxiv.org/abs/2209.11895" target="_blank" rel="noopener">Olsson et al., 2022</a> described induction heads. Given text of the form A B … A, an induction head looks back to the earlier A, finds what followed it, and predicts B. These heads appear suddenly during training, at the same moment the model’s ability to learn from examples in its prompt jumps.</p>
+<h3 class="sub2">Most heads can be removed</h3>
+<p><a href="https://arxiv.org/abs/1905.09418" target="_blank" rel="noopener">Voita et al., 2019</a> pruned 38 of the 48 encoder heads from a translation model and lost 0.15 points on the standard translation score. <a href="https://arxiv.org/abs/1905.10650" target="_blank" rel="noopener">Michel et al., 2019</a> found that many layers can be cut down to a single head after training. The heads that survive pruning tend to be the ones with recognizable jobs.</p>
+<h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Do heads have jobs?</dt><dd>The studies above found heads that do one identifiable thing, and removing an induction head from a small model damages the behaviour it was thought to produce. The counterpoint is the pruning result: if most heads can be deleted at almost no cost, most are not doing anything the model depends on. A reasonable reading is that a minority of heads specialize and the rest are spare capacity.</dd><dt>Do induction heads explain learning from examples?</dt><dd>In small models built only from attention, the evidence is causal: knock the heads out and the ability goes. In large models the evidence is mostly that the two appear together (<a href="https://arxiv.org/abs/2209.11895" target="_blank" rel="noopener">Olsson et al., 2022</a>). The authors say so themselves, and the question is open.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+
+
