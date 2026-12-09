@@ -12,6 +12,8 @@
 index.html                  generated, self-contained, the thing that gets published
 build.mjs                   the build
 tests/smoke.mjs             browser test at phone and desktop sizes
+public/                     files served beside the page: share card, touch icon, favicon.ico
+vercel.json                 hosting: what is served, when a build runs
 src/manifest.json           ordered list of every part
 src/shell/                  the fixed wrapper: head, the footer and contents pop-up, closing tags
 src/css/base.css            colour tokens, type, page column
@@ -25,6 +27,18 @@ src/js/start.js             starts the animation loop and closes the closure
 ```
 
 Sections in page order: `opening`, `what-is-ai`, `what-is-llm`, `map`, `lifecycle`, `compute`, `path`, then the thirteen chapters `neuron`, `history`, `descent`, `backprop`, `conv`, `tokens`, `training`, `attention`, `heads`, `reinforcement`, `harness`, `retrieval`, `interp`, then the appendices `people` and `terms`.
+
+### Icons and the share card
+
+The favicon is an inline PNG in `src/shell/head-open.html`, so a downloaded copy of `index.html` keeps its icon. The other images cannot be inline, because link previews and iOS fetch them by address. They live in `public/` and Vercel serves them from the site root:
+
+| File | Used for |
+|---|---|
+| `public/og.png` | The 1200 by 630 share card named by `og:image` |
+| `public/apple-touch-icon.png` | The home-screen icon on iOS |
+| `public/favicon.ico` | Crawlers that ask for `/favicon.ico` without reading the page |
+
+All three, and the inline icon, are cut from one screenshot of the network figure. `og:url` and `og:image` hold the full site address, because link previews need an absolute address. If the site moves to another domain, change both in `head-open.html`. The smoke test checks that the tab title matches the page heading and that every file the head names exists in `public/`.
 
 ### Where shared CSS lives
 

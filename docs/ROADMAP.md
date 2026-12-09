@@ -5,13 +5,12 @@
 These are decisions or checks that only Jordan can make or that have not been done yet.
 
 - [ ] **Pick a license.** None is included. Code and teaching text are often licensed separately (for example MIT for the code and a Creative Commons license for the text and figures).
-- [ ] **Fix the browser tab title.** `src/shell/head-open.html` still says "From Neuron to Language Model". The page heading is "What is Artificial Intelligence? 101".
-- [ ] **Add a public description and share card.** There is no `meta name="description"` and no Open Graph tags, so a shared link shows no preview.
+- [x] **Fix the browser tab title.** `src/shell/head-open.html` still says "From Neuron to Language Model". The page heading is "What is Artificial Intelligence? 101".
+- [x] **Add a public description and share card.** There is no `meta name="description"` and no Open Graph tags, so a shared link shows no preview.
 - [ ] **Add a byline and a way to report errors**, in the footer and the README.
 - [ ] **Verify every link** (see `docs/FACT-CHECK.md`).
 - [ ] **Recheck the living or deceased entries** in the people appendix.
-- [ ] **Run the GitHub Pages workflow once** and confirm the published page loads.
-- [ ] **Add a favicon.**
+- [x] **Add a favicon.**
 
 ## Engineering
 
