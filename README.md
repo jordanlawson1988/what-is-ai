@@ -42,6 +42,7 @@ The page is built from small files in `src/` that are joined in the order given 
 - `src/js/engine/` the small 3D engine, drawn on a plain 2D canvas
 - `src/js/figures/` one file per interactive figure
 - `src/js/data/` the timeline, the people and the glossary
+- `public/` the share card and icons that are served beside the page
 - `docs/` how the project is organized, the writing rules, the fact-check log and the roadmap
 
 `CLAUDE.md` holds the working rules for anyone using Claude Code on this project.

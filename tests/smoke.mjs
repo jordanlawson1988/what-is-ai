@@ -2,11 +2,14 @@
 // that have broken before: script errors, sideways scrolling, dead links, blank figures,
 // and the chapter list, contents menu and page falling out of step with each other.
 //   npm test            (needs: npm install, then npx playwright install chromium)
+//   PAGE_URL=https://... node tests/smoke.mjs    runs the same checks against a deployed copy
 import { chromium } from 'playwright';
+import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const page_url = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), '..', 'index.html')).href;
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const page_url = process.env.PAGE_URL || pathToFileURL(join(root, 'index.html')).href;
 const sizes = [['phone', 390, 844], ['desktop', 1280, 900]];
 const failures = [];
 const fail = (size, msg) => failures.push(`[${size}] ${msg}`);
@@ -42,6 +45,29 @@ for (const [size, width, height] of sizes) {
   if (facts.chapters.join() !== facts.chaptersInPageOrder.join()) fail(size, `the path lists chapters as ${facts.chapters.join(' ')} but the page has them as ${facts.chaptersInPageOrder.join(' ')}`);
   for (const [id, n] of facts.tiersPerChapter) if (id !== 'history' && n !== 2) fail(size, `chapter "${id}" has ${n} depth blocks, expected a 201 and a 301`);
   if (facts.closedTiers) fail(size, `${facts.closedTiers} depth blocks did not open from the path switch`);
+
+  // The tab title, description and share card agree with the page, and the files the head points at exist.
+  const head = await page.evaluate(() => {
+    const meta = (sel) => (document.querySelector(sel) || { content: '' }).content;
+    const link = (rel) => { const l = document.querySelector(`link[rel="${rel}"]`); return l ? l.getAttribute('href') : ''; };
+    const h1 = document.querySelector('h1');
+    return {
+      title: document.title, h1: h1 ? h1.textContent.trim() : '',
+      description: meta('meta[name="description"]'), ogTitle: meta('meta[property="og:title"]'),
+      ogDescription: meta('meta[property="og:description"]'), ogUrl: meta('meta[property="og:url"]'),
+      ogImage: meta('meta[property="og:image"]'), icon: link('icon'), touchIcon: link('apple-touch-icon'),
+    };
+  });
+  if (head.title !== head.h1) fail(size, `tab title "${head.title}" does not match the page heading "${head.h1}"`);
+  if (head.ogTitle !== head.title) fail(size, `og:title "${head.ogTitle}" does not match the tab title`);
+  if (!head.description) fail(size, 'no meta description');
+  if (head.ogDescription !== head.description) fail(size, 'og:description does not match the meta description');
+  if (!head.icon.startsWith('data:image/png;base64,')) fail(size, 'the favicon is not an inline PNG');
+  if (!/^https:\/\/[^/]+\/$/.test(head.ogUrl)) fail(size, `og:url "${head.ogUrl}" is not an absolute https address ending in /`);
+  if (!head.ogImage.startsWith(head.ogUrl) || !head.ogUrl) fail(size, `og:image "${head.ogImage}" is not under og:url`);
+  for (const served of [head.ogImage.slice(head.ogUrl.length), head.touchIcon.replace(/^\//, ''), 'favicon.ico']) {
+    if (!served || !existsSync(join(root, 'public', served))) fail(size, `the head points at "${served}" but public/ has no such file`);
+  }
 
   // The contents menu: every route lists something, and every row points at a real element.
   for (const route of await page.$$eval('#toc [data-r]', (bs) => bs.map((b) => b.dataset.r))) {
