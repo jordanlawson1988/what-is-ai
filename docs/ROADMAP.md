@@ -1,20 +1,7 @@
 # Roadmap
 
-## Before this goes public
-
-These are decisions or checks that only Jordan can make or that have not been done yet.
-
-- [ ] **Pick a license.** None is included. Code and teaching text are often licensed separately (for example MIT for the code and a Creative Commons license for the text and figures).
-- [x] **Fix the browser tab title.** `src/shell/head-open.html` still says "From Neuron to Language Model". The page heading is "What is Artificial Intelligence? 101".
-- [x] **Add a public description and share card.** There is no `meta name="description"` and no Open Graph tags, so a shared link shows no preview.
-- [ ] **Add a byline and a way to report errors**, in the footer and the README.
-- [ ] **Verify every link** (see `docs/FACT-CHECK.md`).
-- [ ] **Recheck the living or deceased entries** in the people appendix.
-- [x] **Add a favicon.**
-
 ## Engineering
 
-- A link checker script that requests every external URL and reports failures.
 - Move shared CSS out of the section files into `src/css/` (see the table in `docs/ARCHITECTURE.md`).
 - A print stylesheet, so the page can be saved as a PDF handout with figures as still images.
 - Shareable links that open a specific 201 or 301 block when the page loads.

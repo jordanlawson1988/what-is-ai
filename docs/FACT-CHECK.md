@@ -1,6 +1,6 @@
 # Fact-check log
 
-The page has been through two research passes, both in December 2026. This file records what changed, what was deliberately left out, and what is still unverified. Keep it current: add a dated entry whenever a claim is checked or corrected.
+The page has been through two research passes and one verification pass, all in December 2026. This file records what changed, what was deliberately left out, and what is still unverified. Keep it current: add a dated entry whenever a claim is checked or corrected.
 
 ## Pass 1: applied
 
@@ -28,6 +28,15 @@ The page has been through two research passes, both in December 2026. This file 
 - Opening figure: weights move both up and down. Four code-card descriptions corrected.
 - Harness chapter: MCP's move to a Linux Foundation body, context engineering, task-length doubling from Kwa et al. 2025.
 
+## Pass 3: links and people, 9 December 2026
+
+- **Every external link was opened or confirmed.** 181 addresses were checked with `scripts/check-links.mjs` and then compared with what the page says each one is. 168 were opened and matched, including all 66 arXiv papers (title and authors checked through the arXiv API), every Wikipedia page and every nobelprize.org page. 12 sit on sites that refuse scripts (Britannica, ACM, Axios, four DOIs, two PubMed Central papers, VentureBeat) and were confirmed through Crossref, Europe PMC or a search for the exact title.
+- **Three links replaced.** CERN moved its history page. The Bell Labs record for Shannon's 1951 paper had turned into a generic listing, so the link now goes to the paper's DOI. The ImageNet "About" page refused every connection, so the 2009 entry now cites the ImageNet paper (Deng et al., CVPR 2009), which is where the 3.2 million figure comes from.
+- **No wrong paper and no wrong author was found.** Seven papers show a year one later on the page than on arXiv, because the page gives the conference or journal year.
+- **One source added.** The Google DeepMind result in chapter 13 had no link. It now cites the team's post of 26 March 2025.
+- **Six details checked against the papers themselves**, all as the page states them: AlexNet's 15.3 against 26.2 percent top-5 error (the 15.3 is the ensemble entry; one network alone scored 18.9), Voita et al.'s 38 of 48 heads for 0.15 BLEU, the citation audit's 51.5 and 74.5 percent (Liu, Zhang and Liang), the 21 million passage index (Lewis et al.), the sparse-autoencoder dictionary sizes, and the DeepMind report.
+- **People appendix.** All 36 entries were checked against Wikidata and the current English Wikipedia page: 17 deceased, each with a matching year of death, and 19 living. A search for a 2025 or 2026 death or obituary was run for each of the 19 and found none. No entry changed.
+
 ## Deliberately left out
 
 - **Updated 2026 spending total.** A figure of 720 to 740 billion dollars appeared only in secondary trackers. The page keeps the February 2026 forecast of about 650 billion and says guidance rose later. Replace it once the companies' full-year numbers are out (early 2027).
@@ -35,10 +44,9 @@ The page has been through two research passes, both in December 2026. This file 
 
 ## Still unverified
 
-- **Links.** Two new paper links were confirmed by search (Kwa et al., arXiv 2503.14499; Petrov et al., arXiv 2305.15425). Most other links, including roughly 20 arXiv links added with chapters 5, 6, 9, 12 and 13, were written from memory or from the research reports and have not been opened one by one. A link checker is on the roadmap.
-- **Living or deceased** in the people appendix came from pages that may have been cached. Recheck before publishing.
-- **Details from the research briefs, not from the papers themselves:** AlexNet's 15.3 versus 26.2 percent, the Voita pruning result (38 of 48 heads for 0.15 BLEU), the citation audit (51.5 and 74.5 percent), the 21 million passage index, sparse-autoencoder dictionary sizes, and the description of Google DeepMind's March 2025 report.
-- **GitHub Pages workflow** has never run.
+- **A very recent death.** The check above reads reference pages, which can lag by days. Three of the living are 79 or older (John Hopfield, born 1933; Seppo Linnainmaa, 1945; Paul Werbos, 1947). Recheck the appendix every few months.
+- **Two birth years.** Ashish Vaswani's 1980 rests on Wikipedia alone, and Wikidata disagrees. Alex Krizhevsky's is not published by any source good enough to cite, so the page leaves it out.
+- **Links that redirect.** Three resolve through a redirect today (the OpenAI tokens article, Anthropic's "Building effective agents", the MCP introduction). Run `npm run check:links` before each release.
 
 ## Claims that will go stale
 

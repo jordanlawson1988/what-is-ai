@@ -1,6 +1,6 @@
 # What is Artificial Intelligence? 101
 
-An interactive, single-page guide that teaches how AI and large language models work, from one neuron to agent harnesses, in the visual style of a 3Blue1Brown lecture. Author: Jordan Lawson. The goal is a page he can share with anyone, that is accurate enough to hold up in a classroom, and that will be published on GitHub.
+An interactive, single-page guide that teaches how AI and large language models work, from one neuron to agent harnesses, in the visual style of a 3Blue1Brown lecture. Author: Jordan Lawson. The goal is a page he can share with anyone that is accurate enough to hold up in a classroom. It is public: the page is live at https://what-is-ai-theta.vercel.app/ and the source is at https://github.com/jordanlawson1988/what-is-ai, so treat every file in the repository as something a stranger will read.
 
 Read `docs/CONTENT-GUIDE.md` before writing or changing any teaching text, and `docs/ARCHITECTURE.md` before touching a figure or adding a chapter. `docs/FACT-CHECK.md` records what has been verified and what has not.
 
@@ -29,7 +29,7 @@ First time only: `npm install` and `npx playwright install chromium`.
 3. **Every chapter needs at least one interactive 3D figure**, and more wherever a picture would carry a point. Be generous with visuals.
 4. **Figures must be honest.** Run a real calculation in the browser where one is possible. If values are invented or drawn by hand, the caption says so.
 5. **Claims carry sources**, linked where the claim appears, from papers, textbooks or primary pages. Do not add a claim you cannot source.
-6. **Teach. Do not describe the page.** No sentences about what the guide is, who it is for, what a course would cover, or what was asked for. Jordan removed this kind of wording twice.
+6. **Teach. Do not describe the page.** No sentences about what the guide is, who it is for, what a course would cover, or what was asked for. This kind of wording has been removed twice.
 7. **New material goes where it belongs in the sequence**, as a full chapter, never in a "bonus" or "going further" section. Then renumber everywhere (checklist in `docs/ARCHITECTURE.md`).
 8. **Chapter titles** give the technical name with a plain phrase in parentheses when the name alone would lose a beginner, for example "Gradient descent (rolling downhill)".
 9. **Phone first.** Check everything at 390 px wide. The page must never scroll sideways.
