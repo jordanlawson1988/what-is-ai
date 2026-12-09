@@ -1,0 +1,17 @@
+<style>
+#cv-life{aspect-ratio:4/3}
+@media (min-width:700px){#cv-life{aspect-ratio:16/9}}
+</style>
+<section class="sec" id="lifecycle">
+  <h2>How a model is made, then used</h2>
+  <p class="lead">People in the field split a model’s life in two. Training is when its numbers get set. Inference is when it gets used. Training has two phases of its own, and each has a name you will hear constantly.</p>
+  <figure class="fig">
+    <canvas id="cv-life" tabindex="0" role="img" aria-label="Five blocks in a row showing the stages of a model's life: data, pre-training, post-training, evaluation and inference. The pre-training block is by far the tallest."></canvas>
+    <div class="ctl chips" id="lf-chips" role="group" aria-label="Stages, in order"></div>
+    <div class="st-card" id="lf-card" aria-live="polite"></div>
+    <figcaption>Tap a block. The heights sketch the computing used by one training run and by a single answer. They are not measurements, and added up across every user, inference can rival training.</figcaption>
+  </figure>
+  <p>Training is the umbrella word for anything that changes the model’s weights, so pre-training and post-training are both training. The split is about purpose. Pre-training builds general knowledge out of raw text. Post-training shapes how that knowledge gets used.</p>
+  <p class="srcline">Sources: <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Ouyang et al., Training language models to follow instructions with human feedback, 2022</a>, <a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">OpenAI, Introducing ChatGPT</a>, <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Rafailov et al., Direct Preference Optimization, 2023</a>, <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">Meta, The Llama 3 Herd of Models, 2024</a>, <a href="https://arxiv.org/abs/2411.15124" target="_blank" rel="noopener">Tülu 3, 2024</a>, <a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener">DeepSeek-R1, 2025</a>. The terms are collected in <a href="#terms">the vocabulary</a> at the end.</p>
+</section>
+

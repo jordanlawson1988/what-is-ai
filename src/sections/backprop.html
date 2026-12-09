@@ -1,0 +1,73 @@
+<section class="sec" id="backprop">
+  <h2>Backpropagation</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">Gradient descent needs to know which way to nudge every weight. Backpropagation works that out for all of them in one sweep, running backward from the error.</p>
+  <figure class="fig">
+    <canvas id="cv-bp" tabindex="0" role="img" aria-label="A small neural network with two inputs, two hidden layers and one output. A yellow signal travels forward through it, then a red error signal travels backward, thickening the connections that contributed most to the mistake."></canvas>
+    <div class="ctl">
+      <button class="btn go" type="button" id="bp-slow">Train one step, slowly</button>
+      <button class="btn" type="button" id="bp-fast">Train 50 steps</button>
+      <button class="btn" type="button" id="bp-reset">Start over</button>
+    </div>
+    <div class="status" id="bp-status" aria-live="polite"></div>
+    <figcaption>A small network learning exclusive-or, the pattern from 1969 that a single layer cannot learn. It should answer 1 when exactly one input is 1. Yellow is the signal going forward. Red is the blame coming back, and a thicker red line contributed more to the error.</figcaption>
+  </figure>
+  <p>Watch one slow step. The inputs flow forward and the network gives an answer. The answer is compared with the right one. Then the error flows backward, and each connection is told how much of the mistake was its doing. Every weight moves a little in the direction that would have made the error smaller.</p>
+  <p>Researchers call this the credit assignment problem. “Blame” is shorthand. What each connection actually receives is a sensitivity: how much the error would change if that one weight moved slightly. A large value means the weight matters to this answer, not that it is faulty.</p>
+  <p>Press Train 50 steps a few times and watch the four answers settle toward 0, 1, 1 and 0.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">The chain rule, worked by hand</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">One backward pass, number by number</h3>
+
+      <p>Here is the smallest possible network, one weight and one bias, with real numbers in it. Engineers call a picture like this a computational graph. Each circle is one small operation. Step through it to watch the values go forward and the gradients come back.</p>
+      <figure class="fig">
+        <canvas id="cv-graph" tabindex="0" role="img" aria-label="A computational graph in 3D. An input and a weight are multiplied, a bias is added, the right answer is subtracted and the result is squared to give the loss. Values appear above each circle on the forward pass and gradients appear below on the backward pass."></canvas>
+        <div class="ctl"><button class="btn go" type="button" id="gp-next">Next step</button><button class="btn" type="button" id="gp-reset">Start over</button></div>
+        <div class="status" id="gp-status" aria-live="polite"></div>
+        <figcaption>Yellow numbers above a circle are values from the forward pass. Red numbers below are gradients from the backward pass: how much the loss would change if that value moved by a small amount.</figcaption>
+      </figure>
+      <p>Each operation only needs to know one local rule. Addition passes a gradient through unchanged. Multiplication hands each input the gradient times the other input. Squaring multiplies by twice the value. Chaining those local rules from the loss back to the weights is the whole of backpropagation, and software such as PyTorch does it automatically for graphs with billions of circles.</p>
+    
+<h3 class="sub2">The algebra</h3>
+        <p>Suppose <var>y</var> = 3<var>u</var> and <var>u</var> = 2<var class="cw">w</var>. Nudge <var class="cw">w</var> and <var>u</var> moves twice as far. <var>y</var> moves three times as far as <var>u</var>. So <var>y</var> moves six times as far as <var class="cw">w</var>. Rates multiply along a chain, and that is the chain rule:</p>
+        <div class="eq"><span class="frac"><span><var>dy</var></span><span><var>d</var><var class="cw">w</var></span></span> = <span class="frac"><span><var>dy</var></span><span><var>du</var></span></span> × <span class="frac"><span><var>du</var></span><span><var>d</var><var class="cw">w</var></span></span> = 3 × 2 = 6</div>
+        <p>A network is a long chain of steps like these. Backpropagation multiplies the rates together, starting at the <span class="cl">loss</span> and working back to each weight.</p>
+      <h3 class="sub2">With calculus</h3>
+        <p>Write <var>z</var><sup><var>l</var></sup> for the weighted sums in layer <var>l</var>, <var class="co">a</var><sup><var>l</var></sup> = σ(<var>z</var><sup><var>l</var></sup>) for its outputs, and δ<sup><var>l</var></sup> for the blame assigned to that layer. With a squared-error loss, the last layer <var>L</var> gets its blame directly from the error:</p>
+        <div class="eq"><span class="cl">δ</span><sup><var>L</var></sup> = (<var class="co">a</var><sup><var>L</var></sup> − <var>y</var>) ⊙ σ′(<var>z</var><sup><var>L</var></sup>)</div>
+        <p>Every earlier layer gets its blame from the layer after it, passed back through the same weights:</p>
+        <div class="eq"><span class="cl">δ</span><sup><var>l</var></sup> = ( (<var class="cw">W</var><sup><var>l</var>+1</sup>)<sup>T</sup> <span class="cl">δ</span><sup><var>l</var>+1</sup> ) ⊙ σ′(<var>z</var><sup><var>l</var></sup>)</div>
+        <p>And the slope for every weight in a layer is the blame times the signal that came in:</p>
+        <div class="eq"><span class="frac"><span>∂<var class="cl">L</var></span><span>∂<var class="cw">W</var><sup><var>l</var></sup></span></span> = <span class="cl">δ</span><sup><var>l</var></sup> (<var class="co">a</var><sup><var>l</var>−1</sup>)<sup>T</sup></div>
+        <p>These are written for one training example, sigmoid units and squared error. The symbol ⊙ means multiply entry by entry. The middle equation does the real work. It is why the method only needs one backward pass.</p>
+      
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Automatic differentiation, and the argument over credit</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">What can be proven</h3>
+        <p>Backpropagation is reverse-mode automatic differentiation applied to a network. For a function with <var>n</var> inputs and one output, reverse mode returns the entire gradient for a small constant multiple of the cost of evaluating the function once, however large <var>n</var> is. Forward mode would need one pass per input. That gap is the reason a model with billions of weights can be trained at all. The price is memory, because the backward pass needs every intermediate value from the forward pass.</p>
+        <p>The backward pass multiplies one Jacobian per layer. If those factors are mostly smaller than 1, the product shrinks toward zero as the network gets deeper. This is the vanishing gradient problem, analysed by Sepp Hochreiter in a 1991 thesis and by Bengio, Simard and Frasconi in 1994. Factors larger than 1 cause the opposite, exploding gradients, which are tamed by clipping. The LSTM, the ReLU activation, careful initialization, normalization layers and the residual connections inside Transformers all exist to keep that product close to 1.</p>
+      <h3 class="sub2">Watching the gradient vanish</h3>
+<p>This is a real network twelve layers deep, with random weights, measured live. Each bar is the size of the learning signal that reaches a layer, compared with its size at the last layer. The height scale is logarithmic, so each gridline is ten times smaller than the one above.</p>
+<figure class="fig">
+  <canvas id="cv-vg" tabindex="0" role="img" aria-label="Twelve bars, one for each layer of a deep network, showing how large the gradient is when it reaches that layer. With sigmoid units the bars shrink steeply toward the first layer. With ReLU they shrink less. With shortcut connections they stay level."></canvas>
+  <div class="ctl" role="group" aria-label="Network design">
+    <button class="btn" type="button" data-vg="sig" aria-pressed="true">Sigmoid units</button>
+    <button class="btn" type="button" data-vg="relu" aria-pressed="false">ReLU units</button>
+    <button class="btn" type="button" data-vg="skip" aria-pressed="false">ReLU with shortcuts</button>
+  </div>
+  <div class="status" id="vg-status" aria-live="polite"></div>
+  <figcaption>The last layer is on the right and the first is on the left. A layer whose bar has collapsed barely learns, however long training runs.</figcaption>
+</figure>
+
+<h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Who invented backpropagation?</dt><dd>The usual account credits <a href="https://www.nature.com/articles/323533a0" target="_blank" rel="noopener">Rumelhart, Hinton and Williams, 1986</a>. <a href="https://people.idsia.ch/~juergen/who-invented-backpropagation.html" target="_blank" rel="noopener">Jürgen Schmidhuber</a> argues the method is older: control theorists Kelley and Bryson in the early 1960s, Linnainmaa’s general algorithm in 1970, and Werbos applying it to neural networks in 1982. Where it stands: the 1986 paper did not invent the algorithm, but it showed that it learns useful hidden representations and made the field take notice.</dd><dt>Is the gradient really cheap?</dt><dd>In time, yes: reverse mode costs a small multiple of one forward pass (<a href="https://arxiv.org/abs/1502.05767" target="_blank" rel="noopener">Baydin et al., survey</a>). In memory, no. Every intermediate value has to be kept for the backward pass, which is why memory, not arithmetic, is often what limits the size of a training run.</dd><dt>Why did deep networks take so long to work?</dt><dd>Because gradients vanished or exploded on the way back through many layers. Shortcut connections, introduced in <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">ResNet, 2015</a>, were a turning point, and every Transformer uses them.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+

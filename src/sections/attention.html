@@ -1,0 +1,85 @@
+<style>
+#cv-ctx{aspect-ratio:4/5}
+#cv-vec{aspect-ratio:4/3}
+@media (min-width:700px){#cv-vec{aspect-ratio:16/8}}
+.vec .nums{display:block;margin-top:6px;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.7;word-spacing:.2em}
+.vec .neg{color:var(--brown)}
+@media (min-width:700px){#cv-ctx{aspect-ratio:16/10}}
+.code{font:400 .9rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--stage);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:14px 0;color:var(--text)}
+.practice{margin:0 0 1em;padding-left:1.2em;max-width:64ch}
+.practice li{margin:0 0 .55em}
+</style>
+<section class="sec" id="attention">
+  <h2>Words as vectors, and attention</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">A network only works on numbers, so every word has to become numbers first. Then the model needs a way for each word to take the rest of the sentence into account. That second part is attention, the idea at the center of the Transformer.</p>
+  <p>Step one is turning words into numbers. Every word, or piece of a word, has an entry in the model’s vocabulary, and the first thing that happens is a lookup: the word is replaced by that entry’s ID number. The ID is then swapped for a long list of numbers, the word’s vector. Tap a word to see its list.</p>
+  <figure class="fig">
+    <canvas id="cv-vec" tabindex="0" role="img" aria-label="Five rows of bars in 3D, one row for each word of the sentence the dog chased the ball. Each row has 24 bars, one for each number in that word's vector, rising for positive numbers and dropping below the floor for negative ones."></canvas>
+    <div class="ctl chips" id="vec-chips" role="group" aria-label="Words in the sentence"></div>
+    <div class="status vec" id="vec-out" aria-live="polite"></div>
+    <figcaption>Each row is one word of “the dog chased the ball”. Each bar is one number in that word’s vector, up for positive and down for negative. Both copies of “the” get the same ID and the same vector. The IDs and values are invented for illustration, and only 24 numbers are drawn per word. The original Transformer used 512, and larger models use more. A real vocabulary has tens of thousands to a few hundred thousand entries.</figcaption>
+  </figure>
+  <p>A list that long cannot be pictured directly. Three numbers can, as a point in space, so the next figure shrinks every vector down to three to show what the full ones do.</p>
+  <figure class="fig">
+    <canvas id="cv-attn" tabindex="0" role="img" aria-label="Two views. First, words drawn as points in 3D space, with animals, foods, cities and people in separate clusters. Second, a sentence laid out in a row with arcs from the word it to the other words, thicker where the attention is stronger."></canvas>
+    <div class="ctl" role="group" aria-label="View">
+      <button class="btn" type="button" data-av="space" aria-pressed="true">Word space</button>
+      <button class="btn" type="button" data-av="king" aria-pressed="false">King and queen</button>
+      <button class="btn" type="button" data-av="s1" aria-pressed="false">It got tired</button>
+      <button class="btn" type="button" data-av="s2" aria-pressed="false">It rolled away</button>
+    </div>
+    <div class="fixed" id="attn-note"></div>
+    <figcaption>Positions and percentages here are placed by hand to show the idea. A real model learns them, and uses hundreds or thousands of dimensions where this figure has three.</figcaption>
+  </figure>
+  <p>In the word space each word is a point, and words used in similar ways sit close together. Nobody sorted them. The positions fall out of training, because words that appear in similar sentences get pushed toward similar numbers.</p>
+  <p>Now the sentences. The word “it” means nothing by itself. In one sentence it is the dog and in the other it is the ball, and the only clue is the ending. Attention works as a soft lookup. The word “it” sends out a query, compares it with a key from every other word, and takes back a blend of their values, weighted by how well each key matched. A Transformer does this for every word at once, in every layer.</p>
+  <p>The arcs in the figure are drawn by hand to show the idea. A real model has many attention patterns, called heads, in each of dozens of layers (the next chapter looks at them), and research has shown that attention weights alone do not fully explain what a model decides.</p>
+  <p>Attention is also only one part of a Transformer layer. Each layer has a feed-forward network as well, which holds most of the weights. Residual connections carry every word’s vector straight through, so each layer only adds an adjustment. Normalization keeps the numbers stable. GPT-style models add a causal mask, so a word can attend only to the words before it. That mask is what lets the model be trained to predict the next token.</p>
+  <p class="srcline">Sources: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., Attention Is All You Need, 2017</a>, <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Mikolov et al., 2013</a>, <a href="https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/" target="_blank" rel="noopener">Google Research, Transformer: A Novel Neural Network Architecture for Language Understanding, 2017</a>, which shows a real attention pattern for the word “it”. On the limits of reading attention as explanation: <a href="https://arxiv.org/abs/1902.10186" target="_blank" rel="noopener">Jain and Wallace, Attention is not Explanation, 2019</a>.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">Inside a Transformer</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">Inside a Transformer</h3>
+
+      <p>Attention is one part of a larger machine. A Transformer is a stack of identical layers, and each token’s vector travels up through all of them. Tap each part to see what it does.</p>
+      <figure class="fig">
+        <canvas id="cv-tfb" tabindex="0" role="img" aria-label="A tower of blocks showing the parts of a Transformer from bottom to top: turning tokens into vectors, self-attention, add and normalize, a feed-forward network, the layer repeated many times, and finally scores for every possible next token."></canvas>
+        <div class="ctl chips" id="tf-chips" role="group" aria-label="Parts of a Transformer, bottom to top"></div>
+        <div class="st-card" id="tf-card" aria-live="polite"></div>
+        <figcaption>One token’s path through a Transformer, read from the bottom up. The yellow line at the side is the residual stream, the running copy of the token’s vector that every part reads from and adds to.</figcaption>
+      </figure>
+      <p>One more piece makes training possible. A language model learns by predicting each next token, so it must not be allowed to see that token while predicting it. The causal mask enforces this by blocking attention to every later position.</p>
+      <figure class="fig">
+        <canvas id="cv-mask" tabindex="0" role="img" aria-label="A five by five grid of bars. Each row is one word of the sentence and each bar shows how much attention it pays to another word. With the causal mask on, every bar for a later word drops to zero."></canvas>
+        <div class="ctl"><button class="btn go" type="button" id="mask-btn" aria-pressed="false">Apply the causal mask</button></div>
+        <div class="status" id="mask-status" aria-live="polite"></div>
+        <figcaption>Each row is one word of “the dog chased the ball” and each bar is how much attention it pays to a word in that column. The weights are invented for illustration. Every row always adds up to 1.</figcaption>
+      </figure>
+      <p class="srcline">Source: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., Attention Is All You Need, 2017</a>. The original model stacked 6 layers. Current large models stack roughly 30 to 130.</p>
+    
+<h3 class="sub2">The algebra</h3>
+        <p>A word becomes a list of numbers called a vector. Two vectors are compared with the dot product: multiply them entry by entry and add up the results. A large positive answer means they point the same way.</p>
+        <div class="eq"><var>a</var> · <var>b</var> = <var>a</var><sub>1</sub><var>b</var><sub>1</sub> + <var>a</var><sub>2</sub><var>b</var><sub>2</sub> + … + <var>a</var><sub><var>n</var></sub><var>b</var><sub><var>n</var></sub></div>
+        <p>Directions in the space carry meaning. In 2013 Tomas Mikolov’s team reported that taking the vector for king, subtracting man and adding woman lands closest to the vector for queen. The result holds when the three starting words are excluded from the possible answers, so treat it as evidence that some relationships line up as roughly parallel directions, not as exact word arithmetic. Press King and queen to see the two matching arrows.</p>
+      <h3 class="sub2">With matrices</h3>
+        <p>Each word’s vector is multiplied by three learned matrices to make a query, a key and a value. Stack them for the whole passage as <var>Q</var>, <var>K</var> and <var>V</var>. Attention is then one line:</p>
+        <div class="eq">Attention(<var>Q</var>, <var>K</var>, <var>V</var>) = softmax( <span class="frac"><span><var>Q</var><var>K</var><sup>T</sup></span><span>√<var>d</var><sub><var>k</var></sub></span></span> ) <var>V</var></div>
+        <p><var>Q</var><var>K</var><sup>T</sup> holds a dot product for every pair of words, a score for how much one should attend to the other. Softmax turns each row of scores into weights that add up to 1, the percentages in the figure. Multiplying by <var>V</var> gives every word a weighted average of what the other words have to offer. Dividing by √<var>d</var><sub><var>k</var></sub>, the square root of the key length, keeps the scores in a range where training stays stable.</p>
+      
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Cost, position, and what attention does not explain</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">What can be proven</h3>
+        <p>Self-attention connects every position to every other in a single step. For a sequence of length <var>n</var> and vectors of width <var>d</var>, a layer costs O(<var>n</var><sup>2</sup><var>d</var>) operations, against O(<var>n</var><var>d</var><sup>2</sup>) for a recurrent layer. In exchange, the path between any two positions has length 1 where a recurrent network needs up to <var>n</var> steps, and the whole layer can be computed in parallel.</p>
+        <p>Attention by itself is blind to order: shuffle the input and the output shuffles the same way. Position therefore has to be added to the input, which the original paper did with sine and cosine waves of different frequencies. Most current models use rotary position embeddings instead. The <var>n</var><sup>2</sup> cost is also why long context windows are expensive. Yun and co-authors proved in 2020 that Transformers with positional encodings can approximate any continuous sequence-to-sequence function on a compact domain to arbitrary precision.</p>
+      <h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Do attention weights explain a model’s decision?</dt><dd><a href="https://arxiv.org/abs/1902.10186" target="_blank" rel="noopener">Jain and Wallace, 2019</a> showed that very different attention patterns can lead to the same prediction, and concluded that attention is not explanation. <a href="https://arxiv.org/abs/1908.04626" target="_blank" rel="noopener">Wiegreffe and Pinter, 2019</a> replied that this does not make attention useless as evidence. The working consensus is that attention weights are a hint, not a full account.</dd><dt>Is meaning really geometry?</dt><dd>The king and queen result made it look that way. <a href="https://aclanthology.org/2020.cl-2.7/" target="_blank" rel="noopener">Nissim, van Noord and van der Goot, 2020</a> showed it depends on excluding the starting words from the answers. Without that rule the nearest vector is often one of the inputs.</dd><dt>Does a Transformer need to be told word order?</dt><dd>The original design added sine waves to mark position. Most current models use <a href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">rotary position embeddings</a>. And <a href="https://arxiv.org/abs/2203.16634" target="_blank" rel="noopener">Haviv et al., 2022</a> found that models with a causal mask can work out position with no position signal at all.</dd><dt>Can a Transformer compute anything?</dt><dd><a href="https://arxiv.org/abs/1912.10077" target="_blank" rel="noopener">Yun et al., 2020</a> proved Transformers can approximate any continuous sequence-to-sequence function. Like the theorem in chapter 1, it shows such a model exists, not that training will find it.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+

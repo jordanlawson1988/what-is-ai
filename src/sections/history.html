@@ -1,0 +1,67 @@
+<style>
+.tl{margin:26px 0 0;background:var(--stage);border:1px solid var(--rule);border-radius:6px}
+.tl-scroll{overflow-x:auto;padding:0 22px}
+.tl-track{position:relative;min-width:1900px;height:96px}
+.tl-line{position:absolute;left:0;right:0;top:44px;height:1px;background:var(--muted);opacity:.6}
+.tl-band{position:absolute;top:14px;height:60px;background:rgba(201,138,91,.16);border-inline:1px dashed rgba(201,138,91,.55)}
+.tl-band span{position:absolute;top:2px;left:5px;font-size:.72rem;color:var(--brown);white-space:nowrap}
+.tl-tick{position:absolute;top:66px;transform:translateX(-50%);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl-dot{position:absolute;top:33px;width:22px;height:22px;margin-left:-11px;padding:0;border:0;background:none;cursor:pointer}
+.tl-dot::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.tl-dot[aria-current="true"]::before{inset:2px;background:var(--yellow);border-color:var(--yellow)}
+.tl-dot.up{top:11px}
+.tl-dot.dim{opacity:.28}
+.sub{font-size:1.42rem;line-height:1.2;margin:34px 0 10px}
+.srcline{color:var(--muted);font-size:.88rem}
+.tl .chips{border-top:0;border-bottom:1px solid var(--rule)}
+.ppl{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--rule)}
+.ppl li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.ppl h3{font-size:1.22rem;line-height:1.25;display:inline}
+.ppl .yrs{color:var(--muted);font-size:.92rem;margin-left:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ppl .st{display:inline-block;font-size:.78rem;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px;color:var(--muted)}
+.ppl .st.live{color:var(--green);border-color:var(--green)}
+.ppl p{font-size:.97rem;margin:6px 0 8px}
+.ppl .more{font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.ppl .yr{font:inherit;font-size:.86rem;color:var(--text);background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:3px 9px;cursor:pointer;font-variant-numeric:tabular-nums}
+.ppl .yr:hover{border-color:var(--muted)}
+.tl-card{padding:18px 18px 6px;border-top:1px solid var(--rule);min-height:24rem}
+.tl-year{font:600 2.3rem/1 var(--display);color:var(--yellow);font-variant-numeric:tabular-nums}
+.tl-who{color:var(--muted);margin:6px 0 10px;font-size:.95rem}
+.tl-card h3{font-size:1.32rem;line-height:1.2;margin-bottom:8px}
+.tl-card p{font-size:.98rem}
+.tl-field{color:var(--blue);font-size:.9rem}
+.tl-srch{color:var(--muted);font-size:.85rem;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--rule)}
+.tl-src{list-style:none;margin:0 0 12px;padding:0;font-size:.9rem;line-height:1.4}
+.tl-src li{margin:0 0 8px}
+.tl-src a{overflow-wrap:anywhere}
+.tl-nav{display:flex;gap:10px;align-items:center;padding:0 18px 16px}
+.tl-nav .count{margin-left:auto;color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+</style>
+<section class="sec" id="history">
+  <h2>Where the idea came from</h2>
+  <p class="lead">Neural networks took eighty years and two near-deaths to work. They also needed inventions from outside AI research: the computer itself, the transistor, the web and the graphics card.</p>
+  <p>The axis below is drawn to scale and starts in 1936 with Alan Turing and runs to 2025. The shaded stretches are the two <a href="https://en.wikipedia.org/wiki/AI_winter" target="_blank" rel="noopener">AI winters</a>, when funding and interest in the field collapsed. They are usually dated from about 1974 to 1980 and from the late 1980s to the early 1990s. The dates are conventions, not sharp events. Every entry links to its source, the original paper where there is one.</p>
+
+  <h3 class="sub">Geoffrey Hinton and his collaborators</h3>
+  <p>One name appears on this timeline more than any other. Geoffrey Hinton has worked on neural networks since finishing his PhD in 1978, almost always in small groups. In 1985, with David Ackley and Terry Sejnowski, he introduced the Boltzmann machine. In 1986, with David Rumelhart and Ronald Williams, he showed that backpropagation lets a network with hidden layers teach itself.</p>
+  <p>He has been at the University of Toronto since 1987. There, in 2006, he worked out with Simon Osindero and Yee-Whye Teh how to train a deep network one layer at a time, and in 2012 his students Alex Krizhevsky and Ilya Sutskever built AlexNet. He shared the 2018 Turing Award with Yann LeCun and Yoshua Bengio, and the 2024 Nobel Prize in Physics with John Hopfield. In 2023 he left Google so he could speak freely about the risks of AI.</p>
+  <p class="srcline">Sources: <a href="https://amturing.acm.org/award_winners/hinton_4791679.cfm" target="_blank" rel="noopener">ACM Turing Award profile</a>, <a href="https://www.nobelprize.org/prizes/physics/2024/hinton/facts/" target="_blank" rel="noopener">Nobel Prize facts</a>, <a href="https://en.wikipedia.org/wiki/Geoffrey_Hinton" target="_blank" rel="noopener">Wikipedia</a>. Press "Hinton and collaborators" below to step through only those entries.</p>
+
+  <div class="tl" id="tl">
+    <div class="ctl chips" id="tl-filter" role="group" aria-label="Which entries to step through">
+      <button class="btn" type="button" data-f="all" aria-pressed="true">Everything</button>
+      <button class="btn" type="button" data-f="h" aria-pressed="false">Hinton and collaborators</button>
+      <button class="btn" type="button" data-f="c" aria-pressed="false">Computing foundations</button>
+      <button class="btn" type="button" data-f="m" aria-pressed="false">Public milestones</button>
+    </div>
+    <div class="tl-scroll" id="tl-scroll"><div class="tl-track" id="tl-track"><div class="tl-line"></div></div></div>
+    <div class="tl-card" id="tl-card" aria-live="polite"></div>
+    <div class="tl-nav">
+      <button class="btn" type="button" id="tl-prev">Earlier</button>
+      <button class="btn go" type="button" id="tl-next">Later</button>
+      <span class="count" id="tl-count"></span>
+    </div>
+  </div>
+  <p style="margin-top:18px">Want to know more about someone on the timeline? <a href="#people">The people appendix</a> at the end of the page lists each of them, with their dates, what they did and a trusted page to read next.</p>
+</section>
+
