@@ -7,10 +7,15 @@
   "scripts": {
     "build": "node build.mjs",
     "check": "node build.mjs --check",
-    "test": "node build.mjs --check && node tests/smoke.mjs",
-    "serve": "npx --yes serve -l 4173 ."
+    "test": "node build.mjs --check && node --test tests/api.test.mjs && node tests/smoke.mjs && node tests/notes-e2e.mjs",
+    "test:api": "node --test tests/api.test.mjs",
+    "serve": "node scripts/dev-server.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "playwright": "^1.63.0"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
   }
 }
