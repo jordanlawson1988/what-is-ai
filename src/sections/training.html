@@ -1,0 +1,69 @@
+<section class="sec" id="training">
+  <h2>Training a language model</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">Everything so far comes together here. Take a network, show it text, have it guess what comes next, measure the surprise, send the blame backward and take a step downhill. Then do it again.</p>
+  <figure class="fig">
+    <canvas id="cv-lm" tabindex="0" role="img" aria-label="A 3D landscape over a 27 by 27 grid of letter pairs. It starts flat. As the model trains, ridges rise where one letter is often followed by another."></canvas>
+    <div class="ctl">
+      <button class="btn go" type="button" id="lm-5">Train 5 steps</button>
+      <button class="btn" type="button" id="lm-100">Train 100 steps</button>
+      <button class="btn" type="button" id="lm-write">Write again</button>
+      <button class="btn" type="button" id="lm-reset">Start over</button>
+    </div>
+    <div class="status" id="lm-status" aria-live="polite"></div>
+    <figcaption>A real language model, training in your browser. It is tiny: it reads a 460-letter story and learns to guess each letter from the one before. The floor is every pair of letters, and height is how likely the model thinks the second follows the first.</figcaption>
+  </figure>
+  <p>Before training, the surface is flat. Every letter is as likely as any other and the model writes noise. After a few steps ridges appear: t is followed by h, h by e, a space by t. Its writing starts to look like words. The objective and the loop are the ones used to pre-train ChatGPT or Claude: predict the next token, measure the loss, step downhill. The model inside those systems is vastly larger and built differently.</p>
+  <p>The differences are scale and memory. This model has 729 weights and looks back one letter. The largest models with published sizes range from about 400 billion weights (Meta’s Llama 3) to about a trillion (Kimi K2, a design that uses only 32 billion of them for any one token). Most closed labs do not publish their sizes. They read tokens where this one reads letters, and they use attention, the subject of the next chapter, to look back across whole documents. Getting there is mostly a matter of compute, as <a href="#compute">the section on compute</a> showed.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">Loss, softmax and cross-entropy</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">From scores to a choice: softmax and temperature</h3>
+<p>The network does not output a word. It outputs one raw score, called a logit, for every token it knows. Softmax turns the scores into probabilities, and one token is then drawn at random according to them. A setting called temperature divides the scores first. It is the main control over how predictable a model’s writing is.</p>
+<figure class="fig">
+  <canvas id="cv-temp" tabindex="0" role="img" aria-label="Six bars showing the probability of six possible next words. Lowering the temperature makes the tallest bar dominate. Raising it flattens the bars toward equal heights."></canvas>
+  <div class="sliders"><label for="temp-t">Temperature</label><input id="temp-t" type="range" min="0.2" max="2" step="0.05" value="1"><output id="temp-t-o" for="temp-t">1.00</output></div>
+  <div class="status" id="temp-status" aria-live="polite"></div>
+  <figcaption>Probabilities for the next word after “the whole team went out for”. The raw scores are invented. The softmax arithmetic is real.</figcaption>
+</figure>
+
+<h3 class="sub2">The algebra</h3>
+        <p>The model gives every possible next letter a probability. If it gave the letter that really came next a probability <var>p</var>, its <span class="cl">loss</span> on that guess is:</p>
+        <div class="eq"><var class="cl">loss</var> = −log<sub>2</sub> <var>p</var></div>
+        <p>A confident correct guess, <var>p</var> = 1, costs 0. A coin flip, <var>p</var> = ½, costs 1. One chance in 27 costs 4.75, which is where the figure starts. The unit is the bit, the same bit Claude Shannon defined in 1948. He estimated that English carries about one bit per letter once you account for everything a reader knows.</p>
+      <h3 class="sub2">With probability</h3>
+        <p>The network outputs one raw score <var>z</var> per possible token. Softmax turns scores into probabilities:</p>
+        <div class="eq"><var>p</var><sub><var>i</var></sub> = <span class="frac"><span><var>e</var><sup><var>z</var><sub><var>i</var></sub></sup></span><span>Σ<sub><var>j</var></sub> <var>e</var><sup><var>z</var><sub><var>j</var></sub></sup></span></span></div>
+        <p>The training loss is the average surprise over the whole text, called the cross-entropy:</p>
+        <div class="eq"><var class="cl">L</var>(<var class="cw">θ</var>) = − <span class="frac"><span>1</span><span><var>N</var></span></span> Σ<sub><var>t</var></sub> log <var>p</var><sub><var class="cw">θ</var></sub>(<var>x</var><sub><var>t</var></sub> | <var>x</var><sub>1</sub>, …, <var>x</var><sub><var>t</var>−1</sub>)</div>
+        <p>Here <var>x</var><sub><var>t</var></sub> is the token at position <var>t</var> and <var class="cw">θ</var> is all the weights. The model in the figure conditions on one previous letter. A Transformer conditions on everything in its context window.</p>
+      
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Likelihood, scaling laws and what the model has really learned</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">What can be proven</h3>
+        <p>By the chain rule of probability, any distribution over text factors into next-token predictions, <var>p</var>(<var>x</var>) = Π<sub><var>t</var></sub> <var>p</var>(<var>x</var><sub><var>t</var></sub> | <var>x</var><sub>&lt;<var>t</var></sub>). So a model of the next token is a complete model of text, with nothing left out. Minimising cross-entropy is maximum likelihood estimation, and since</p>
+        <div class="eq"><var>H</var>(<var>p</var>, <var>q</var>) = <var>H</var>(<var>p</var>) + <var>D</var><sub>KL</sub>(<var>p</var> ‖ <var>q</var>)</div>
+        <p>it is the same as minimising the KL divergence from the true distribution of text <var>p</var> to the model <var>q</var>. The entropy <var>H</var>(<var>p</var>) is a floor no model can beat.</p>
+        <p>How close a model gets is an empirical matter. Kaplan and co-authors found in 2020 that the loss of Transformer language models falls as a power law in the number of parameters, the size of the dataset and the compute spent, across many orders of magnitude. That regularity is what made it rational to build ever larger models. Hoffmann and co-authors refined it in 2022, showing that parameters and training tokens should be scaled up together.</p>
+      <h3 class="sub2">The scaling trade-off, drawn</h3>
+<p>Hoffmann and co-authors fitted one formula to hundreds of training runs. It predicts the loss from the number of parameters <var>N</var> and the number of training tokens <var>D</var>:</p>
+<div class="eq"><var class="cl">L</var>(<var>N</var>, <var>D</var>) = <var>E</var> + <span class="frac"><span><var>A</var></span><span><var>N</var><sup>α</sup></span></span> + <span class="frac"><span><var>B</var></span><span><var>D</var><sup>β</sup></span></span></div>
+<p>The surface below is that formula. A fixed compute budget buys a fixed product of <var>N</var> and <var>D</var>, the yellow line. Spending it all on size or all on data lands high up a wall. The lowest point on the line is the compute-optimal model.</p>
+<figure class="fig">
+  <canvas id="cv-chin" tabindex="0" role="img" aria-label="A 3D surface of predicted loss over model size and training data, sloping down toward large models trained on a lot of data. A yellow line marks every combination a fixed compute budget can buy, and a ball marks the lowest point on that line."></canvas>
+  <div class="sliders"><label for="chin-c">Compute budget</label><input id="chin-c" type="range" min="19.5" max="25" step="0.1" value="22.5"><output id="chin-c-o" for="chin-c"></output></div>
+  <div class="status" id="chin-status" aria-live="polite"></div>
+  <figcaption>Predicted loss from the Chinchilla law, using the constants refitted by Epoch AI in 2024 (<var>E</var> = 1.82, <var>A</var> = 482, <var>B</var> = 2085, α = 0.348, β = 0.366) and the usual estimate of training compute, 6<var>N</var><var>D</var> operations. Both floor axes are logarithmic. The constants printed in the original paper were found to be inconsistent with its own results, so this figure uses the refit. The rule of thumb that survives both is about 20 training tokens per parameter. Source: <a href="https://arxiv.org/abs/2404.10102" target="_blank" rel="noopener">Besiroglu et al., Chinchilla Scaling: A replication attempt</a>.</figcaption>
+</figure>
+
+<h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Bigger model or more data?</dt><dd><a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al., 2020</a> found that loss falls as a power law in parameters, data and compute, and read it as favoring very large models. <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al., 2022</a> pushed back: parameters and data should grow together. Their 70-billion-parameter Chinchilla, trained on more text, beat a 280-billion-parameter model that used the same compute.</dd><dt>Does it understand, or has it memorized?</dt><dd>Both happen. <a href="https://arxiv.org/abs/2012.07805" target="_blank" rel="noopener">Carlini et al., 2021</a> extracted hundreds of passages from GPT-2 word for word, and <a href="https://arxiv.org/abs/2202.07646" target="_blank" rel="noopener">a follow-up</a> found memorization grows with model size and with how often a passage was repeated in training. Yet <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">GPT-3</a> showed the same kind of model solving tasks it was never trained on, from a few examples in its prompt.</dd><dt>Why do models hallucinate?</dt><dd>A 2025 paper from OpenAI argues it is built into how models are trained and scored: tests reward a confident guess over admitting uncertainty, the way a student guesses on an exam with no credit for a blank (<a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener">Kalai et al.</a>).</dd><dt>Is scale all that matters?</dt><dd>Sutton’s <a href="https://en.wikipedia.org/wiki/Bitter_lesson" target="_blank" rel="noopener">Bitter Lesson</a> says general methods plus compute keep winning. Critics answer that it is an essay, not a study, and that architecture and data quality still decide who wins at a given scale.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+

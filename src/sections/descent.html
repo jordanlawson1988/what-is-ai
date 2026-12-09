@@ -1,0 +1,72 @@
+<style>
+.status{padding:12px 16px;border-top:1px solid var(--rule);font-size:.95rem;font-variant-numeric:tabular-nums;color:var(--muted);min-height:3.1em}
+.status b{color:var(--text);font-weight:500}
+#d-lr{accent-color:var(--green)}
+</style>
+<section class="sec" id="descent">
+  <h2>Gradient descent (rolling downhill)</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">To learn, a network measures how wrong it is, works out which direction would make it less wrong, and takes a small step that way. Then it repeats, millions of times.</p>
+
+  <figure class="fig">
+    <canvas id="cv-descent" tabindex="0" role="img" aria-label="A 3D landscape with two valleys and a hill. A ball sits on the surface and moves downhill one step at a time, leaving a trail."></canvas>
+    <div class="ctl">
+      <button class="btn go" type="button" id="d-run">Run</button>
+      <button class="btn" type="button" id="d-step">Take one step</button>
+      <button class="btn" type="button" id="d-drop">Drop the ball somewhere new</button>
+    </div>
+    <div class="sliders">
+      <label for="d-lr">Step size <var class="ce">η</var></label><input id="d-lr" type="range" min="0.02" max="1.6" step="0.01" value="0.25"><output id="d-lr-o" for="d-lr">0.25</output>
+    </div>
+    <div class="status" id="d-status" aria-live="polite"></div>
+    <figcaption>Each point on the floor is one setting of two weights. The height is the error at that setting, called the loss. Valleys are blue and high ground is brown.</figcaption>
+  </figure>
+
+  <p>Set the step size near 0.02 and the ball crawls. Push it past 1 and the ball overshoots the valley floor and bounces from wall to wall. Drop it in a few different places and it settles in different valleys, so where training starts affects where it ends.</p>
+  <p>A real network has billions of weights, which makes the real landscape billions of dimensions wide. Nobody can picture that, but the rule the ball follows is identical.</p>
+
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">The update rule, and the optimizers used in practice</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">Why real training uses momentum and Adam</h3>
+
+      <p>Real loss landscapes are rarely round bowls. They are full of long, narrow valleys that are steep from side to side and nearly flat along the floor. Plain gradient descent does badly in them. The slope points mostly at the steep walls, so the ball bounces from wall to wall and creeps along the floor.</p>
+      <figure class="fig">
+        <canvas id="cv-race" tabindex="0" role="img" aria-label="A long narrow valley in 3D with three trails racing along it: plain gradient descent zigzagging between the walls, momentum sweeping along the floor, and Adam taking even steps toward the lowest point."></canvas>
+        <div class="ctl"><button class="btn go" type="button" id="race-go">Race them</button><button class="btn" type="button" id="race-reset">Start over</button></div>
+        <div class="status" id="race-status" aria-live="polite"></div>
+        <figcaption>Three optimizers start at the same point on the same valley. Red is plain gradient descent. Green adds momentum. Yellow is Adam. These are the real update rules, running live. Adam with a fixed step size hovers near the bottom instead of settling, which is why real training shrinks the step size over time.</figcaption>
+      </figure>
+      <p>Momentum fixes the bouncing by giving the ball memory. Each step blends in the direction of the steps before it, so the side-to-side moves cancel out and the moves along the valley add up. Adam goes further and keeps a separate step size for every weight, shrinking it where gradients have been large and growing it where they have been small. AdamW, the version used to train language models, is Adam with one extra correction that gently pulls weights toward zero.</p>
+      <p class="srcline">Sources: <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">Kingma and Ba, Adam, 2014</a>, <a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener">Loshchilov and Hutter, Decoupled Weight Decay Regularization (AdamW), 2017</a>.</p>
+    
+<h3 class="sub2">The algebra</h3>
+        <p>Take one weight and plot the <span class="cl">loss</span> against it. You get a curve. At any point the curve has a slope: positive if the curve rises to the right, negative if it falls. To go down, move against the slope.</p>
+        <div class="eq"><var class="cw">w</var><sub class="cw">new</sub> = <var class="cw">w</var> − <var class="ce">η</var> × slope</div>
+        <p>The number <var class="ce">η</var> is the step size, usually called the learning rate. A steep slope gives a big step and a gentle slope a small one, so the ball slows down by itself as the ground flattens.</p>
+      <h3 class="sub2">With calculus</h3>
+        <p>With many weights there is one slope per weight. Collect them into a vector, the gradient:</p>
+        <div class="eq">∇<var class="cl">L</var> = ( <span class="frac"><span>∂<var class="cl">L</var></span><span>∂<var class="cw">w</var><sub class="cw">1</sub></span></span> , <span class="frac"><span>∂<var class="cl">L</var></span><span>∂<var class="cw">w</var><sub class="cw">2</sub></span></span> , … , <span class="frac"><span>∂<var class="cl">L</var></span><span>∂<var class="cw">w</var><sub class="cw">n</sub></span></span> )</div>
+        <p>The gradient points in the direction where the loss rises fastest, so every weight moves the opposite way at once:</p>
+        <div class="eq"><var class="cw">w</var> ← <var class="cw">w</var> − <var class="ce">η</var> ∇<var class="cl">L</var>(<var class="cw">w</var>)</div>
+        <p>Computing the exact gradient means running every training example through the network. In practice each step uses a small random batch of examples instead. The estimate is noisy but far cheaper, and that saving is the reason to do it. The noise may also help training avoid poor regions, though researchers still debate how much. This variant is stochastic gradient descent, or SGD.</p>
+        <p>Real language models do not use this plain rule. They use adaptive optimizers, mainly AdamW, which track each weight’s recent gradients and scale its step size to match.</p>
+      
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Guarantees, saddle points and open debates</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">What can be proven</h3>
+        <p>Suppose the loss is convex, a single bowl, and its gradient is β-Lipschitz, meaning the slope never changes faster than β. With a step size <var class="ce">η</var> ≤ 1/β, after <var>k</var> steps gradient descent satisfies</p>
+        <div class="eq"><var class="cl">L</var>(<var class="cw">w</var><sub><var>k</var></sub>) − <var class="cl">L</var>(<var class="cw">w</var>*) ≤ <span class="frac"><span>‖<var class="cw">w</var><sub>0</sub> − <var class="cw">w</var>*‖<sup>2</sup></span><span>2<var class="ce">η</var><var>k</var></span></span></div>
+        <p>so the gap to the best possible loss shrinks in proportion to 1/<var>k</var>. The condition on <var class="ce">η</var> is what you felt in the figure when large steps bounced.</p>
+        <p>Neural network losses are not convex. The guarantee weakens to reaching a point where the gradient is near zero, which could be a valley or a saddle. In very high dimensions saddle points turn out to be far more common than bad valleys (Dauphin and co-authors, 2014). Why descent still finds such good solutions in billions of dimensions is an active research question.</p>
+      <h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Does the noise in mini-batches help?</dt><dd>One influential paper found that training with very large batches tends to settle in sharp minima that generalize worse, which suggests the noise of small batches is useful (<a href="https://arxiv.org/abs/1609.04836" target="_blank" rel="noopener">Keskar et al., 2017</a>). The pushback is that the main reason for mini-batches is simply cost, and that sharpness itself is slippery: <a href="https://arxiv.org/abs/1703.04933" target="_blank" rel="noopener">Dinh et al., 2017</a> showed a network can be rewritten to look sharper without changing what it computes.</dd><dt>Are bad valleys the real obstacle?</dt><dd>For years the worry was getting stuck in poor local minima. <a href="https://arxiv.org/abs/1406.2572" target="_blank" rel="noopener">Dauphin et al., 2014</a> argued that in very high dimensions the common obstacle is the saddle point, flat in some directions and curved in others, and that true bad minima are rare.</dd><dt>Adam or plain SGD?</dt><dd>Language models are trained with <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">Adam</a> in its <a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener">AdamW</a> form. It is not the last word: some recent models report using newer optimizers such as Muon (<a href="https://arxiv.org/abs/2507.20534" target="_blank" rel="noopener">Kimi K2, 2025</a>).</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+

@@ -1,0 +1,48 @@
+<section class="sec" id="tokens">
+  <h2>Tokenization (how text becomes pieces)</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">A model cannot read letters or words. It reads numbered pieces called tokens, and a program called a tokenizer decides where the cuts go.</p>
+  <p>Common words get a single token. Rare words are spelled out of smaller pieces, the way a phrasebook has entries for frequent phrases and leaves you to spell the rest. The usual way to build the list of pieces is byte-pair encoding: start with single characters, find the pair of neighbors that occurs most often, merge that pair into one new symbol, and repeat.</p>
+<figure class="fig">
+  <canvas id="cv-bpe" tabindex="0" role="img" aria-label="Bars showing how often each adjacent pair of symbols occurs in a small set of words. The tallest pair is merged at each step."></canvas>
+  <div class="ctl"><button class="btn go" type="button" id="bpe-merge">Merge the most frequent pair</button><button class="btn" type="button" id="bpe-reset">Start over</button><input class="txtin" id="bpe-in" type="text" value="bugs" aria-label="A word to tokenize" maxlength="14"></div>
+  <div class="status" id="bpe-status" aria-live="polite"></div>
+  <figcaption>The training text is five words with counts: hug 10, pug 5, pun 12, bun 4, hugs 5. Each bar is how often a pair of neighboring symbols occurs. Type any word made of those letters to see how the merges learned so far would split it.</figcaption>
+</figure>
+  <p>Press the button three times. The tokenizer learns ug, then un, then hug, and the word hugs becomes two tokens. The box holds bugs, a word the tokenizer never saw, and it still splits cleanly into b, ug and s. Any word can be written this way, and the frequent ones come out short.</p>
+  <p>In English one token averages about four characters, or three quarters of a word. Everything a model does is counted in tokens: how much it can read at once, how fast it writes, and what an answer costs.</p>
+  <p class="srcline">Sources: <a href="https://arxiv.org/abs/1508.07909" target="_blank" rel="noopener">Sennrich, Haddow and Birch, 2016</a>, <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" target="_blank" rel="noopener">OpenAI, What are tokens and how to count them</a>, <a href="https://huggingface.co/learn/llm-course/chapter6/5" target="_blank" rel="noopener">Hugging Face course, Byte-Pair Encoding tokenization</a>.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">Byte-pair encoding, step by step</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">The first three merges, by hand</h3>
+<p>The training text in the figure is five words with counts: hug 10, pug 5, pun 12, bun 4, hugs 5. Count every pair of neighboring symbols across all of them. The pair u, g appears in hug, pug and hugs, so its count is 10 + 5 + 5 = 20, the highest. Merge it, count again, and repeat.</p>
+<div class="tblwrap"><table class="facts"><tr><th>Step</th><th>Most frequent pair</th><th>Count</th><th>New symbol</th></tr><tr><td>1</td><td>u + g</td><td>20</td><td>ug</td></tr><tr><td>2</td><td>u + n</td><td>16</td><td>un</td></tr><tr><td>3</td><td>h + ug</td><td>15</td><td>hug</td></tr></table></div>
+<p>After three merges the vocabulary is b, g, h, n, p, s, u, ug, un and hug. The ordered list of merges is the tokenizer. To split new text, the same merges are applied in the same order. They are fixed when the tokenizer is built and do not change with the input.</p>
+<h3 class="sub2">Real vocabularies</h3>
+<p>GPT-2 starts from the 256 possible byte values, so any text in any script can be encoded and no word is ever unknown. Its 50,257 tokens are those 256 bytes, 50,000 merges and one marker for the end of a text. Markers like that are called special tokens. They are reserved IDs for things such as the start of a reply or a change of speaker, and no merge ever produces them.</p>
+<div class="tblwrap"><table class="facts"><tr><th>Tokenizer</th><th>Vocabulary size</th></tr><tr><td>BERT (WordPiece)</td><td>30,522</td></tr><tr><td>GPT-2</td><td>50,257</td></tr><tr><td>GPT-3.5 and GPT-4 (cl100k)</td><td>about 100,000</td></tr><tr><td>Llama 3</td><td>128,000</td></tr><tr><td>GPT-4o and later (o200k)</td><td>about 200,000</td></tr><tr><td>Claude</td><td>not published</td></tr></table></div>
+<p>Byte-pair encoding has two common relatives. WordPiece, used in BERT, chooses each merge by how much it improves the fit to the training text. The unigram method starts with a very large vocabulary and prunes it down.</p>
+<h3 class="sub2">The trade-off in vocabulary size</h3>
+<p>Every token needs its own row in the embedding table of chapter 8. For GPT-2’s smallest model that is 50,257 rows of 768 numbers, about 38.6 million <span class="cw">weights</span> before the first layer. A larger vocabulary makes each text shorter in tokens, which saves computation in every layer. It also makes the table larger and leaves rare tokens with few examples to learn from.</p>
+<p class="srcline">Sources: <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">Radford et al., 2019 (GPT-2)</a>, <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">the Llama 3 paper</a>.</p>
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Where tokenization fails, and whether it matters</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">Three well-known failures</h3>
+<p>Spelling. Asked how many times a letter appears in a word, a model sees one to three tokens and no letters. It can answer only if it has memorized how each token is spelled.</p>
+<p>Arithmetic. The tokenizer used by GPT-3.5 and GPT-4 cuts a long number into chunks of up to three digits starting from the left, so the chunks do not line up with thousands, millions and so on. <a href="https://arxiv.org/abs/2402.14903" target="_blank" rel="noopener">Singh and Strouse, 2024</a> showed that grouping the digits from the right improves the same models’ arithmetic.</p>
+<p>Languages. <a href="https://arxiv.org/abs/2305.15425" target="_blank" rel="noopener">Petrov et al., 2023</a> compared 17 tokenizers and found the same text can need up to 15 times more tokens in one language than another. Users of those languages pay more, wait longer and fit less into the context window.</p>
+<h3 class="sub2">What has helped</h3>
+<p>Larger and more multilingual vocabularies have narrowed the language gap. Reasoning models now spell a word out letter by letter before counting. Models with tools hand arithmetic to a calculator or to code. None of these removes the cause, which is that the model never sees characters.</p>
+<h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Do tokenizers hold models back?</dt><dd>The case that they do rests on the measured failures above. The counterpoint is that every one of them has shrunk without changing the basic design. A more radical answer removes the tokenizer: <a href="https://arxiv.org/abs/2105.13626" target="_blank" rel="noopener">ByT5, 2021</a> reads raw bytes, and Meta’s <a href="https://arxiv.org/abs/2412.09871" target="_blank" rel="noopener">Byte Latent Transformer, 2024</a> reports matching token-based models at equal compute. Neither approach is standard in the large chat models yet.</dd><dt>Is a bigger vocabulary always better?</dt><dd>Larger vocabularies shorten texts, and Llama 3 reports more characters per token after growing its vocabulary to 128,000 (<a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">Llama 3 paper</a>). The cost is a larger embedding table and many rare tokens that the model sees too seldom to learn well.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+
+

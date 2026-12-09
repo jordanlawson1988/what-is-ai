@@ -1,0 +1,59 @@
+<section class="sec" id="harness">
+  <h2>Skills and harnesses</h2>
+  <p class="lvl"><b>101</b> The core idea</p>
+  <p class="lead">A trained model can only do one thing: read tokens and write more tokens. On this page that means text, though many current models also take in images and audio. Everything else you see an AI product do, such as opening files, searching, running code or checking its own work, comes from the software wrapped around the model. That software is the harness. Research papers often call it a scaffold or an agent framework.</p>
+  <figure class="fig">
+    <canvas id="cv-ctx" tabindex="0" role="img" aria-label="A tower of blocks inside a frame. The frame is the model's context window. Each step of a task adds a block: the system prompt, the user's request, a skill's instructions, tool requests, tool results and finally the answer."></canvas>
+    <div class="ctl">
+      <button class="btn go" type="button" id="cx-next">Next step</button>
+      <button class="btn" type="button" id="cx-reset">Start over</button>
+    </div>
+    <div class="st-card" id="cx-card" aria-live="polite"></div>
+    <figcaption>The frame is the context window, everything the model can see. The request in this example is “Find out why sales dropped in March and write me a summary.” Block sizes are a sketch.</figcaption>
+  </figure>
+  <p>Step through the example. Two things stand out. The model never touches a file or runs anything. It only writes requests, and the harness decides whether to carry them out. And the model re-reads the whole tower at every step, so what goes into the context, and what stays out, largely decides how well it does.</p>
+  <p>A skill is how teams manage that. It is a folder holding instructions, and sometimes scripts, for one kind of job. Only its one-line description sits in the context from the start. The full instructions load when a task calls for them, so a model can have hundreds of skills on hand without reading any it does not need.</p>
+  <h3 class="sub">What good practice looks like today</h3>
+  <ul class="practice">
+    <li>Keep the context small and relevant. Load instructions when they are needed, and leave everything else out.</li>
+    <li>Give the model tools with plain, exact descriptions. The Model Context Protocol, MCP, is an open standard for plugging tools and data sources into AI applications. Anthropic introduced it in 2024 and <a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/" target="_blank" rel="noopener">handed it to a Linux Foundation body in December 2025</a>.</li>
+    <li>Make it check its own work: run the tests, re-add the numbers, open the file it just wrote.</li>
+    <li>Keep a person in the loop for anything that cannot be undone, such as sending, paying or deleting.</li>
+    <li>Write evals, a set of test tasks with known good results, and re-run them whenever a prompt, a skill or the model changes.</li>
+  </ul>
+  <p class="srcline">Sources: <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic, Building effective agents, 2024</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Anthropic, Agent Skills overview</a>, <a href="https://modelcontextprotocol.io/introduction" target="_blank" rel="noopener">Model Context Protocol, introduction</a>.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">The agent loop</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">The basics</h3>
+        <p>Whatever you type is the prompt. The model sees your prompt plus everything else in its context window, and nothing more. It has no memory of other conversations unless the harness puts notes about them into the context. When an answer is poor, the first question to ask is what the model could see. Missing background is the commonest cause.</p>
+      <h3 class="sub2">The loop</h3>
+        <p>Stripped down, a harness is a short loop. Anthropic’s engineers describe an agent as a model using tools in a loop, guided by feedback from its environment.</p>
+        <div class="code">context = [system prompt, tool list, skill descriptions, request]
+repeat:
+    reply = model(context)
+    if reply asks for a tool:
+        result = run_tool(reply)      # after a permission check
+        context += [reply, result]
+    else:
+        return reply                  # the final answer</div>
+        <p>Most engineering effort goes into the parts around that loop: which tools exist and how they are described, what is allowed without asking a person, how the context is trimmed when it fills up, and how the work is verified before the loop ends.</p>
+        <p>Deciding what goes into the context window now has its own name, context engineering. Three common techniques: compaction, which summarizes older turns to free up room; memory files, which the agent writes and reads back later; and sub-agents, which do a side task in a context of their own and return only the result.</p>
+      
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Open problems, and the arguments around them</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">Open problems</h3>
+        <p>Long tasks compound errors. If each step succeeds independently with probability <var>p</var>, a task of <var>n</var> steps succeeds with probability <var>p</var><sup><var>n</var></sup>. At 99 percent per step, a 100-step task finishes cleanly about 37 percent of the time. Independence is a simplification, since real agents can notice an error and recover. Verification steps and checkpoints exist to make that recovery likely.</p>
+        <p>A second problem is that instructions and data share one channel. A tool result is text in the same context as the system prompt, so a web page or a file can contain text written to look like an instruction. This is called prompt injection, and no complete defence is known. Harnesses limit the damage with permissions and by treating tool results as untrusted.</p>
+        <p>Measurement is the third. An agent’s behaviour depends on the model, the harness, the tools and the task together, which makes results hard to compare and evals expensive to build well.</p>
+      <h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Can prompt injection be solved?</dt><dd><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">Greshake et al., 2023</a> showed that instructions hidden in a web page or file can hijack an agent that reads them. In December 2025 OpenAI said the problem is <a href="https://venturebeat.com/security/openai-admits-that-prompt-injection-is-here-to-stay" target="_blank" rel="noopener">unlikely ever to be fully solved</a>. Harnesses limit the damage with permissions and human approval.</dd><dt>Agent or workflow?</dt><dd>Anthropic’s engineers argue for the simplest design that works: a fixed sequence of model calls, called a workflow, when the steps are known in advance, and a free-running agent only when they are not (<a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>).</dd><dt>Do errors really compound?</dt><dd>The <var>p</var><sup><var>n</var></sup> sum assumes every step fails independently. Real agents can notice a mistake and recover, so the truth is better than the formula. One measure of progress is the length of task an agent can finish half the time, which <a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">Kwa et al., 2025</a> found had been doubling about every seven months. Such estimates move fast and carry wide error bars.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+
