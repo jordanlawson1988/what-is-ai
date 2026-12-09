@@ -1,35 +1,37 @@
 
 /* ---------- contents: routes by interest, with links straight into 201 and 301 ---------- */
+/* One list of sections, shared by the contents menu and the notes drawer: [id, title, description, chapter number, has 201 and 301]. */
+var SECTIONS=[
+ ['The big picture',[
+  ['grown','Written software and grown software','The opening figure: how an AI model differs from an ordinary program.'],
+  ['what-is-ai','What is AI?','Plain definitions, and why a model is judged on data it has not seen.'],
+  ['what-is-llm','What is an LLM?','A next-word predictor, with a demo you can type into.'],
+  ['map','How it all fits together','The whole system as a tower you can tap through, layer by layer.'],
+  ['lifecycle','How a model is made, then used','Pre-training, post-training and inference, in order.'],
+  ['compute','Why it works now: compute','How much computing power the recent progress took.'],
+  ['path','The path','All thirteen chapters in order, with a switch that opens every 201 or 301 block.']]],
+ ['The chapters',[
+  ['neuron','A neuron is a small function','The building block, and how layers of them make a network.',1,1],
+  ['history','Where the idea came from','A timeline from Alan Turing in 1936 to today.',2,0],
+  ['descent','Gradient descent (rolling downhill)','How a model improves by taking many small steps downhill.',3,1],
+  ['backprop','Backpropagation','How each weight finds out its share of a mistake.',4,1],
+  ['conv','Convolutional networks','How machines learned to see.',5,1],
+  ['tokens','Tokenization','How text is cut into the pieces a model reads.',6,1],
+  ['training','Training a language model','Learning to predict the next word, and what scale adds.',7,1],
+  ['attention','Words as vectors, and attention','How words become numbers, and how a Transformer relates them.',8,1],
+  ['heads','Attention heads','Many questions asked of a sentence at once, and what they cost in memory.',9,1],
+  ['reinforcement','Reinforcement learning','Learning from reward, and how human feedback shapes a model.',10,1],
+  ['harness','Skills and harnesses','The software around a model that lets it use tools and finish work.',11,1],
+  ['retrieval','Retrieval','Giving a model something to read before it answers.',12,1],
+  ['interp','Interpretability','Looking inside a trained model.',13,1]]],
+ ['Reference',[
+  ['people','The people','Who did what, and where to read more about each.'],
+  ['terms','The vocabulary','The field’s common terms in plain words.']]]
+];
 (function(){
   var host=document.getElementById('toc'),host2=document.getElementById('toc2'),dlg=document.getElementById('toc-dlg'),fab=document.getElementById('toc-fab');if(!host)return;
   ['neuron','descent','backprop','conv','tokens','training','attention','heads','reinforcement','harness','retrieval','interp'].forEach(function(id){var t=document.querySelectorAll('#'+id+' .tiers > .tier');if(t[0])t[0].id=id+'-201';if(t[1])t[1].id=id+'-301';});
-  var S=[
-   ['The big picture',[
-    ['grown','Written software and grown software','The opening figure: how an AI model differs from an ordinary program.'],
-    ['what-is-ai','What is AI?','Plain definitions, and why a model is judged on data it has not seen.'],
-    ['what-is-llm','What is an LLM?','A next-word predictor, with a demo you can type into.'],
-    ['map','How it all fits together','The whole system as a tower you can tap through, layer by layer.'],
-    ['lifecycle','How a model is made, then used','Pre-training, post-training and inference, in order.'],
-    ['compute','Why it works now: compute','How much computing power the recent progress took.'],
-    ['path','The path','All thirteen chapters in order, with a switch that opens every 201 or 301 block.']]],
-   ['The chapters',[
-    ['neuron','A neuron is a small function','The building block, and how layers of them make a network.',1,1],
-    ['history','Where the idea came from','A timeline from Alan Turing in 1936 to today.',2,0],
-    ['descent','Gradient descent (rolling downhill)','How a model improves by taking many small steps downhill.',3,1],
-    ['backprop','Backpropagation','How each weight finds out its share of a mistake.',4,1],
-    ['conv','Convolutional networks','How machines learned to see.',5,1],
-    ['tokens','Tokenization','How text is cut into the pieces a model reads.',6,1],
-    ['training','Training a language model','Learning to predict the next word, and what scale adds.',7,1],
-    ['attention','Words as vectors, and attention','How words become numbers, and how a Transformer relates them.',8,1],
-    ['heads','Attention heads','Many questions asked of a sentence at once, and what they cost in memory.',9,1],
-    ['reinforcement','Reinforcement learning','Learning from reward, and how human feedback shapes a model.',10,1],
-    ['harness','Skills and harnesses','The software around a model that lets it use tools and finish work.',11,1],
-    ['retrieval','Retrieval','Giving a model something to read before it answers.',12,1],
-    ['interp','Interpretability','Looking inside a trained model.',13,1]]],
-   ['Reference',[
-    ['people','The people','Who did what, and where to read more about each.'],
-    ['terms','The vocabulary','The field’s common terms in plain words.']]]
-  ];
+  var S=SECTIONS;
   var R=[
    ['new','I’m new to AI','Start with the big picture, in this order. Every chapter opens at its 101 level.',['grown','what-is-ai','what-is-llm','map','lifecycle','neuron','terms']],
    ['learn','How models learn','The maths builds up in this order. Tap 201 on any row to go straight to the working.',['neuron','descent','backprop','conv','training','reinforcement']],

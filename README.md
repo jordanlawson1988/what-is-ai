@@ -1,4 +1,4 @@
-# What is Artificial Intelligence? 101
+# What is Artificial Intelligence?
 
 An interactive, single-page guide to how AI and large language models work, starting from one artificial neuron and ending with the tools and harnesses that put models to work. Every idea has a 3D figure you can rotate and play with, and most of the figures run the real calculation in your browser: a small network trains, a tokenizer learns its merges, a gradient vanishes layer by layer.
 
@@ -32,8 +32,9 @@ You need Node 20 or newer.
 npm install
 npx playwright install chromium   # once, for the tests
 npm run build                     # join src/ into index.html
-npm test                          # check the build is current and run the browser test
-npm run serve                     # preview at http://localhost:4173
+npm test                          # build check, API tests, browser tests
+npm run test:api                  # API tests only
+npm run serve                     # preview at http://localhost:4173, with /api on an in-memory database
 ```
 
 The page is built from small files in `src/` that are joined in the order given by `src/manifest.json`. There is no framework and no bundler. Edit the files in `src/`, run the build, and commit `src/` and `index.html` together.
@@ -46,6 +47,12 @@ The page is built from small files in `src/` that are joined in the order given 
 - `docs/` how the project is organized, the writing rules, the fact-check log and the roadmap
 
 `CLAUDE.md` holds the working rules for anyone using Claude Code on this project.
+
+## Community notes
+
+Readers can add notes, votes, replies and reactions to any section. The API lives in `api/` and needs these environment variables on Vercel: `DATABASE_URL` (Neon), `SESSION_SECRET`, `MOD_TOKEN` and, optionally, `ABLY_API_KEY` for live updates. Locally none are needed. Opened from a file, the page has no notes.
+
+Moderating notes: open the drawer, choose Moderator at the foot and enter `MOD_TOKEN`. Details are in `docs/COMMUNITY-NOTES.md`.
 
 ## Accuracy
 

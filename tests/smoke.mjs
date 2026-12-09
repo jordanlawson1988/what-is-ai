@@ -111,6 +111,9 @@ for (const [size, width, height] of sizes) {
   }
   await page.waitForTimeout(300);
 
+  // Opened from a file there is no API, so the community notes tab and drawer are not rendered.
+  if (await page.$('#nt-tab') || await page.$('#nt-drawer')) fail(size, 'the notes tab or drawer is rendered on file://');
+
   const [scrollW, innerW] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   if (scrollW > innerW) fail(size, `page scrolls sideways (${scrollW}px wide in a ${innerW}px window)`);
   for (const e of errors) fail(size, `script error: ${e}`);
