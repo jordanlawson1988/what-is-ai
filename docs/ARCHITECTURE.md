@@ -47,7 +47,7 @@ The favicon is an inline PNG in `src/shell/head-open.html`, so a downloaded copy
 | `public/apple-touch-icon.png` | The home-screen icon on iOS |
 | `public/favicon.ico` | Crawlers that ask for `/favicon.ico` without reading the page |
 
-All three, and the inline icon, are cut from one screenshot of the network figure. `og:url` and `og:image` hold the full site address, because link previews need an absolute address. If the site moves to another domain, change both in `head-open.html`. The smoke test checks that the tab title matches the page heading and that every file the head names exists in `public/`.
+All three, and the inline icon, are cut from one screenshot of the network figure. `og:url` and `og:image` hold the full site address (`https://what-is-ai-theta.vercel.app/`), because link previews need an absolute address. If the site moves to another domain, change both in `head-open.html`. The smoke test checks that the tab title matches the page heading and that every file the head names exists in `public/`.
 
 ### Where shared CSS lives
 
