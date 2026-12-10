@@ -194,6 +194,14 @@ Production uses the Neon branch `main` and previews use the branch `develop`.
 
 All interface text follows `docs/CONTENT-GUIDE.md`.
 
+## Firewall
+
+One Vercel Firewall rule sits in front of the functions. It allows at most 600 requests a minute to any path under `/api/` from one IP address, counted in a fixed 60 second window. Past that it answers `429` without running a function or a database query. Pages outside `/api/` are not counted.
+
+The rule is named "Rate limit the notes API". It is kept in the Vercel project under Firewall, not in this repository, so a copy of the project has to add it again. The limits in `RATE` are stricter and still apply to every request the firewall lets through.
+
+The number is high so that a classroom sharing one address is not cut off. A drawer following live updates refetches its list at most once every 5 seconds, so 30 readers come to about 360 requests a minute. Vercel counts each of its regions separately.
+
 ## Moderating
 
 Open the drawer, choose Moderator at the foot, and paste the value of `MOD_TOKEN` from the Vercel project's environment variables. Hide takes a note and its replies off the page and can be undone. Delete cannot be undone. Three reports from different network addresses hide a note without a moderator.
