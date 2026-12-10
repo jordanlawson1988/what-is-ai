@@ -11,22 +11,31 @@
 ```
 index.html                  generated, self-contained, the thing that gets published
 build.mjs                   the build
-tests/smoke.mjs             browser test at phone and desktop sizes
+tests/smoke.mjs             browser test at phone and desktop sizes, on file://
+tests/notes-e2e.mjs         browser test of the notes drawer against the local server
+tests/api.test.mjs          API tests
+api/                        serverless functions for community notes
+db/schema.sql               the notes tables
+scripts/dev-server.mjs      local server: page, public/ and /api
 public/                     files served beside the page: share card, touch icon, favicon.ico
 vercel.json                 hosting: what is served, when a build runs
 src/manifest.json           ordered list of every part
-src/shell/                  the fixed wrapper: head, the footer and contents pop-up, closing tags
+src/shell/                  the fixed wrapper: head, the footer and contents pop-up, the notes drawer markup and style, closing tags
 src/css/base.css            colour tokens, type, page column
 src/sections/<id>.html      one file per section, named by the section's id
 src/js/core.js              opens the closure: colours, small maths helpers
 src/js/engine/              the 3D stage, surfaces, boxes, line and label helpers
 src/js/figures/             one file per figure, named <section>-<what it shows>
 src/js/data/                the timeline and people, and the glossary
-src/js/ui/                  the contents menu and the 101/201/301 switch
+src/js/ui/                  the contents menu, the notes drawer and the 101/201/301 switch
 src/js/start.js             starts the animation loop and closes the closure
 ```
 
 Sections in page order: `opening`, `what-is-ai`, `what-is-llm`, `map`, `lifecycle`, `compute`, `path`, then the thirteen chapters `neuron`, `history`, `descent`, `backprop`, `conv`, `tokens`, `training`, `attention`, `heads`, `reinforcement`, `harness`, `retrieval`, `interp`, then the appendices `people` and `terms`.
+
+### Community notes
+
+Readers leave notes in a drawer opened from a tab at the edge of the page. The markup and CSS are in `src/shell/notes-drawer.html`, outside `<main>`; the script is `src/js/ui/notes-drawer.js`. The section list is one variable, `SECTIONS`, declared in `contents-menu.js` and read by both the menu and the drawer. The drawer talks to `/api` (`api/`, backed by Postgres) and is not rendered when the page is opened from a file. `npm run serve` runs the page and the API together on an in-memory database. The contract, limits, copy and moderation are in `docs/COMMUNITY-NOTES.md`.
 
 ### Icons and the share card
 
@@ -38,7 +47,7 @@ The favicon is an inline PNG in `src/shell/head-open.html`, so a downloaded copy
 | `public/apple-touch-icon.png` | The home-screen icon on iOS |
 | `public/favicon.ico` | Crawlers that ask for `/favicon.ico` without reading the page |
 
-All three, and the inline icon, are cut from one screenshot of the network figure. `og:url` and `og:image` hold the full site address, because link previews need an absolute address. If the site moves to another domain, change both in `head-open.html`. The smoke test checks that the tab title matches the page heading and that every file the head names exists in `public/`.
+All three, and the inline icon, are cut from one screenshot of the network figure. `og:url` and `og:image` hold the full site address (`https://whatisai.dev/`), because link previews need an absolute address. If the site moves to another domain, change both in `head-open.html`. The smoke test checks that the tab title matches the page heading and that every file the head names exists in `public/`.
 
 ### Where shared CSS lives
 

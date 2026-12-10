@@ -69,6 +69,15 @@ for (const [size, width, height] of sizes) {
     if (!served || !existsSync(join(root, 'public', served))) fail(size, `the head points at "${served}" but public/ has no such file`);
   }
 
+  // The footer names the author, says where to report an error, and states the licence.
+  const foot = await page.evaluate(() => {
+    const f = document.querySelector('footer.end');
+    return { text: f ? f.textContent : '', links: f ? Array.from(f.querySelectorAll('a[href^="http"]')).map((a) => a.href) : [] };
+  });
+  if (!/Created by Jordan Lawson/.test(foot.text)) fail(size, 'the footer has no byline');
+  if (!foot.links.some((h) => /github\.com\/[^/]+\/[^/]+\/issues\/new$/.test(h))) fail(size, 'the footer has no link for reporting an error');
+  if (!foot.links.some((h) => h.startsWith('https://creativecommons.org/licenses/by/4.0'))) fail(size, 'the footer does not link the content licence');
+
   // The contents menu: every route lists something, and every row points at a real element.
   for (const route of await page.$$eval('#toc [data-r]', (bs) => bs.map((b) => b.dataset.r))) {
     await page.click(`#toc [data-r="${route}"]`);
@@ -101,6 +110,11 @@ for (const [size, width, height] of sizes) {
     }, id);
   }
   await page.waitForTimeout(300);
+
+  // Opened from a file there is no API, so the community notes tab and drawer are not rendered. A served copy shows the tab.
+  const notesShown = !!(await page.$('#nt-tab') || await page.$('#nt-drawer'));
+  if (page_url.startsWith('file:')) { if (notesShown) fail(size, 'the notes tab or drawer is rendered on file://'); }
+  else if (!notesShown) fail(size, 'the notes tab is missing on a served copy');
 
   const [scrollW, innerW] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   if (scrollW > innerW) fail(size, `page scrolls sideways (${scrollW}px wide in a ${innerW}px window)`);

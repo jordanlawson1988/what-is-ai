@@ -1,0 +1,129 @@
+<style>
+.nt-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;font:500 .95rem/1 var(--body);color:var(--text);background:var(--panel);border:1px solid var(--blue);border-right:0;border-radius:6px 0 0 6px;padding:14px 9px;min-height:40px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.nt-tab:hover{color:var(--blue)}
+.nt-tab[hidden]{display:none}
+.nt-tab .nt-tab-n{writing-mode:horizontal-tb;font:600 .78rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--bg);background:var(--blue);border-radius:9px;min-width:20px;padding:4px 6px;text-align:center}
+.nt-tab .nt-tab-n:empty{display:none}
+.nt-tab.nt-away{visibility:hidden}
+@media (max-width:600px){.nt-tab{top:auto;transform:none;right:16px;bottom:68px;writing-mode:horizontal-tb;border:1px solid var(--blue);border-radius:6px;padding:11px 14px;min-height:40px}}
+.nt{position:fixed;top:0;right:0;bottom:0;z-index:50;width:min(440px,100vw);height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--panel);color:var(--text);border-left:1px solid var(--blue);box-shadow:-10px 0 30px rgba(0,0,0,.45);font-size:.95rem;line-height:1.5;transform:translateX(0);transition:transform .22s ease}
+.nt[inert]{transform:translateX(104%);visibility:hidden;box-shadow:none;transition:transform .22s ease,visibility 0s .22s}
+@media (max-width:600px){html.nt-open,html.nt-open body{overflow:hidden}}
+.nt-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--rule)}
+.nt-top h2{font-size:1.3rem;line-height:1.2}
+.nt-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 16px 20px}
+.nt-live{flex:0 0 auto;margin:0;padding:7px 16px;font-size:.9rem;color:var(--green);border-bottom:1px solid var(--rule);max-width:none}
+.nt-live:empty{display:none}
+.nt-live.bad{color:var(--red)}
+.nt-intro{color:var(--muted);font-size:.9rem;line-height:1.45;margin:0 0 12px}
+.nt-sec{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.nt-sel{flex:1 1 200px;min-width:0;font:400 .95rem/1.2 var(--body);color:var(--text);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:9px 10px;min-height:42px;width:100%}
+.nt-go{font-size:.9rem;display:inline-flex;align-items:center;min-height:40px}
+.nt .btn{min-height:40px;padding:8px 12px;font-size:.9rem}
+.nt-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 4px}
+.nt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.nt-chips .btn[aria-pressed="true"]{border-color:var(--yellow);color:var(--yellow)}
+.nt-sort{display:flex;gap:6px}
+.nt-list{margin:6px 0 0;border-top:1px solid var(--rule)}
+.nt-msg{color:var(--muted);margin:14px 0}
+.nt-msg .btn{margin-top:8px;display:block}
+.nt-more{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+.nt-note{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.nt-note.nt-hidden{opacity:.6}
+.nt-vote{display:flex;flex-direction:column;align-items:center}
+.nt-v{width:40px;height:32px;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:4px;color:var(--muted);cursor:pointer;padding:0}
+.nt-v::before{content:"";width:13px;height:10px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.nt-v[data-act="down"]::before{transform:scaleY(-1)}
+.nt-v:hover:not(:disabled){color:var(--text)}
+.nt-v[aria-pressed="true"]{color:var(--yellow)}
+.nt-v:disabled{opacity:.35;cursor:default}
+.nt-score{font:600 1.05rem/1.2 var(--display);font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
+.nt-main{min-width:0}
+.nt-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 2px}
+.nt-by{font-weight:600}
+.nt-time{color:var(--muted);font-size:.85rem}
+.nt-badge{font-size:.78rem;line-height:1;border:1px solid var(--rule);border-radius:3px;padding:3px 6px;color:var(--muted)}
+.nt-badge.sug{border-color:var(--yellow);color:var(--yellow)}
+.nt-badge.hid{border-color:var(--red);color:var(--red)}
+.nt-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:none}
+.nt-text a{overflow-wrap:anywhere}
+.nt-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.nt-chip,.nt-add{font:500 .88rem/1 var(--body);color:var(--text);background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:6px 10px;min-height:32px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.nt-chip[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.nt-chip-n{font-variant-numeric:tabular-nums}
+.nt-add{color:var(--muted);min-width:40px;justify-content:center}
+.nt-pick{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.nt-pick button,.nt-emoji button{font:400 1.15rem/1 var(--body);background:var(--bg);border:1px solid var(--rule);border-radius:4px;width:40px;height:40px;cursor:pointer;padding:0}
+.nt-pick button:hover,.nt-emoji button:hover{border-color:var(--muted)}
+.nt-acts{display:flex;flex-wrap:wrap;gap:0 4px;align-items:center;margin-top:2px}
+.nt-act{font:400 .85rem/1 var(--body);color:var(--muted);background:none;border:0;border-radius:4px;padding:0 8px;min-height:32px;min-width:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.nt-act:hover{color:var(--text)}
+.nt-ask{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.88rem;margin-top:4px}
+.nt-replies{margin:8px 0 0;border-left:2px solid var(--rule);padding-left:12px}
+.nt-replies .nt-note{border-bottom:0;padding:8px 0 4px;grid-template-columns:34px minmax(0,1fr);column-gap:8px}
+.nt-replies .nt-v{width:34px}
+.nt-reply-form{margin-top:8px}
+.nt-reply-form .nt-count{display:block;margin-top:4px}
+.nt-field{width:100%;font:400 .95rem/1.45 var(--body);color:var(--text);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:9px 10px;min-height:42px}
+.nt-field::placeholder{color:var(--muted)}
+.nt-field:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
+textarea.nt-field{resize:vertical;min-height:84px;display:block}
+.nt-comp{margin:10px 0 4px}
+.nt-fake{display:block;width:100%;text-align:left;font:400 .95rem/1.45 var(--body);color:var(--muted);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:9px 10px;min-height:42px;cursor:text}
+.nt-fake[hidden]{display:none}
+.nt-fake:hover{border-color:var(--muted)}
+.nt-comp-top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.nt-comp-top .nt-field{flex:1 1 150px;width:auto;min-width:0}
+.nt-kind{display:flex;gap:6px}
+.nt-kind .btn[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.nt-emoji{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.nt-foot-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nt-count{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.nt-count.over{color:var(--red)}
+.nt-err{min-height:0;margin:8px 0 0;font-size:.9rem;color:var(--red)}
+.nt-err:empty{display:none}
+.nt-fine{color:var(--muted);font-size:.82rem;line-height:1.45;margin:10px 0 0}
+.nt-mod{margin-top:18px;padding-top:10px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nt-mod .nt-field{flex:1 1 160px;width:auto;min-width:0}
+@media (max-width:600px){
+ .nt-v{height:40px}.nt-act{min-height:40px}.nt-chip,.nt-add{min-height:40px}
+ .nt-replies .nt-v{height:40px}
+}
+</style>
+<button class="nt-tab" id="nt-tab" type="button" aria-controls="nt-drawer" aria-expanded="false" hidden>Notes<span class="nt-tab-n" id="nt-tab-n"></span></button>
+<aside class="nt" id="nt-drawer" aria-label="Community notes" inert>
+  <div class="nt-top"><h2>Notes</h2><button class="btn" type="button" id="nt-close">Close</button></div>
+  <p class="nt-live" id="nt-live" role="status" aria-live="polite"></p>
+  <div class="nt-scroll" id="nt-scroll">
+    <p class="nt-intro">Notes are written by readers. They are not part of the guide and have not been fact-checked.</p>
+    <div class="nt-sec">
+      <select class="nt-sel" id="nt-section" aria-label="Section"></select>
+      <a class="nt-go" id="nt-go" href="#">Go to section</a>
+    </div>
+    <div class="nt-bar">
+      <div class="nt-chips" id="nt-filter" role="group" aria-label="Show notes by kind"></div>
+      <div class="nt-sort" id="nt-sort" role="group" aria-label="Sort notes">
+        <button class="btn" type="button" data-sort="top" aria-pressed="true">Top</button>
+        <button class="btn" type="button" data-sort="new" aria-pressed="false">Newest</button>
+      </div>
+    </div>
+    <form class="nt-comp" id="nt-comp" novalidate autocomplete="off">
+      <button class="nt-fake" id="nt-comp-open" type="button" aria-expanded="false" aria-controls="nt-comp-body">Add a note about this section</button>
+      <div id="nt-comp-body" hidden>
+        <div class="nt-comp-top">
+          <input class="nt-field" id="nt-name" type="text" placeholder="Display name" aria-label="Display name" autocomplete="nickname" maxlength="64">
+          <div class="nt-kind" id="nt-kind" role="group" aria-label="Kind of note"></div>
+        </div>
+        <textarea class="nt-field" id="nt-body" rows="3" placeholder="Add a note about this section." aria-label="Your note"></textarea>
+        <div class="nt-emoji" id="nt-emoji" role="group" aria-label="Insert an emoji"></div>
+        <div class="nt-foot-row"><span class="nt-count" id="nt-count" aria-hidden="true"></span><span class="nt-row" style="margin:0"><button class="btn" type="button" id="nt-cancel">Cancel</button><button class="btn go" type="submit" id="nt-post">Post</button></span></div>
+        <p class="nt-err" id="nt-err" role="status" aria-live="polite"></p>
+        <p class="nt-fine">Posting saves your display name and an anonymous cookie that ties your notes and votes to this browser. No account is needed.</p>
+      </div>
+    </form>
+    <div class="nt-list" id="nt-list" data-state="loading" aria-live="off"></div>
+    <div class="nt-mod" id="nt-modbox"><button class="btn" type="button" id="nt-mod-link" aria-expanded="false">Moderator</button></div>
+  </div>
+</aside>
+
+<script>

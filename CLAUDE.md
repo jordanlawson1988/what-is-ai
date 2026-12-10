@@ -1,6 +1,6 @@
 # What is Artificial Intelligence?
 
-An interactive, single-page guide that teaches how AI and large language models work, from one neuron to agent harnesses, in the visual style of a 3Blue1Brown lecture. Author: Jordan Lawson. The goal is a page he can share with anyone, that is accurate enough to hold up in a classroom, and that will be published on GitHub.
+An interactive, single-page guide that teaches how AI and large language models work, from one neuron to agent harnesses, in the visual style of a 3Blue1Brown lecture. Author: Jordan Lawson. The goal is a page he can share with anyone that is accurate enough to hold up in a classroom. It is public: the page is live at https://whatisai.dev/ and the source is at https://github.com/jordanlawson1988/what-is-ai, so treat every file in the repository as something a stranger will read.
 
 Read `docs/CONTENT-GUIDE.md` before writing or changing any teaching text, and `docs/ARCHITECTURE.md` before touching a figure or adding a chapter. `docs/FACT-CHECK.md` records what has been verified and what has not.
 
@@ -9,7 +9,7 @@ Read `docs/CONTENT-GUIDE.md` before writing or changing any teaching text, and `
 ```
 npm run build   # join src/ into index.html (also syntax-checks the script)
 npm test        # confirm index.html is current, then run the browser smoke test
-npm run serve   # preview at http://localhost:4173
+npm run serve   # preview at http://localhost:4173, with the real /api on an in-memory Postgres
 ```
 
 First time only: `npm install` and `npx playwright install chromium`.
@@ -20,6 +20,7 @@ First time only: `npm install` and `npx playwright install chromium`.
 - `src/manifest.json` lists every source file in order. `build.mjs` joins them, nothing more. There is no bundler and no framework.
 - `src/sections/<id>.html` holds one section each (prose, figure markup, and any CSS that only that section uses).
 - `src/js/` holds the script as fragments of **one shared closure**. `core.js` opens it and `start.js` closes it, so a single fragment is not valid JavaScript by itself. Only the joined script can be checked, which `npm run build` does.
+- `api/` holds the serverless functions for community notes and `scripts/dev-server.mjs` serves the page and `/api` locally. The page loads no library for it. See `docs/COMMUNITY-NOTES.md`. Do not edit the drawer text without reading its copy table there.
 - After any change: `npm run build`, then `npm test`. Commit `src/` and `index.html` together.
 
 ## Rules Jordan has set (these came from his direct feedback)
@@ -29,11 +30,11 @@ First time only: `npm install` and `npx playwright install chromium`.
 3. **Every chapter needs at least one interactive 3D figure**, and more wherever a picture would carry a point. Be generous with visuals.
 4. **Figures must be honest.** Run a real calculation in the browser where one is possible. If values are invented or drawn by hand, the caption says so.
 5. **Claims carry sources**, linked where the claim appears, from papers, textbooks or primary pages. Do not add a claim you cannot source.
-6. **Teach. Do not describe the page.** No sentences about what the guide is, who it is for, what a course would cover, or what was asked for. Jordan removed this kind of wording twice.
+6. **Teach. Do not describe the page.** No sentences about what the guide is, who it is for, what a course would cover, or what was asked for. This kind of wording has been removed twice.
 7. **New material goes where it belongs in the sequence**, as a full chapter, never in a "bonus" or "going further" section. Then renumber everywhere (checklist in `docs/ARCHITECTURE.md`).
 8. **Chapter titles** give the technical name with a plain phrase in parentheses when the name alone would lose a beginner, for example "Gradient descent (rolling downhill)".
 9. **Phone first.** Check everything at 390 px wide. The page must never scroll sideways.
-10. **No external libraries.** The 3D engine is custom. Google Fonts is the only outside request.
+10. **No external libraries in the page.** The 3D engine is custom. Outside requests are limited to Google Fonts, the site's own `/api`, and Ably's event stream for live notes.
 11. **No logos, no copyrighted characters, no photos of real people.**
 
 ## Writing rules (short version)

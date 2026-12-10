@@ -27,6 +27,7 @@
     "src/sections/people.html",
     "src/sections/terms.html",
     "src/shell/after-sections.html",
+    "src/shell/notes-drawer.html",
     "src/js/core.js",
     "src/js/engine/scene.js",
     "src/js/engine/surface.js",
@@ -64,6 +65,7 @@
     "src/js/figures/heads-three-heads.js",
     "src/js/figures/heads-kv-cache.js",
     "src/js/ui/contents-menu.js",
+    "src/js/ui/notes-drawer.js",
     "src/js/ui/level-switch.js",
     "src/js/start.js",
     "src/shell/tail.html"
