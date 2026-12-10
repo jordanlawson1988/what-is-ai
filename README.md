@@ -2,7 +2,7 @@
 
 An interactive, single-page guide to how AI and large language models work, starting from one artificial neuron and ending with the tools and harnesses that put models to work. Every idea has a 3D figure you can rotate and play with, and most of the figures run the real calculation in your browser: a small network trains, a tokenizer learns its merges, a gradient vanishes layer by layer.
 
-**Read it at [what-is-ai-theta.vercel.app](https://what-is-ai-theta.vercel.app/).** You can also open `index.html` in any browser: it is one self-contained file with no install and no server.
+**Read it at [whatisai.dev](https://whatisai.dev/).** You can also open `index.html` in any browser: it is one self-contained file with no install and no server.
 
 ## What it covers
 

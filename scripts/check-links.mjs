@@ -16,7 +16,6 @@ const IGNORE_HOSTS = [
   'fonts.gstatic.com',
   'www.w3.org',
   'w3.org',
-  'what-is-ai-jordan-lawsons-projects.vercel.app',
 ];
 const CONCURRENCY = 6;
 const TIMEOUT_MS = 15000;

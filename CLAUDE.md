@@ -1,6 +1,6 @@
 # What is Artificial Intelligence?
 
-An interactive, single-page guide that teaches how AI and large language models work, from one neuron to agent harnesses, in the visual style of a 3Blue1Brown lecture. Author: Jordan Lawson. The goal is a page he can share with anyone that is accurate enough to hold up in a classroom. It is public: the page is live at https://what-is-ai-theta.vercel.app/ and the source is at https://github.com/jordanlawson1988/what-is-ai, so treat every file in the repository as something a stranger will read.
+An interactive, single-page guide that teaches how AI and large language models work, from one neuron to agent harnesses, in the visual style of a 3Blue1Brown lecture. Author: Jordan Lawson. The goal is a page he can share with anyone that is accurate enough to hold up in a classroom. It is public: the page is live at https://whatisai.dev/ and the source is at https://github.com/jordanlawson1988/what-is-ai, so treat every file in the repository as something a stranger will read.
 
 Read `docs/CONTENT-GUIDE.md` before writing or changing any teaching text, and `docs/ARCHITECTURE.md` before touching a figure or adding a chapter. `docs/FACT-CHECK.md` records what has been verified and what has not.
 
