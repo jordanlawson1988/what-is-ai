@@ -139,3 +139,7 @@ var{font-family:var(--display);font-style:italic;font-size:1.06em}
 .terms dl > div{display:grid;gap:2px 18px;padding:11px 0;border-bottom:1px solid var(--rule)}
 @media (min-width:700px){.terms dl > div{grid-template-columns:13rem 1fr}}
 .terms dd{margin:0;font-size:.96rem}
+
+/* ---------- transformer ---------- */
+#cv-tfrun,#cv-tfp{aspect-ratio:4/5}
+@media (min-width:700px){#cv-tfrun{aspect-ratio:16/10}#cv-tfp{aspect-ratio:16/9}}

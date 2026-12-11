@@ -9,7 +9,7 @@
     ['Machine learning','The part of AI in which a system improves at a task by learning from data. Deep learning is machine learning with many-layered neural networks.'],
     ['Token','The unit a model reads and writes. A common word is often one token and a rare word is split into several. In English a token averages about four characters.'],
     ['Embedding','The list of numbers a model uses to represent a token or a passage. Similar meanings get similar numbers.'],
-    ['Transformer','The network design, introduced in 2017, that nearly all large language models use. Its key part is attention.'],
+    ['Transformer','The network design, introduced in 2017, that nearly all large language models use. Its key part is attention.'],['Residual stream','The running copy of a token’s vector inside a Transformer. Each layer reads it and adds its result, instead of replacing it.'],['Feed-forward network','The part of each Transformer layer that works on one token’s vector at a time. It holds about two-thirds of the weights.'],['Layer normalization','A step that rescales a vector so its numbers stay in a steady range. RMSNorm is a cheaper variant.'],
     ['Context window','The maximum number of tokens, input plus output, that the model can work with at once. Anything outside it, the model cannot see.'],
     ['Tokenizer','The program that cuts text into tokens before the model sees it. Its vocabulary is fixed before training starts.'],
     ['Byte-pair encoding, BPE','The usual way to build a tokenizer: keep merging the most frequent pair of neighboring symbols until the vocabulary is the size you want.'],

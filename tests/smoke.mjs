@@ -91,6 +91,17 @@ for (const [size, width, height] of sizes) {
     }
   }
 
+  // The opening figure: Start over closes an open code card and the zoom, and growth plays again from stage 1.
+  if (await page.$('#gr-reset')) {
+    await page.click('#gr-next'); await page.click('#gr-zoom'); await page.click('#gr-langs button');
+    await page.click('#gr-reset');
+    const after = await page.evaluate(() => ({ code: !document.getElementById('gr-code').hidden, zoom: document.getElementById('gr-zoom').getAttribute('aria-pressed'), stage: document.getElementById('gr-status').textContent.match(/Stage (\d+)/)[1] }));
+    if (after.code || after.zoom === 'true' || after.stage !== '1') fail(size, `Start over left the opening figure at stage ${after.stage}, code card open ${after.code}, zoom ${after.zoom}`);
+    await page.waitForTimeout(2000);
+    const later = await page.evaluate(() => document.getElementById('gr-status').textContent.match(/Stage (\d+)/)[1]);
+    if (later === '1') fail(size, 'after Start over the opening figure did not start growing again');
+  }
+
   // Every figure draws something, and pressing its buttons does not throw.
   const canvases = await page.$$eval('canvas', (cs) => cs.map((c) => c.id));
   for (const id of canvases) {

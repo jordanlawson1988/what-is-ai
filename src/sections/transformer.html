@@ -1,0 +1,85 @@
+
+<section class="sec" id="transformer">
+  <h2>The Transformer (the whole stack, put together)</h2>
+  <p class="lead">Tokens, vectors, attention and heads are the parts. A Transformer stacks them into one machine. Each token’s vector travels up through a tall stack of identical layers, and every layer reads it, adds a small change, and passes it on. At the top, the vector becomes a score for every possible next token.</p>
+  <p>Each layer has two parts. Attention lets a token draw on the tokens before it. A feed-forward network then works on each token’s vector by itself. Tap each part of the stack to see what it does.</p>
+  <figure class="fig" data-fig="One token through a Transformer">
+    <canvas id="cv-tfb" tabindex="0" role="img" aria-label="A tower of blocks showing the parts of a Transformer from bottom to top: turning tokens into vectors, self-attention, add and normalize, a feed-forward network, the layer repeated many times, and finally scores for every possible next token."></canvas>
+    <div class="ctl chips" id="tf-chips" role="group" aria-label="Parts of a Transformer, bottom to top"></div>
+    <div class="st-card" id="tf-card" aria-live="polite"></div>
+    <figcaption>One token’s path through a Transformer, read from the bottom up. The yellow line at the side is the residual stream, the running copy of the token’s vector that every part reads from and adds to.</figcaption>
+  </figure>
+  <p>The running copy of a token’s vector is called the residual stream. No part replaces it. Each one reads the stream and adds its result back on, so the vector at the top is the vector that went in plus everything every layer wrote. That shortcut, the residual connection, came from image networks, where it made much deeper networks easier to train. It does the same job here.</p>
+  <p>The two parts have different jobs. Attention is the only step that moves information from one token to another. The feed-forward network sees one token at a time, and it holds about two-thirds of the weights. The next figure is a real Transformer, tiny and untrained, running in your browser. Step through it, then switch the second word.</p>
+  <figure class="fig" data-fig="A tiny Transformer, running" data-try>
+    <canvas id="cv-tfrun" tabindex="0" role="img" aria-label="Five rows of eight bars stacked from bottom to top, one row for each step of a two-layer Transformer: the vectors going in, then attention and feed-forward for layer 1 and layer 2. Each bar is one number in the last word’s vector, up for positive and down for negative. Short white marks show the same numbers for the other sentence."></canvas>
+    <div class="ctl" id="tr-sent" role="group" aria-label="Sentence">
+      <button class="btn" type="button" data-s="0" aria-pressed="true">the cat sat on the</button>
+      <button class="btn" type="button" data-s="1" aria-pressed="false">the dog sat on the</button>
+    </div>
+    <div class="ctl">
+      <button class="btn go" type="button" id="tr-next">Run the next step</button>
+      <button class="btn" type="button" id="tr-reset">Start over</button>
+    </div>
+    <div class="status" id="tr-status" aria-live="polite"></div>
+    <figcaption>Each row is the last word’s vector after one step, read from the bottom up. Blue bars are positive numbers and brown bars are negative. The white marks show the same numbers for the other sentence. The weights are random, not trained, so this model predicts nothing useful. The arithmetic is real: two layers, one attention head, vectors of 8 numbers, and normalization (RMSNorm) before each part, the arrangement GPT-2 uses.</figcaption>
+  </figure>
+  <p>Watch the white marks. Going in, the last word’s vector is identical in both sentences, because it is the same word in the same position. Only the attention step can change that, since it is the only step that looks at the other words. After it, the two vectors differ, and every later step carries the difference upward.</p>
+  <p>Like this one, a real Transformer starts with random weights. One training step then runs in a fixed order. The stack reads the text and makes its predictions, which is called the forward pass. The loss measures how wrong they were. <a href="#backprop">Backpropagation</a> works out each weight’s share of the error, and <a href="#descent">gradient descent</a> takes a small step. The next chapter runs that loop on a model you can train yourself.</p>
+  <p class="srcline">Sources: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., Attention Is All You Need, 2017</a>, <a href="https://transformer-circuits.pub/2021/framework/index.html" target="_blank" rel="noopener">Elhage et al., A Mathematical Framework for Transformer Circuits, 2021</a> (the residual stream), <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">He et al., Deep Residual Learning for Image Recognition, 2015</a>, <a href="https://arxiv.org/abs/2012.14913" target="_blank" rel="noopener">Geva et al., Transformer Feed-Forward Layers Are Key-Value Memories, 2020</a> (the two-thirds share).</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">One layer written out, and where the weights live</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">One layer, written out</h3>
+        <p>Call the stream for one token <var>x</var>. A layer in the GPT style normalizes before each part and adds the result back:</p>
+        <div class="eq"><var>h</var> = <var>x</var> + Attention(Norm(<var>x</var>))</div>
+        <div class="eq"><var>x</var>′ = <var>h</var> + FFN(Norm(<var>h</var>))</div>
+        <p>The feed-forward network is two matrices with a squashing function between them. Its inner width is usually four times the width of the stream:</p>
+        <div class="eq">FFN(<var>u</var>) = <var class="cw">W</var><sub class="cw">2</sub> max(0, <var class="cw">W</var><sub class="cw">1</sub><var>u</var> + <var class="cw">b</var><sub class="cw">1</sub>) + <var class="cw">b</var><sub class="cw">2</sub></div>
+        <p>The original Transformer of 2017 put normalization after the add instead, as LayerNorm(<var>x</var> + Sublayer(<var>x</var>)). GPT-2 moved it to the input of each part, the form above. Normalization itself rescales a vector so its numbers stay in a steady range. Layer normalization subtracts the mean and divides by the spread. RMSNorm, a cheaper variant, only divides by the root mean square.</p>
+        <p>Stack <var>N</var> of these layers. Before the first, each token is looked up in the embedding table and its position is marked. After the last, GPT-2 adds one more normalization, and a matrix turns the final vector into a score for every token in the vocabulary, and softmax turns the scores into probabilities.</p>
+<h3 class="sub2">Where the weights live</h3>
+        <p>Write <var>d</var> for the width of the stream. Attention has four <var>d</var> × <var>d</var> matrices, for queries, keys, values and the output, so 4<var>d</var><sup>2</sup> weights. The feed-forward network has two matrices of <var>d</var> × 4<var>d</var>, so 8<var>d</var><sup>2</sup>. A whole stack therefore holds about</p>
+        <div class="eq"><var>N</var><sub>params</sub> ≈ 12 · <var>n</var><sub>layers</sub> · <var>d</var><sup>2</sup></div>
+        <p>plus the embedding table, one row of <var>d</var> numbers per token in the vocabulary. For GPT-3, 12 × 96 × 12,288<sup>2</sup> is about 173.9 billion, and the table adds 50,257 × 12,288, about 0.6 billion. That gives 174.6 billion against the published 175.0 billion. The rest is biases and normalization, which the formula leaves out.</p>
+        <figure class="fig" data-fig="Where the weights live" data-try>
+          <canvas id="cv-tfp" tabindex="0" role="img" aria-label="One column split into three blocks, stacked: the embedding table at the bottom, attention in the middle and the feed-forward networks on top. Each block’s height is its share of all the weights for the chosen number of layers and width."></canvas>
+          <div class="ctl" id="tp-pre" role="group" aria-label="Published models">
+            <button class="btn" type="button" data-p="0" aria-pressed="false">GPT-3 Small</button>
+            <button class="btn" type="button" data-p="1" aria-pressed="false">GPT-2, largest</button>
+            <button class="btn" type="button" data-p="2" aria-pressed="true">GPT-3</button>
+          </div>
+          <div class="sliders">
+            <label for="tp-l">Layers</label><input id="tp-l" type="range" min="1" max="128" step="1" value="96"><output id="tp-l-o" for="tp-l">96</output>
+            <label for="tp-d">Width <var>d</var></label><input id="tp-d" type="range" min="64" max="16384" step="64" value="12288"><output id="tp-d-o" for="tp-d">12,288</output>
+          </div>
+          <div class="status" id="tp-status" aria-live="polite"></div>
+          <figcaption>The counts come from the formula above with a vocabulary of 50,257 tokens, the one GPT-2 and GPT-3 use. Biases, normalization and position tables are left out, which is why the totals land within about 1 to 2 percent of the published ones. Layer counts and widths are from the GPT-2 and GPT-3 papers.</figcaption>
+        </figure>
+        <p>Slide the width up and the feed-forward block settles at two-thirds of the total, the share Geva and colleagues report. Shrink the model and the embedding table takes a bigger share, because it grows with <var>d</var> while the layers grow with <var>d</var><sup>2</sup>.</p>
+        <div class="tblwrap"><table class="facts">
+          <thead><tr><th>Model</th><th>Layers</th><th>Width <var>d</var></th><th>Feed-forward width</th><th>Weights</th></tr></thead>
+          <tbody>
+            <tr><td>Original Transformer, base, 2017</td><td>6 + 6</td><td>512</td><td>2,048</td><td>about 65 million</td></tr>
+            <tr><td>GPT-2, largest, 2019</td><td>48</td><td>1,600</td><td>6,400</td><td>1,542 million</td></tr>
+            <tr><td>GPT-3, 2020</td><td>96</td><td>12,288</td><td>49,152</td><td>175.0 billion</td></tr>
+          </tbody>
+        </table></div>
+        <p class="srcline">Sources: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., 2017</a> (6 encoder and 6 decoder layers, widths 512 and 2,048), <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">Radford et al., Language Models are Unsupervised Multitask Learners, 2019</a> (GPT-2 sizes, vocabulary, normalization moved to the input), <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Brown et al., Language Models are Few-Shot Learners, 2020</a> (GPT-3 sizes, feed-forward four times the width), <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al., Scaling Laws for Neural Language Models, 2020</a> (the 12 · <var>n</var><sub>layers</sub> · <var>d</var><sup>2</sup> count), <a href="https://arxiv.org/abs/1607.06450" target="_blank" rel="noopener">Ba, Kiros and Hinton, Layer Normalization, 2016</a>, <a href="https://arxiv.org/abs/1910.07467" target="_blank" rel="noopener">Zhang and Sennrich, Root Mean Square Layer Normalization, 2019</a>.</p>
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Why the stack works, and whether it has to be a Transformer</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">What the structure guarantees</h3>
+        <p>Because every part adds to the stream, the final vector is a sum. Write <var>x</var><sub>0</sub> for the vector going in and <var>f</var><sub><var>i</var></sub> for what part <var>i</var> writes:</p>
+        <div class="eq"><var>x</var><sub>final</sub> = <var>x</var><sub>0</sub> + <var>f</var><sub>1</sub> + <var>f</var><sub>2</sub> + … + <var>f</var><sub>2<var>N</var></sub></div>
+        <p>Each <var>f</var><sub><var>i</var></sub> depends on everything written before it, so this is not a simple sum of independent pieces. But it does mean every layer reads from and writes to one shared space, the view Elhage and colleagues build on. It is also why the stream can be read part way up. Decoding each layer’s vector into the vocabulary shows the model’s guess taking shape, sharpening layer by layer toward the final answer.</p>
+        <p>The sum also keeps learning possible in a deep stack. In backpropagation, the gradient flows back along the plain additions without passing through every layer’s squashing functions, the problem chapter 4 shows with vanishing gradients.</p>
+      <h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Where should normalization go?</dt><dd>The original Transformer normalized after each add. <a href="https://arxiv.org/abs/2002.04745" target="_blank" rel="noopener">Xiong et al., 2020</a> showed that normalizing first, inside each part, lets training work without the slow warm-up of the learning rate that the original placement needed. The pushback is that the instability has a deeper cause: <a href="https://arxiv.org/abs/2004.08249" target="_blank" rel="noopener">Liu et al., 2020</a> traced it to how heavily each layer leans on its residual branch, and proposed a change to how the weights start, called Admin, to stabilize training. GPT-2 and GPT-3 both normalize first.</dd><dt>Is the stack a sequence of separate stages?</dt><dd>Reading the stream part way up, the <a href="https://arxiv.org/abs/2303.08112" target="_blank" rel="noopener">tuned lens</a> (Belrose et al., 2023) finds predictions refined layer by layer, which suggests each layer builds on the last. <a href="https://arxiv.org/abs/2407.09298" target="_blank" rel="noopener">Sun et al., 2024</a> found a surprising amount of uniformity in the middle layers: for some kinds of problem, skipping or reordering them lowers accuracy gradually instead of breaking the model. Both results fit a picture of gradual refinement more than a fixed assembly line, at least in the models tested.</dd><dt>Does it have to be attention?</dt><dd>Attention’s cost grows with the square of the text length, so researchers keep looking for alternatives. <a href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener">Gu and Dao, 2023</a> introduced Mamba, a state space model whose cost grows in a straight line, and reported that Mamba-3B outperforms Transformers of the same size and matches Transformers twice its size. The pushback is about memory for the text in front of the model. <a href="https://arxiv.org/abs/2402.01032" target="_blank" rel="noopener">Jelassi et al., 2024</a> found Transformers dramatically better at copying and retrieving information from context. <a href="https://arxiv.org/abs/2406.07887" target="_blank" rel="noopener">Waleffe et al., 2024</a> found pure Mamba models lagging on tasks that need copying or in-context learning, while a hybrid with a small share of attention layers beat a pure Transformer of the same size on all 12 standard tasks they tested. Where it stands: a little attention seems hard to give up, and how much a model needs is an open question.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>

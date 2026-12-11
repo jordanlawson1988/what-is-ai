@@ -33,7 +33,7 @@ src/js/ui/                  the contents menu, the notes drawer, the chapter chr
 src/js/start.js             starts the animation loop and closes the closure
 ```
 
-Sections in page order: `opening`, `what-is-ai`, `what-is-llm`, `map`, `lifecycle`, `compute`, `path`, then the thirteen chapters `neuron`, `history`, `descent`, `backprop`, `conv`, `tokens`, `training`, `attention`, `heads`, `reinforcement`, `harness`, `retrieval`, `interp`, then the appendices `people` and `terms`.
+Sections in page order: `opening`, `what-is-ai`, `what-is-llm`, `lifecycle`, `compute`, `map`, `path`, then the fourteen chapters `neuron`, `history`, `descent`, `backprop`, `conv`, `tokens`, `attention`, `heads`, `transformer`, `training`, `reinforcement`, `harness`, `retrieval`, `interp`, then the appendices `people` and `terms`.
 
 ### Community notes
 
