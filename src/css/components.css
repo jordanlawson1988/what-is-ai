@@ -1,0 +1,141 @@
+
+/* Shared component rules, moved out of the section files in the order they used to load.
+   redesign.css comes after this file and restyles most of them. */
+
+/* ---------- from opening.html ---------- */
+.fig canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:pan-y;cursor:grab}
+#cv-net{aspect-ratio:4/3}
+.fig canvas:active{cursor:grabbing}
+@media (min-width:700px){.fig canvas,#cv-net{aspect-ratio:16/10}}
+.toc-sub{color:var(--muted);font-size:.95rem;margin:4px 0 12px}
+.toc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.toc-note{color:var(--muted);font-size:.95rem;margin:14px 0 0}
+.toc-list{list-style:none;margin:0;padding:0}
+.toc-note + .toc-list{margin-top:10px;border-top:1px solid var(--rule)}
+.toc-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule)}
+.toc-list li:last-child{border-bottom:0}
+.toc-a{flex:1 1 auto;min-width:0;color:var(--text);text-decoration:none}
+.toc-a .d{display:block;color:var(--muted);font-size:.9rem;line-height:1.4;margin-top:2px}
+.toc-a:hover .t,.toc-a:focus-visible .t{color:var(--blue)}
+.toc-lvs{flex:0 0 auto;display:flex;gap:6px}
+.toc-fab[hidden]{display:none}
+.toc-dlg[open]{display:flex;flex-direction:column}
+.toc-dlg::backdrop{background:rgba(5,8,12,.72)}
+.toc-dlg-body{overflow:auto;padding:14px 16px 18px;-webkit-overflow-scrolling:touch}
+.toc-dlg .toc{margin:0;border:0;padding:0;background:none}
+[tabindex="-1"]:focus{outline:none}
+@media (max-width:520px){.toc-dlg{margin:auto auto 12px}}
+#cv-grow{aspect-ratio:3/5}
+#gr-code p{margin:0 0 4px;color:var(--text)}
+#gr-code .code{margin:10px 0 2px}
+@media (min-width:700px){#cv-grow{aspect-ratio:16/9}}
+
+/* ---------- from what-is-ai.html ---------- */
+.two{display:grid;gap:14px;margin:24px 0}
+@media (min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.two p{font-size:.97rem;margin:0 0 .6em}
+.two .io{color:var(--muted);font-size:.9rem;margin:0}
+.aside{color:var(--muted);font-size:.94rem}
+
+/* ---------- from what-is-llm.html ---------- */
+.nw-text b{font-weight:600;color:var(--yellow)}
+.nw-text .caret{display:inline-block;width:.55em;border-bottom:2px solid var(--muted);margin-left:.25em}
+.nw-bars{padding:10px 18px 18px;display:grid;gap:8px;min-height:11.5rem;align-content:start}
+.nw-row{display:grid;grid-template-columns:6.2rem 1fr 2.8rem;gap:10px;align-items:center;font-size:.95rem}
+.nw-row .bar{height:12px;background:var(--panel);border-radius:2px;overflow:hidden}
+.nw-row .bar i{display:block;height:100%;background:var(--blue-deep)}
+.nw-row.top .bar i{background:var(--yellow)}
+.nw-row.top .w{color:var(--yellow)}
+.nw-row .pc{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.nw-done{color:var(--muted);font-size:.95rem}
+.parts{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+.parts dd{margin:0;font-size:.98rem;max-width:58ch}
+
+/* ---------- from map.html ---------- */
+#cv-stack{aspect-ratio:3/4}
+@media (min-width:700px){#cv-stack{aspect-ratio:16/11}}
+.chips{gap:8px}
+.st-card p{font-size:.98rem}
+.st-card .where{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.st-card a.btn{display:inline-block;text-decoration:none}
+
+/* ---------- from lifecycle.html ---------- */
+#cv-life{aspect-ratio:4/3}
+@media (min-width:700px){#cv-life{aspect-ratio:16/9}}
+
+/* ---------- from neuron.html ---------- */
+.sliders label{font-size:.95rem}
+var{font-family:var(--display);font-style:italic;font-size:1.06em}
+.cw{color:var(--blue)} .co{color:var(--yellow)} .cl{color:var(--red)} .ce{color:var(--green)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15}
+.frac > span:first-child{border-bottom:1px solid currentColor;padding:0 4px 1px}
+.frac > span:last-child{padding:1px 4px 0}
+
+/* ---------- from history.html ---------- */
+.tl-scroll{overflow-x:auto;padding:0 22px}
+.tl-track{position:relative;min-width:1900px;height:96px}
+.tl-line{position:absolute;left:0;right:0;top:44px;height:1px;background:var(--muted);opacity:.6}
+.tl-band{position:absolute;top:14px;height:60px;background:rgba(201,138,91,.16);border-inline:1px dashed rgba(201,138,91,.55)}
+.tl-band span{position:absolute;top:2px;left:5px;font-size:.72rem;color:var(--brown);white-space:nowrap}
+.tl-tick{position:absolute;top:66px;transform:translateX(-50%);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl-dot{position:absolute;top:33px;width:22px;height:22px;margin-left:-11px;padding:0;border:0;background:none;cursor:pointer}
+.tl-dot::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.tl-dot[aria-current="true"]::before{inset:2px;background:var(--yellow);border-color:var(--yellow)}
+.tl-dot.up{top:11px}
+.tl-dot.dim{opacity:.28}
+.tl .chips{border-top:0;border-bottom:1px solid var(--rule)}
+.ppl{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--rule)}
+.ppl li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.ppl .yrs{color:var(--muted);font-size:.92rem;margin-left:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ppl .st{display:inline-block;font-size:.78rem;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px;color:var(--muted)}
+.ppl .st.live{color:var(--green);border-color:var(--green)}
+.ppl p{font-size:.97rem;margin:6px 0 8px}
+.ppl .more{font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.ppl .yr{font:inherit;font-size:.86rem;color:var(--text);background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:3px 9px;cursor:pointer;font-variant-numeric:tabular-nums}
+.ppl .yr:hover{border-color:var(--muted)}
+.tl-who{color:var(--muted);margin:6px 0 10px;font-size:.95rem}
+.tl-card p{font-size:.98rem}
+.tl-field{color:var(--blue);font-size:.9rem}
+.tl-srch{color:var(--muted);font-size:.85rem;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--rule)}
+.tl-src{list-style:none;margin:0 0 12px;padding:0;font-size:.9rem;line-height:1.4}
+.tl-src li{margin:0 0 8px}
+.tl-src a{overflow-wrap:anywhere}
+.tl-nav{display:flex;gap:10px;align-items:center;padding:0 18px 16px}
+.tl-nav .count{margin-left:auto;color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+
+/* ---------- from descent.html ---------- */
+.status b{color:var(--text);font-weight:500}
+#d-lr{accent-color:var(--green)}
+
+/* ---------- from attention.html ---------- */
+#cv-ctx{aspect-ratio:4/5}
+#cv-vec{aspect-ratio:4/3}
+@media (min-width:700px){#cv-vec{aspect-ratio:16/8}}
+.vec .nums{display:block;margin-top:6px;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.7;word-spacing:.2em}
+.vec .neg{color:var(--brown)}
+@media (min-width:700px){#cv-ctx{aspect-ratio:16/10}}
+.practice{margin:0 0 1em;padding-left:1.2em;max-width:64ch}
+.practice li{margin:0 0 .55em}
+
+/* ---------- from people.html ---------- */
+#cv-heads,#cv-kv,#cv-bpe,#cv-rag{aspect-ratio:4/3}
+@media (min-width:700px){#cv-heads,#cv-kv,#cv-bpe,#cv-rag{aspect-ratio:16/9}}
+.facts{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0;font-variant-numeric:tabular-nums}
+.facts th,.facts td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
+.facts th{color:var(--muted);font-weight:500}
+.tblwrap{overflow-x:auto}
+.txtin{font:inherit;color:var(--text);background:var(--stage);border:1px solid var(--rule);border-radius:4px;padding:9px 11px;min-width:0;flex:1 1 12rem}
+
+/* ---------- from terms.html ---------- */
+.tier,.tier-in{min-width:0}
+.tier-in p{font-size:.99rem}
+.debate{margin:0}
+.debate dd{margin:4px 0 0;font-size:.97rem;max-width:66ch}
+#cv-tfb{aspect-ratio:4/5}
+#cv-rlhf,#cv-temp,#cv-vg{aspect-ratio:4/3}
+@media (min-width:700px){#cv-rlhf,#cv-temp,#cv-vg{aspect-ratio:16/8}}
+@media (min-width:700px){#cv-tfb{aspect-ratio:16/10}}
+.terms dl{margin:0;border-top:1px solid var(--rule)}
+.terms dl > div{display:grid;gap:2px 18px;padding:11px 0;border-bottom:1px solid var(--rule)}
+@media (min-width:700px){.terms dl > div{grid-template-columns:13rem 1fr}}
+.terms dd{margin:0;font-size:.96rem}

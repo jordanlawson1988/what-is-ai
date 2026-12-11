@@ -39,10 +39,12 @@ npm run serve                     # preview at http://localhost:4173, with /api 
 
 The page is built from small files in `src/` that are joined in the order given by `src/manifest.json`. There is no framework and no bundler. Edit the files in `src/`, run the build, and commit `src/` and `index.html` together.
 
+- `src/css/` the colour tokens and type (`base.css`), shared component rules (`components.css`) and the page design (`redesign.css`)
 - `src/sections/` one file per section of the page
 - `src/js/engine/` the small 3D engine, drawn on a plain 2D canvas
 - `src/js/figures/` one file per interactive figure
 - `src/js/data/` the timeline, the people and the glossary
+- `src/js/ui/` the contents menu, the notes drawer, the chapter navigation and the 101/201/301 switches
 - `public/` the share card and icons that are served beside the page
 - `docs/` how the project is organized, the writing rules, the fact-check log and the roadmap
 

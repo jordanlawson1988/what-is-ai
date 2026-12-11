@@ -1,27 +1,16 @@
-<style>
-#cv-ctx{aspect-ratio:4/5}
-#cv-vec{aspect-ratio:4/3}
-@media (min-width:700px){#cv-vec{aspect-ratio:16/8}}
-.vec .nums{display:block;margin-top:6px;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.7;word-spacing:.2em}
-.vec .neg{color:var(--brown)}
-@media (min-width:700px){#cv-ctx{aspect-ratio:16/10}}
-.code{font:400 .9rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--stage);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;overflow-x:auto;white-space:pre;margin:14px 0;color:var(--text)}
-.practice{margin:0 0 1em;padding-left:1.2em;max-width:64ch}
-.practice li{margin:0 0 .55em}
-</style>
+
 <section class="sec" id="attention">
   <h2>Words as vectors, and attention</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">A network only works on numbers, so every word has to become numbers first. Then the model needs a way for each word to take the rest of the sentence into account. That second part is attention, the idea at the center of the Transformer.</p>
   <p>Step one is turning words into numbers. Every word, or piece of a word, has an entry in the model’s vocabulary, and the first thing that happens is a lookup: the word is replaced by that entry’s ID number. The ID is then swapped for a long list of numbers, the word’s vector. Tap a word to see its list.</p>
-  <figure class="fig">
+  <figure class="fig" data-fig="Words as vectors">
     <canvas id="cv-vec" tabindex="0" role="img" aria-label="Five rows of bars in 3D, one row for each word of the sentence the dog chased the ball. Each row has 24 bars, one for each number in that word's vector, rising for positive numbers and dropping below the floor for negative ones."></canvas>
     <div class="ctl chips" id="vec-chips" role="group" aria-label="Words in the sentence"></div>
     <div class="status vec" id="vec-out" aria-live="polite"></div>
     <figcaption>Each row is one word of “the dog chased the ball”. Each bar is one number in that word’s vector, up for positive and down for negative. Both copies of “the” get the same ID and the same vector. The IDs and values are invented for illustration, and only 24 numbers are drawn per word. The original Transformer used 512, and larger models use more. A real vocabulary has tens of thousands to a few hundred thousand entries.</figcaption>
   </figure>
   <p>A list that long cannot be pictured directly. Three numbers can, as a point in space, so the next figure shrinks every vector down to three to show what the full ones do.</p>
-  <figure class="fig">
+  <figure class="fig" data-fig="Attention in word space">
     <canvas id="cv-attn" tabindex="0" role="img" aria-label="Two views. First, words drawn as points in 3D space, with animals, foods, cities and people in separate clusters. Second, a sentence laid out in a row with arcs from the word it to the other words, thicker where the attention is stronger."></canvas>
     <div class="ctl" role="group" aria-label="View">
       <button class="btn" type="button" data-av="space" aria-pressed="true">Word space</button>
@@ -44,14 +33,14 @@
 <h3 class="sub2">Inside a Transformer</h3>
 
       <p>Attention is one part of a larger machine. A Transformer is a stack of identical layers, and each token’s vector travels up through all of them. Tap each part to see what it does.</p>
-      <figure class="fig">
+      <figure class="fig" data-fig="One token through a Transformer">
         <canvas id="cv-tfb" tabindex="0" role="img" aria-label="A tower of blocks showing the parts of a Transformer from bottom to top: turning tokens into vectors, self-attention, add and normalize, a feed-forward network, the layer repeated many times, and finally scores for every possible next token."></canvas>
         <div class="ctl chips" id="tf-chips" role="group" aria-label="Parts of a Transformer, bottom to top"></div>
         <div class="st-card" id="tf-card" aria-live="polite"></div>
         <figcaption>One token’s path through a Transformer, read from the bottom up. The yellow line at the side is the residual stream, the running copy of the token’s vector that every part reads from and adds to.</figcaption>
       </figure>
       <p>One more piece makes training possible. A language model learns by predicting each next token, so it must not be allowed to see that token while predicting it. The causal mask enforces this by blocking attention to every later position.</p>
-      <figure class="fig">
+      <figure class="fig" data-fig="The causal mask">
         <canvas id="cv-mask" tabindex="0" role="img" aria-label="A five by five grid of bars. Each row is one word of the sentence and each bar shows how much attention it pays to another word. With the causal mask on, every bar for a later word drops to zero."></canvas>
         <div class="ctl"><button class="btn go" type="button" id="mask-btn" aria-pressed="false">Apply the causal mask</button></div>
         <div class="status" id="mask-status" aria-live="polite"></div>

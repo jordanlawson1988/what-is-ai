@@ -1,14 +1,9 @@
-<style>
-.status{padding:12px 16px;border-top:1px solid var(--rule);font-size:.95rem;font-variant-numeric:tabular-nums;color:var(--muted);min-height:3.1em}
-.status b{color:var(--text);font-weight:500}
-#d-lr{accent-color:var(--green)}
-</style>
+
 <section class="sec" id="descent">
   <h2>Gradient descent (rolling downhill)</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">To learn, a network measures how wrong it is, works out which direction would make it less wrong, and takes a small step that way. Then it repeats, millions of times.</p>
 
-  <figure class="fig">
+  <figure class="fig" data-fig="The loss surface" data-try>
     <canvas id="cv-descent" tabindex="0" role="img" aria-label="A 3D landscape with two valleys and a hill. A ball sits on the surface and moves downhill one step at a time, leaving a trail."></canvas>
     <div class="ctl">
       <button class="btn go" type="button" id="d-run">Run</button>
@@ -32,7 +27,7 @@
 <h3 class="sub2">Why real training uses momentum and Adam</h3>
 
       <p>Real loss landscapes are rarely round bowls. They are full of long, narrow valleys that are steep from side to side and nearly flat along the floor. Plain gradient descent does badly in them. The slope points mostly at the steep walls, so the ball bounces from wall to wall and creeps along the floor.</p>
-      <figure class="fig">
+      <figure class="fig" data-fig="Three optimizers" data-try>
         <canvas id="cv-race" tabindex="0" role="img" aria-label="A long narrow valley in 3D with three trails racing along it: plain gradient descent zigzagging between the walls, momentum sweeping along the floor, and Adam taking even steps toward the lowest point."></canvas>
         <div class="ctl"><button class="btn go" type="button" id="race-go">Race them</button><button class="btn" type="button" id="race-reset">Start over</button></div>
         <div class="status" id="race-status" aria-live="polite"></div>

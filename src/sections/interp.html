@@ -1,9 +1,8 @@
 <section class="sec" id="interp">
   <h2>Interpretability (looking inside a model)</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">A model’s weights are grown by training and not written by people, so nobody knows in advance what any of them mean. Interpretability is the work of opening a trained network to find which internal patterns stand for which concepts, and how they combine.</p>
   <p>It resembles neuroscience on a brain where every cell can be recorded and edited. The first surprise was that single neurons rarely stand for single things. A network has more concepts to track than it has neurons, so it gives each concept a direction that mixes many neurons, and lets the directions overlap. This is called superposition.</p>
-<figure class="fig">
+<figure class="fig" data-fig="Superposition, trained live" data-try>
   <canvas id="cv-sup" tabindex="0" role="img" aria-label="Five colored arrows in 3D, one for each feature a tiny network is trying to store in only three dimensions. After training with rarely active features, all five arrows spread out and share the space."></canvas>
   <div class="ctl"><button class="btn go" type="button" id="sup-train">Train</button><button class="btn" type="button" id="sup-reset">Start over</button></div>
   <div class="sliders"><label for="sup-s">How rarely each feature is active</label><input id="sup-s" type="range" min="0" max="0.95" step="0.05" value="0.9"><output id="sup-s-o" for="sup-s">0.90</output></div>

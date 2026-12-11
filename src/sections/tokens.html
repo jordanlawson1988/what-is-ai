@@ -1,9 +1,8 @@
 <section class="sec" id="tokens">
   <h2>Tokenization (how text becomes pieces)</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">A model cannot read letters or words. It reads numbered pieces called tokens, and a program called a tokenizer decides where the cuts go.</p>
   <p>Common words get a single token. Rare words are spelled out of smaller pieces, the way a phrasebook has entries for frequent phrases and leaves you to spell the rest. The usual way to build the list of pieces is byte-pair encoding: start with single characters, find the pair of neighbors that occurs most often, merge that pair into one new symbol, and repeat.</p>
-<figure class="fig">
+<figure class="fig" data-fig="Byte-pair merges" data-try>
   <canvas id="cv-bpe" tabindex="0" role="img" aria-label="Bars showing how often each adjacent pair of symbols occurs in a small set of words. The tallest pair is merged at each step."></canvas>
   <div class="ctl"><button class="btn go" type="button" id="bpe-merge">Merge the most frequent pair</button><button class="btn" type="button" id="bpe-reset">Start over</button><input class="txtin" id="bpe-in" type="text" value="bugs" aria-label="A word to tokenize" maxlength="14"></div>
   <div class="status" id="bpe-status" aria-live="polite"></div>

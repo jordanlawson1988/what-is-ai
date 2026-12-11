@@ -1,8 +1,7 @@
 <section class="sec" id="conv">
   <h2>Convolutional networks (how machines learned to see)</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">A convolutional network slides small pattern detectors across an image. The same detector checks every position, and stacking layers of detectors builds up from edges to textures to whole objects.</p>
-<figure class="fig">
+<figure class="fig" data-fig="Kernels over an image" data-try>
   <canvas id="cv-conv" tabindex="0" role="img" aria-label="A small image drawn as a 3D landscape, where height is brightness. Buttons apply different kernels and the landscape changes to show where each one responds."></canvas>
   <div class="ctl" role="group" aria-label="Kernel to apply"><button class="btn" type="button" data-k="id" aria-pressed="true">The image</button><button class="btn" type="button" data-k="sx" aria-pressed="false">Vertical edges</button><button class="btn" type="button" data-k="sy" aria-pressed="false">Horizontal edges</button><button class="btn" type="button" data-k="bl" aria-pressed="false">Blur</button></div>
   <div class="status" id="conv-status" aria-live="polite"></div>
