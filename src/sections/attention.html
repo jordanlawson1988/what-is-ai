@@ -24,29 +24,22 @@
   <p>In the word space each word is a point, and words used in similar ways sit close together. Nobody sorted them. The positions fall out of training, because words that appear in similar sentences get pushed toward similar numbers.</p>
   <p>Now the sentences. The word “it” means nothing by itself. In one sentence it is the dog and in the other it is the ball, and the only clue is the ending. Attention works as a soft lookup. The word “it” sends out a query, compares it with a key from every other word, and takes back a blend of their values, weighted by how well each key matched. A Transformer does this for every word at once, in every layer.</p>
   <p>The arcs in the figure are drawn by hand to show the idea. A real model has many attention patterns, called heads, in each of dozens of layers (the next chapter looks at them), and research has shown that attention weights alone do not fully explain what a model decides.</p>
-  <p>Attention is also only one part of a Transformer layer. Each layer has a feed-forward network as well, which holds most of the weights. Residual connections carry every word’s vector straight through, so each layer only adds an adjustment. Normalization keeps the numbers stable. GPT-style models add a causal mask, so a word can attend only to the words before it. That mask is what lets the model be trained to predict the next token.</p>
+  <p>Attention is also only one part of a Transformer layer. Each layer has a feed-forward network as well, which holds most of the weights. Residual connections carry every word’s vector straight through, so each layer only adds an adjustment. Normalization keeps the numbers stable. GPT-style models add a causal mask, so a word can attend only to the words before it. That mask is what lets the model be trained to predict the next token. <a href="#transformer">Chapter 9</a> puts the whole layer together.</p>
   <p class="srcline">Sources: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., Attention Is All You Need, 2017</a>, <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Mikolov et al., 2013</a>, <a href="https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/" target="_blank" rel="noopener">Google Research, Transformer: A Novel Neural Network Architecture for Language Understanding, 2017</a>, which shows a real attention pattern for the word “it”. On the limits of reading attention as explanation: <a href="https://arxiv.org/abs/1902.10186" target="_blank" rel="noopener">Jain and Wallace, Attention is not Explanation, 2019</a>.</p>
   <div class="tiers">
     <details class="tier">
-      <summary><b>201</b><span class="tt">Inside a Transformer</span><span class="hint">tap to open</span></summary>
+      <summary><b>201</b><span class="tt">The causal mask, and attention in algebra</span><span class="hint">tap to open</span></summary>
       <div class="tier-in">
-<h3 class="sub2">Inside a Transformer</h3>
+<h3 class="sub2">The causal mask</h3>
 
-      <p>Attention is one part of a larger machine. A Transformer is a stack of identical layers, and each token’s vector travels up through all of them. Tap each part to see what it does.</p>
-      <figure class="fig" data-fig="One token through a Transformer">
-        <canvas id="cv-tfb" tabindex="0" role="img" aria-label="A tower of blocks showing the parts of a Transformer from bottom to top: turning tokens into vectors, self-attention, add and normalize, a feed-forward network, the layer repeated many times, and finally scores for every possible next token."></canvas>
-        <div class="ctl chips" id="tf-chips" role="group" aria-label="Parts of a Transformer, bottom to top"></div>
-        <div class="st-card" id="tf-card" aria-live="polite"></div>
-        <figcaption>One token’s path through a Transformer, read from the bottom up. The yellow line at the side is the residual stream, the running copy of the token’s vector that every part reads from and adds to.</figcaption>
-      </figure>
-      <p>One more piece makes training possible. A language model learns by predicting each next token, so it must not be allowed to see that token while predicting it. The causal mask enforces this by blocking attention to every later position.</p>
+      <p>A language model learns by predicting each next token, so it must not be allowed to see that token while predicting it. The causal mask enforces this by blocking attention to every later position.</p>
       <figure class="fig" data-fig="The causal mask">
         <canvas id="cv-mask" tabindex="0" role="img" aria-label="A five by five grid of bars. Each row is one word of the sentence and each bar shows how much attention it pays to another word. With the causal mask on, every bar for a later word drops to zero."></canvas>
         <div class="ctl"><button class="btn go" type="button" id="mask-btn" aria-pressed="false">Apply the causal mask</button></div>
         <div class="status" id="mask-status" aria-live="polite"></div>
         <figcaption>Each row is one word of “the dog chased the ball” and each bar is how much attention it pays to a word in that column. The weights are invented for illustration. Every row always adds up to 1.</figcaption>
       </figure>
-      <p class="srcline">Source: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., Attention Is All You Need, 2017</a>. The original model stacked 6 layers. Current large models stack roughly 30 to 130.</p>
+      <p class="srcline">Source: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., Attention Is All You Need, 2017</a>.</p>
     
 <h3 class="sub2">The algebra</h3>
         <p>A word becomes a list of numbers called a vector. Two vectors are compared with the dot product: multiply them entry by entry and add up the results. A large positive answer means they point the same way.</p>

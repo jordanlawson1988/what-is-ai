@@ -14,10 +14,10 @@
    {k:'Random weights',n:5,x:'Engineers build the whole network and set its weights at random. It can do nothing useful yet.',h:'#neuron',c:'Chapter 1'},
    {k:'A way to improve',n:12,x:'Gradient descent gives the network a rule for getting less wrong, one small step at a time.',h:'#descent',c:'Chapter 3'},
    {k:'Blame for every weight',n:24,x:'Backpropagation tells each weight which way to move.',h:'#backprop',c:'Chapter 4'},
-   {k:'A task: predict the next word',n:46,x:'The network is trained to guess what comes next in text. You can train a tiny one yourself.',h:'#training',c:'Chapter 7'},
-   {k:'Attention, at scale',n:140,x:'Attention lets the network use a whole passage, and the same training is run across an enormous amount of text. Nearly all of the growth happens here.',h:'#attention',c:'Chapter 8'},
-   {k:'Feedback from people',n:140,x:'People rate its answers and it is tuned toward the helpful ones. The yellow tips mark what changed.',h:'#reinforcement',c:'Chapter 10'},
-   {k:'Put to work',n:140,x:'A harness surrounds the model with tools, files and skills so it can carry out real tasks.',h:'#harness',c:'Chapter 11'}];
+   {k:'A task: predict the next word',n:46,x:'The network is trained to guess what comes next in text. You can train a tiny one yourself.',h:'#training',c:'Chapter 10'},
+   {k:'Attention, at scale',n:140,x:'Attention lets the network use a whole passage, and the same training is run across an enormous amount of text. Nearly all of the growth happens here.',h:'#attention',c:'Chapter 7'},
+   {k:'Feedback from people',n:140,x:'People rate its answers and it is tuned toward the helpful ones. The yellow tips mark what changed.',h:'#reinforcement',c:'Chapter 11'},
+   {k:'Put to work',n:140,x:'A harness surrounds the model with tools, files and skills so it can carry out real tasks.',h:'#harness',c:'Chapter 12'}];
   var seed=29,T=[{x:0,y:0,z:0,p:-1}],i;
   function rnd(){seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
   for(i=1;i<140;i++){var par=Math.min(i-1,Math.floor(i*(1-rnd()*rnd()))),q0=T[par],dx=rnd()-0.5,dy=rnd()-0.5,dz=0.3+rnd()*0.5,m=0.22/Math.sqrt(dx*dx+dy*dy+dz*dz);T.push({x:q0.x+dx*m,y:q0.y+dy*m,z:q0.z+dz*m,p:par});}

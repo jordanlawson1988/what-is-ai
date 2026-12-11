@@ -57,3 +57,22 @@ Recheck these on a schedule: capital spending, largest model sizes, tokenizer vo
 Computed live in the browser: neuron surface and forward passes, gradient descent surface, the backpropagation network, optimizer race, computational graph, vanishing gradients, overfitting fit, letter-pair language model, softmax temperature, Chinchilla surface, Q-learning grid, bandit, byte-pair encoding, convolution kernels, cosine retrieval (on word counts), superposition toy model, KV cache arithmetic.
 
 Illustrative, and captioned as such: the opening figure, the tower, the lifecycle block heights, the next-word demo numbers, word vectors and word space, attention arcs, the causal mask weights, the three attention heads, the RLHF pipeline, the context-window block sizes.
+
+## December 10, 2026: the Transformer chapter and the new order
+
+Part II now runs tokens, attention, heads, the Transformer, training, the order a real language model is built and trained in. "How it all fits together" moved to the end of the overview sections. Chapter numbers in prose, the tower, the opening figure, the contents list and the chips were renumbered to 14.
+
+Checked against the papers themselves (abstract pages, or the PDF text for numbers from tables):
+
+- Vaswani et al. 2017: 6 encoder and 6 decoder layers, d_model 512, d_ff 2048, LayerNorm(x + Sublayer(x)), base model 65 million parameters (Table 3).
+- Radford et al. 2019 (GPT-2): sizes 117M to 1542M, the largest 48 layers at width 1600, vocabulary 50,257, context 1024, normalization moved to the input of each sub-block, an extra normalization after the final block.
+- Brown et al. 2020 (GPT-3, Table 2.1): 175.0B with 96 layers, d_model 12,288, 96 heads; GPT-3 Small 125M with 12 layers at 768; d_ff = 4 d_model; pre-normalization.
+- Kaplan et al. 2020, equation 2.1: N ≈ 12 n_layer d_model², biases and sub-leading terms excluded. The page's counts (174.6 billion for GPT-3, about 1,555 million for GPT-2's largest, 123.5 million for GPT-3 Small) are computed from it and differ from the published totals by 0.2 to 1.2 percent.
+- Geva et al. 2020: feed-forward layers are two-thirds of a Transformer's parameters.
+- He et al. 2015, Ba et al. 2016, Zhang and Sennrich 2019, Elhage et al. 2021, Xiong et al. 2020, Belrose et al. 2023, Gu and Dao 2023, Jelassi et al. 2024, Waleffe et al. 2024: each claim matches the abstract or opening section.
+- Sun et al. 2024: the abstract supports "a surprising amount of uniformity" in middle layers and graceful degradation "for some classes of problems". The page keeps both qualifiers.
+
+Not fully verified:
+
+- Liu et al. 2020: the abstract supports the residual-branch explanation and names Admin. That Admin works by changing initialization is from the paper's name (adaptive model initialization) and has not been checked in the full text.
+- The tiny Transformer figure uses seeded random weights, stated in its caption. Its attention percentages and differences are computed, not illustrative.

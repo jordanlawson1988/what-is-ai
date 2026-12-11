@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A neural network drawn as glowing nodes joined by thin lines, with inputs on the left and outputs on the right.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="An interactive explainer on how artificial intelligence and large language models work, opening with a 3D comparison of written software and a grown model, then a plain-language overview of what AI and an LLM are and a clickable 3D map of the layers, then built up from a single neuron. Readers rotate 3D figures, move sliders for weights and learning rate, step through a sourced history timeline from Alan Turing in 1936 to the 2024 Nobel Prizes, look people up in an appendix, and open deeper levels of math under each chapter. Dark chalkboard look with colour-coded maths, in the manner of a visual maths lecture. Thirteen chapters cover neurons, gradient descent, backpropagation, reinforcement learning, attention, training and agent harnesses, each at a 101, 201 and 301 level, with a glossary at the end.">
+<meta name="claude:search" content="An interactive explainer on how artificial intelligence and large language models work, opening with a 3D comparison of written software and a grown model, then a plain-language overview of what AI and an LLM are and a clickable 3D map of the layers, then built up from a single neuron. Readers rotate 3D figures, move sliders for weights and learning rate, step through a sourced history timeline from Alan Turing in 1936 to the 2024 Nobel Prizes, look people up in an appendix, and open deeper levels of math under each chapter. Dark chalkboard look with colour-coded maths, in the manner of a visual maths lecture. Fourteen chapters cover neurons, gradient descent, backpropagation, attention, the Transformer, training, reinforcement learning and agent harnesses, each at a 101, 201 and 301 level, with a glossary at the end.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
@@ -182,6 +182,10 @@ var{font-family:var(--display);font-style:italic;font-size:1.06em}
 .terms dl > div{display:grid;gap:2px 18px;padding:11px 0;border-bottom:1px solid var(--rule)}
 @media (min-width:700px){.terms dl > div{grid-template-columns:13rem 1fr}}
 .terms dd{margin:0;font-size:.96rem}
+
+/* ---------- transformer ---------- */
+#cv-tfrun,#cv-tfp{aspect-ratio:4/5}
+@media (min-width:700px){#cv-tfrun{aspect-ratio:16/10}#cv-tfp{aspect-ratio:16/9}}
 
 /* ==========================================================================
    Guided flow on the chalkboard.
@@ -539,8 +543,8 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
     <nav class="navchips" id="navchips" aria-label="Parts of the page">
       <a href="#top" data-part="start">Start</a>
       <a href="#neuron" data-part="learn">01–05 Learning</a>
-      <a href="#tokens" data-part="lang">06–09 Language</a>
-      <a href="#reinforcement" data-part="after">10–13 After training</a>
+      <a href="#tokens" data-part="lang">06–10 Language</a>
+      <a href="#reinforcement" data-part="after">11–14 After training</a>
       <a href="#people" data-part="people">People</a>
       <a href="#terms" data-part="terms">Glossary</a>
     </nav>
@@ -579,9 +583,9 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
 </header>
 
 <!-- Jordan's personal statement, in his own words. Do not edit it or apply the writing rules to it (CLAUDE.md, rule 6). -->
-<section class="wrap letter-wrap" aria-labelledby="note-h">
+<section class="wrap letter-wrap" aria-labelledby="note-l">
   <div class="letter">
-    <div class="letter-head"><span class="label">WHY THIS EXISTS</span><h2 id="note-h">A note from Jordan</h2></div>
+    <div class="letter-head"><span class="label" id="note-l">WHY THIS EXISTS</span></div>
     <div class="letter-body">
       <p>In September 2025 I became increasingly concerned about human existential risk with AI as many others have become recently. I thought the best thing I could do is to start learning about AI from the ground up, so I spent a ton of time consuming hours and hours of content from 3Blue1Brown (Shout-out to Grant Sanderson!) and in educating myself, became gradually less concerned, and more excited about the possibilities of what we can actually do with AI.</p>
       <p>I realized in the process that AI is generally misunderstood by the "average joe", but the more people I speak with about the technology, the more it helps them understand how to position AI in their own lives.</p>
@@ -665,19 +669,6 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
 </section>
 
 
-<section class="sec" id="map">
-  <h2>How it all fits together</h2>
-  <p class="lead">An LLM is built in layers, and each one rests on the layers beneath it. Tap any layer to see what it does and jump to its chapter.</p>
-  <figure class="fig" data-fig="The tower of layers">
-    <canvas id="cv-stack" tabindex="0" role="img" aria-label="A tower of eight flat layers stacked in 3D, from the history of the research at the bottom, through neurons, learning, backpropagation, next-word prediction, attention and feedback, to the harness at the top. Each layer can be selected with the buttons below."></canvas>
-    <div class="ctl chips" id="st-chips" role="group" aria-label="Layers, bottom to top"></div>
-    <div class="st-card" id="st-card" aria-live="polite"></div>
-    <figcaption>Read it from the bottom up. The research is at the base and the tool on your screen is at the top. Drag sideways to rotate.</figcaption>
-  </figure>
-  <p>Two chapters stand beside the tower. <a href="#conv">Convolutional networks</a>, chapter 5, is the design that first proved deep learning on images. <a href="#interp">Interpretability</a>, chapter 13, studies what a finished model has learned inside.</p>
-</section>
-
-
 <section class="sec" id="lifecycle">
   <h2>How a model is made, then used</h2>
   <p class="lead">People in the field split a model’s life in two. Training is when its numbers get set. Inference is when it gets used. Training has two phases of its own, and each has a name you will hear constantly.</p>
@@ -704,6 +695,19 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
   <p class="srcline">Sources: <a href="https://openai.com/index/ai-and-compute/" target="_blank" rel="noopener">OpenAI, AI and Compute, 2018</a>, <a href="https://en.wikipedia.org/wiki/Bitter_lesson" target="_blank" rel="noopener">The Bitter Lesson, Wikipedia</a>, <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al., Scaling Laws for Neural Language Models, 2020</a>, <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al., Training Compute-Optimal Large Language Models, 2022</a>, <a href="https://epoch.ai/trends" target="_blank" rel="noopener">Epoch AI, trends in training compute</a>. The transistor, Moore’s law and the programmable graphics card each have an entry on <a href="#history">the timeline</a>.</p>
 </section>
 
+
+<section class="sec" id="map">
+  <h2>How it all fits together</h2>
+  <p class="lead">An LLM is built in layers, and each one rests on the layers beneath it. Tap any layer to see what it does and jump to its chapter.</p>
+  <figure class="fig" data-fig="The tower of layers">
+    <canvas id="cv-stack" tabindex="0" role="img" aria-label="A tower of eight flat layers stacked in 3D, from the history of the research at the bottom, through neurons, learning, backpropagation, next-word prediction, attention and feedback, to the harness at the top. Each layer can be selected with the buttons below."></canvas>
+    <div class="ctl chips" id="st-chips" role="group" aria-label="Layers, bottom to top"></div>
+    <div class="st-card" id="st-card" aria-live="polite"></div>
+    <figcaption>Read it from the bottom up. The research is at the base and the tool on your screen is at the top. Drag sideways to rotate.</figcaption>
+  </figure>
+  <p>Two chapters stand beside the tower. <a href="#conv">Convolutional networks</a>, chapter 5, is the design that first proved deep learning on images. <a href="#interp">Interpretability</a>, chapter 14, studies what a finished model has learned inside.</p>
+</section>
+
 <section class="sec sec-path" id="path">
   <div class="path-head">
     <div class="opener">
@@ -716,15 +720,15 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
       <button type="button" data-open="2" aria-pressed="false"><b>+301</b><span>Theory, debates</span></button>
     </div>
   </div>
-  <p class="lead">Thirteen chapters in order, each written at three levels. The 101 level is the core idea with a picture you can move, and it is always showing. The 201 level adds the working details and more figures. The 301 level covers the theory, and the points researchers still argue about, with the papers linked.</p>
+  <p class="lead">Fourteen chapters in order, each written at three levels. The 101 level is the core idea with a picture you can move, and it is always showing. The 201 level adds the working details and more figures. The 301 level covers the theory, and the points researchers still argue about, with the papers linked.</p>
   <div class="part" id="part-start" data-part="start" data-name="BEFORE CHAPTER 1" data-title="The big picture">
     <div class="part-label"><span class="label">BEFORE CHAPTER 1</span><h3>The big picture</h3></div>
     <ol class="part-cards">
       <li><a class="card ch-card" href="#what-is-ai"><span class="ch-card-top"><span class="badge">A</span><span class="depths"><span class="on">101</span></span></span><span class="t">What is AI?</span><span class="f">Plain definitions, and why a model is judged on data it has not seen.</span><span class="tags"><span class="tag">Overview</span></span></a></li>
       <li><a class="card ch-card" href="#what-is-llm"><span class="ch-card-top"><span class="badge">B</span><span class="depths"><span class="on">101</span></span></span><span class="t">What is an LLM?</span><span class="f">A next-word predictor, with a demo you can type into.</span><span class="tags"><span class="tag">Overview</span></span></a></li>
-      <li><a class="card ch-card" href="#map"><span class="ch-card-top"><span class="badge">C</span><span class="depths"><span class="on">101</span></span></span><span class="t">How it all fits together</span><span class="f">The whole system as a tower you can tap through, layer by layer.</span><span class="tags"><span class="tag">Overview</span></span></a></li>
-      <li><a class="card ch-card" href="#lifecycle"><span class="ch-card-top"><span class="badge">D</span><span class="depths"><span class="on">101</span></span></span><span class="t">How a model is made, then used</span><span class="f">Pre-training, post-training and inference, in order.</span><span class="tags"><span class="tag">Overview</span></span></a></li>
-      <li><a class="card ch-card" href="#compute"><span class="ch-card-top"><span class="badge">E</span><span class="depths"><span class="on">101</span></span></span><span class="t">Why it works now: compute</span><span class="f">How much computing power the recent progress took.</span><span class="tags"><span class="tag">Engineering</span></span></a></li>
+      <li><a class="card ch-card" href="#lifecycle"><span class="ch-card-top"><span class="badge">C</span><span class="depths"><span class="on">101</span></span></span><span class="t">How a model is made, then used</span><span class="f">Pre-training, post-training and inference, in order.</span><span class="tags"><span class="tag">Overview</span></span></a></li>
+      <li><a class="card ch-card" href="#compute"><span class="ch-card-top"><span class="badge">D</span><span class="depths"><span class="on">101</span></span></span><span class="t">Why it works now: compute</span><span class="f">How much computing power the recent progress took.</span><span class="tags"><span class="tag">Engineering</span></span></a></li>
+      <li><a class="card ch-card" href="#map"><span class="ch-card-top"><span class="badge">E</span><span class="depths"><span class="on">101</span></span></span><span class="t">How it all fits together</span><span class="f">The whole system as a tower you can tap through, layer by layer.</span><span class="tags"><span class="tag">Overview</span></span></a></li>
     </ol>
   </div>
   <div class="part" id="part-learn" data-part="learn" data-name="PART I" data-title="How networks learn">
@@ -738,21 +742,22 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
     </ol>
   </div>
   <div class="part" id="part-lang" data-part="lang" data-name="PART II" data-title="How language models work">
-    <div class="part-label"><span class="label">PART II  /  06–09</span><h3>How language models work</h3><span class="part-sub">Text in, the next token out.</span></div>
+    <div class="part-label"><span class="label">PART II  /  06–10</span><h3>How language models work</h3><span class="part-sub">Text in, the next token out.</span></div>
     <ol class="part-cards path">
       <li><a class="card ch-card" href="#tokens"><span class="ch-card-top"><span class="badge">06</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Tokenization (how text becomes pieces)</span><span class="f">Borrowed from data compression. How text is cut into the pieces a model reads.</span><span class="tags"><span class="tag">Data compression</span></span></a></li>
-      <li><a class="card ch-card" href="#training"><span class="ch-card-top"><span class="badge">07</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Training a language model</span><span class="f">Probability and statistics. A tiny model you train yourself.</span><span class="tags"><span class="tag">Probability</span><span class="tag">Statistics</span></span></a></li>
-      <li><a class="card ch-card" href="#attention"><span class="ch-card-top"><span class="badge">08</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Words as vectors, and attention</span><span class="f">Linear algebra. The Transformer, which makes that training work at scale.</span><span class="tags"><span class="tag">Linear algebra</span></span></a></li>
-      <li><a class="card ch-card" href="#heads"><span class="ch-card-top"><span class="badge">09</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Attention heads (many questions at once)</span><span class="f">Linear algebra again. Many attention patterns running side by side, and what they cost in memory.</span><span class="tags"><span class="tag">Linear algebra</span></span></a></li>
+      <li><a class="card ch-card" href="#attention"><span class="ch-card-top"><span class="badge">07</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Words as vectors, and attention</span><span class="f">Linear algebra. The Transformer, which makes that training work at scale.</span><span class="tags"><span class="tag">Linear algebra</span></span></a></li>
+      <li><a class="card ch-card" href="#heads"><span class="ch-card-top"><span class="badge">08</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Attention heads (many questions at once)</span><span class="f">Linear algebra again. Many attention patterns running side by side, and what they cost in memory.</span><span class="tags"><span class="tag">Linear algebra</span></span></a></li>
+      <li><a class="card ch-card" href="#transformer"><span class="ch-card-top"><span class="badge">09</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">The Transformer (the whole stack, put together)</span><span class="f">Linear algebra again. Attention and feed-forward layers stacked into one model, and where its weights live.</span><span class="tags"><span class="tag">Linear algebra</span></span></a></li>
+      <li><a class="card ch-card" href="#training"><span class="ch-card-top"><span class="badge">10</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Training a language model</span><span class="f">Probability and statistics. A tiny model you train yourself.</span><span class="tags"><span class="tag">Probability</span><span class="tag">Statistics</span></span></a></li>
     </ol>
   </div>
   <div class="part" id="part-after" data-part="after" data-name="PART III" data-title="After the base model">
-    <div class="part-label"><span class="label">PART III  /  10–13</span><h3>After the base model</h3><span class="part-sub">Tuning it, putting it to work, looking inside.</span></div>
+    <div class="part-label"><span class="label">PART III  /  11–14</span><h3>After the base model</h3><span class="part-sub">Tuning it, putting it to work, looking inside.</span></div>
     <ol class="part-cards path">
-      <li><a class="card ch-card" href="#reinforcement"><span class="ch-card-top"><span class="badge">10</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Reinforcement learning</span><span class="f">Psychology and control theory. Learning from reward, and how feedback from people tunes a trained model.</span><span class="tags"><span class="tag">Psychology</span><span class="tag">Control theory</span></span></a></li>
-      <li><a class="card ch-card" href="#harness"><span class="ch-card-top"><span class="badge">11</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Skills and harnesses</span><span class="f">Software engineering. How models are put to work today.</span><span class="tags"><span class="tag">Software engineering</span></span></a></li>
-      <li><a class="card ch-card" href="#retrieval"><span class="ch-card-top"><span class="badge">12</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Retrieval (giving a model something to read)</span><span class="f">Information retrieval, the science behind search engines.</span><span class="tags"><span class="tag">Information retrieval</span></span></a></li>
-      <li><a class="card ch-card" href="#interp"><span class="ch-card-top"><span class="badge">13</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Interpretability (looking inside a model)</span><span class="f">The methods of neuroscience, turned on an artificial network.</span><span class="tags"><span class="tag">Neuroscience</span></span></a></li>
+      <li><a class="card ch-card" href="#reinforcement"><span class="ch-card-top"><span class="badge">11</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Reinforcement learning</span><span class="f">Psychology and control theory. Learning from reward, and how feedback from people tunes a trained model.</span><span class="tags"><span class="tag">Psychology</span><span class="tag">Control theory</span></span></a></li>
+      <li><a class="card ch-card" href="#harness"><span class="ch-card-top"><span class="badge">12</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Skills and harnesses</span><span class="f">Software engineering. How models are put to work today.</span><span class="tags"><span class="tag">Software engineering</span></span></a></li>
+      <li><a class="card ch-card" href="#retrieval"><span class="ch-card-top"><span class="badge">13</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Retrieval (giving a model something to read)</span><span class="f">Information retrieval, the science behind search engines.</span><span class="tags"><span class="tag">Information retrieval</span></span></a></li>
+      <li><a class="card ch-card" href="#interp"><span class="ch-card-top"><span class="badge">14</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Interpretability (looking inside a model)</span><span class="f">The methods of neuroscience, turned on an artificial network.</span><span class="tags"><span class="tag">Neuroscience</span></span></a></li>
     </ol>
   </div>
   <div class="appx">
@@ -1005,7 +1010,7 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
 </figure>
   <p>Press each button. An edge detector responds only where brightness changes and gives zero across flat areas. The landscape you see afterward is called a feature map: a new image that records where the pattern was found.</p>
   <p>The detectors in this figure were worked out by hand in 1968. In a convolutional network nobody designs them. Each detector is a small grid of weights, and training sets those weights with the gradient descent and backpropagation of the last two chapters. A trained network ends up holding thousands of detectors that no person chose.</p>
-  <p>In 2012 a convolutional network called AlexNet, trained on two graphics cards, won the ImageNet contest with an error rate of 15.3 percent against 26.2 percent for the runner-up. That result, which appears on <a href="#history">the timeline</a>, turned the field toward deep learning. Language models use a different design, the Transformer of chapter 8, and are trained the same way.</p>
+  <p>In 2012 a convolutional network called AlexNet, trained on two graphics cards, won the ImageNet contest with an error rate of 15.3 percent against 26.2 percent for the runner-up. That result, which appears on <a href="#history">the timeline</a>, turned the field toward deep learning. Language models use a different design, the Transformer of chapter 9, and are trained the same way.</p>
   <p class="srcline">Sources: <a href="https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" target="_blank" rel="noopener">Krizhevsky, Sutskever and Hinton, 2012</a>, <a href="https://doi.org/10.1109/5.726791" target="_blank" rel="noopener">LeCun et al., 1998</a>, <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">Goodfellow, Bengio and Courville, chapter 9</a>.</p>
   <div class="tiers">
     <details class="tier">
@@ -1072,7 +1077,7 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
 <div class="tblwrap"><table class="facts"><tr><th>Tokenizer</th><th>Vocabulary size</th></tr><tr><td>BERT (WordPiece)</td><td>30,522</td></tr><tr><td>GPT-2</td><td>50,257</td></tr><tr><td>GPT-3.5 and GPT-4 (cl100k)</td><td>about 100,000</td></tr><tr><td>Llama 3</td><td>128,000</td></tr><tr><td>GPT-4o and later (o200k)</td><td>about 200,000</td></tr><tr><td>Claude</td><td>not published</td></tr></table></div>
 <p>Byte-pair encoding has two common relatives. WordPiece, used in BERT, chooses each merge by how much it improves the fit to the training text. The unigram method starts with a very large vocabulary and prunes it down.</p>
 <h3 class="sub2">The trade-off in vocabulary size</h3>
-<p>Every token needs its own row in the embedding table of chapter 8. For GPT-2’s smallest model that is 50,257 rows of 768 numbers, about 38.6 million <span class="cw">weights</span> before the first layer. A larger vocabulary makes each text shorter in tokens, which saves computation in every layer. It also makes the table larger and leaves rare tokens with few examples to learn from.</p>
+<p>Every token needs its own row in the embedding table of chapter 7. For GPT-2’s smallest model that is 50,257 rows of 768 numbers, about 38.6 million <span class="cw">weights</span> before the first layer. A larger vocabulary makes each text shorter in tokens, which saves computation in every layer. It also makes the table larger and leaves rare tokens with few examples to learn from.</p>
 <p class="srcline">Sources: <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">Radford et al., 2019 (GPT-2)</a>, <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">the Llama 3 paper</a>.</p>
       </div>
     </details>
@@ -1092,74 +1097,6 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
   </div>
 </section>
 
-
-<section class="sec" id="training">
-  <h2>Training a language model</h2>
-  <p class="lead">Everything so far comes together here. Take a network, show it text, have it guess what comes next, measure the surprise, send the blame backward and take a step downhill. Then do it again.</p>
-  <figure class="fig" data-fig="A letter model, training" data-try>
-    <canvas id="cv-lm" tabindex="0" role="img" aria-label="A 3D landscape over a 27 by 27 grid of letter pairs. It starts flat. As the model trains, ridges rise where one letter is often followed by another."></canvas>
-    <div class="ctl">
-      <button class="btn go" type="button" id="lm-5">Train 5 steps</button>
-      <button class="btn" type="button" id="lm-100">Train 100 steps</button>
-      <button class="btn" type="button" id="lm-write">Write again</button>
-      <button class="btn" type="button" id="lm-reset">Start over</button>
-    </div>
-    <div class="status" id="lm-status" aria-live="polite"></div>
-    <figcaption>A real language model, training in your browser. It is tiny: it reads a 460-letter story and learns to guess each letter from the one before. The floor is every pair of letters, and height is how likely the model thinks the second follows the first.</figcaption>
-  </figure>
-  <p>Before training, the surface is flat. Every letter is as likely as any other and the model writes noise. After a few steps ridges appear: t is followed by h, h by e, a space by t. Its writing starts to look like words. The objective and the loop are the ones used to pre-train ChatGPT or Claude: predict the next token, measure the loss, step downhill. The model inside those systems is vastly larger and built differently.</p>
-  <p>The differences are scale and memory. This model has 729 weights and looks back one letter. The largest models with published sizes range from about 400 billion weights (Meta’s Llama 3) to about a trillion (Kimi K2, a design that uses only 32 billion of them for any one token). Most closed labs do not publish their sizes. They read tokens where this one reads letters, and they use attention, the subject of the next chapter, to look back across whole documents. Getting there is mostly a matter of compute, as <a href="#compute">the section on compute</a> showed.</p>
-  <div class="tiers">
-    <details class="tier">
-      <summary><b>201</b><span class="tt">Loss, softmax and cross-entropy</span><span class="hint">tap to open</span></summary>
-      <div class="tier-in">
-<h3 class="sub2">From scores to a choice: softmax and temperature</h3>
-<p>The network does not output a word. It outputs one raw score, called a logit, for every token it knows. Softmax turns the scores into probabilities, and one token is then drawn at random according to them. A setting called temperature divides the scores first. It is the main control over how predictable a model’s writing is.</p>
-<figure class="fig" data-fig="Temperature and softmax" data-try>
-  <canvas id="cv-temp" tabindex="0" role="img" aria-label="Six bars showing the probability of six possible next words. Lowering the temperature makes the tallest bar dominate. Raising it flattens the bars toward equal heights."></canvas>
-  <div class="sliders"><label for="temp-t">Temperature</label><input id="temp-t" type="range" min="0.2" max="2" step="0.05" value="1"><output id="temp-t-o" for="temp-t">1.00</output></div>
-  <div class="status" id="temp-status" aria-live="polite"></div>
-  <figcaption>Probabilities for the next word after “the whole team went out for”. The raw scores are invented. The softmax arithmetic is real.</figcaption>
-</figure>
-
-<h3 class="sub2">The algebra</h3>
-        <p>The model gives every possible next letter a probability. If it gave the letter that really came next a probability <var>p</var>, its <span class="cl">loss</span> on that guess is:</p>
-        <div class="eq"><var class="cl">loss</var> = −log<sub>2</sub> <var>p</var></div>
-        <p>A confident correct guess, <var>p</var> = 1, costs 0. A coin flip, <var>p</var> = ½, costs 1. One chance in 27 costs 4.75, which is where the figure starts. The unit is the bit, the same bit Claude Shannon defined in 1948. He estimated that English carries about one bit per letter once you account for everything a reader knows.</p>
-      <h3 class="sub2">With probability</h3>
-        <p>The network outputs one raw score <var>z</var> per possible token. Softmax turns scores into probabilities:</p>
-        <div class="eq"><var>p</var><sub><var>i</var></sub> = <span class="frac"><span><var>e</var><sup><var>z</var><sub><var>i</var></sub></sup></span><span>Σ<sub><var>j</var></sub> <var>e</var><sup><var>z</var><sub><var>j</var></sub></sup></span></span></div>
-        <p>The training loss is the average surprise over the whole text, called the cross-entropy:</p>
-        <div class="eq"><var class="cl">L</var>(<var class="cw">θ</var>) = − <span class="frac"><span>1</span><span><var>N</var></span></span> Σ<sub><var>t</var></sub> log <var>p</var><sub><var class="cw">θ</var></sub>(<var>x</var><sub><var>t</var></sub> | <var>x</var><sub>1</sub>, …, <var>x</var><sub><var>t</var>−1</sub>)</div>
-        <p>Here <var>x</var><sub><var>t</var></sub> is the token at position <var>t</var> and <var class="cw">θ</var> is all the weights. The model in the figure conditions on one previous letter. A Transformer conditions on everything in its context window.</p>
-      
-      </div>
-    </details>
-    <details class="tier">
-      <summary><b>301</b><span class="tt">Likelihood, scaling laws and what the model has really learned</span><span class="hint">tap to open</span></summary>
-      <div class="tier-in">
-<h3 class="sub2">What can be proven</h3>
-        <p>By the chain rule of probability, any distribution over text factors into next-token predictions, <var>p</var>(<var>x</var>) = Π<sub><var>t</var></sub> <var>p</var>(<var>x</var><sub><var>t</var></sub> | <var>x</var><sub>&lt;<var>t</var></sub>). So a model of the next token is a complete model of text, with nothing left out. Minimising cross-entropy is maximum likelihood estimation, and since</p>
-        <div class="eq"><var>H</var>(<var>p</var>, <var>q</var>) = <var>H</var>(<var>p</var>) + <var>D</var><sub>KL</sub>(<var>p</var> ‖ <var>q</var>)</div>
-        <p>it is the same as minimising the KL divergence from the true distribution of text <var>p</var> to the model <var>q</var>. The entropy <var>H</var>(<var>p</var>) is a floor no model can beat.</p>
-        <p>How close a model gets is an empirical matter. Kaplan and co-authors found in 2020 that the loss of Transformer language models falls as a power law in the number of parameters, the size of the dataset and the compute spent, across many orders of magnitude. That regularity is what made it rational to build ever larger models. Hoffmann and co-authors refined it in 2022, showing that parameters and training tokens should be scaled up together.</p>
-      <h3 class="sub2">The scaling trade-off, drawn</h3>
-<p>Hoffmann and co-authors fitted one formula to hundreds of training runs. It predicts the loss from the number of parameters <var>N</var> and the number of training tokens <var>D</var>:</p>
-<div class="eq"><var class="cl">L</var>(<var>N</var>, <var>D</var>) = <var>E</var> + <span class="frac"><span><var>A</var></span><span><var>N</var><sup>α</sup></span></span> + <span class="frac"><span><var>B</var></span><span><var>D</var><sup>β</sup></span></span></div>
-<p>The surface below is that formula. A fixed compute budget buys a fixed product of <var>N</var> and <var>D</var>, the yellow line. Spending it all on size or all on data lands high up a wall. The lowest point on the line is the compute-optimal model.</p>
-<figure class="fig" data-fig="The Chinchilla law" data-try>
-  <canvas id="cv-chin" tabindex="0" role="img" aria-label="A 3D surface of predicted loss over model size and training data, sloping down toward large models trained on a lot of data. A yellow line marks every combination a fixed compute budget can buy, and a ball marks the lowest point on that line."></canvas>
-  <div class="sliders"><label for="chin-c">Compute budget</label><input id="chin-c" type="range" min="19.5" max="25" step="0.1" value="22.5"><output id="chin-c-o" for="chin-c"></output></div>
-  <div class="status" id="chin-status" aria-live="polite"></div>
-  <figcaption>Predicted loss from the Chinchilla law, using the constants refitted by Epoch AI in 2024 (<var>E</var> = 1.82, <var>A</var> = 482, <var>B</var> = 2085, α = 0.348, β = 0.366) and the usual estimate of training compute, 6<var>N</var><var>D</var> operations. Both floor axes are logarithmic. The constants printed in the original paper were found to be inconsistent with its own results, so this figure uses the refit. The rule of thumb that survives both is about 20 training tokens per parameter. Source: <a href="https://arxiv.org/abs/2404.10102" target="_blank" rel="noopener">Besiroglu et al., Chinchilla Scaling: A replication attempt</a>.</figcaption>
-</figure>
-
-<h3 class="sub2">Points and counterpoints from the research</h3>
-<dl class="debate"><dt>Bigger model or more data?</dt><dd><a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al., 2020</a> found that loss falls as a power law in parameters, data and compute, and read it as favoring very large models. <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al., 2022</a> pushed back: parameters and data should grow together. Their 70-billion-parameter Chinchilla, trained on more text, beat a 280-billion-parameter model that used the same compute.</dd><dt>Does it understand, or has it memorized?</dt><dd>Both happen. <a href="https://arxiv.org/abs/2012.07805" target="_blank" rel="noopener">Carlini et al., 2021</a> extracted hundreds of passages from GPT-2 word for word, and <a href="https://arxiv.org/abs/2202.07646" target="_blank" rel="noopener">a follow-up</a> found memorization grows with model size and with how often a passage was repeated in training. Yet <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">GPT-3</a> showed the same kind of model solving tasks it was never trained on, from a few examples in its prompt.</dd><dt>Why do models hallucinate?</dt><dd>A 2025 paper from OpenAI argues it is built into how models are trained and scored: tests reward a confident guess over admitting uncertainty, the way a student guesses on an exam with no credit for a blank (<a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener">Kalai et al.</a>).</dd><dt>Is scale all that matters?</dt><dd>Sutton’s <a href="https://en.wikipedia.org/wiki/Bitter_lesson" target="_blank" rel="noopener">Bitter Lesson</a> says general methods plus compute keep winning. Critics answer that it is an essay, not a study, and that architecture and data quality still decide who wins at a given scale.</dd></dl>
-      </div>
-    </details>
-  </div>
-</section>
 
 
 <section class="sec" id="attention">
@@ -1187,29 +1124,22 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
   <p>In the word space each word is a point, and words used in similar ways sit close together. Nobody sorted them. The positions fall out of training, because words that appear in similar sentences get pushed toward similar numbers.</p>
   <p>Now the sentences. The word “it” means nothing by itself. In one sentence it is the dog and in the other it is the ball, and the only clue is the ending. Attention works as a soft lookup. The word “it” sends out a query, compares it with a key from every other word, and takes back a blend of their values, weighted by how well each key matched. A Transformer does this for every word at once, in every layer.</p>
   <p>The arcs in the figure are drawn by hand to show the idea. A real model has many attention patterns, called heads, in each of dozens of layers (the next chapter looks at them), and research has shown that attention weights alone do not fully explain what a model decides.</p>
-  <p>Attention is also only one part of a Transformer layer. Each layer has a feed-forward network as well, which holds most of the weights. Residual connections carry every word’s vector straight through, so each layer only adds an adjustment. Normalization keeps the numbers stable. GPT-style models add a causal mask, so a word can attend only to the words before it. That mask is what lets the model be trained to predict the next token.</p>
+  <p>Attention is also only one part of a Transformer layer. Each layer has a feed-forward network as well, which holds most of the weights. Residual connections carry every word’s vector straight through, so each layer only adds an adjustment. Normalization keeps the numbers stable. GPT-style models add a causal mask, so a word can attend only to the words before it. That mask is what lets the model be trained to predict the next token. <a href="#transformer">Chapter 9</a> puts the whole layer together.</p>
   <p class="srcline">Sources: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., Attention Is All You Need, 2017</a>, <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Mikolov et al., 2013</a>, <a href="https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/" target="_blank" rel="noopener">Google Research, Transformer: A Novel Neural Network Architecture for Language Understanding, 2017</a>, which shows a real attention pattern for the word “it”. On the limits of reading attention as explanation: <a href="https://arxiv.org/abs/1902.10186" target="_blank" rel="noopener">Jain and Wallace, Attention is not Explanation, 2019</a>.</p>
   <div class="tiers">
     <details class="tier">
-      <summary><b>201</b><span class="tt">Inside a Transformer</span><span class="hint">tap to open</span></summary>
+      <summary><b>201</b><span class="tt">The causal mask, and attention in algebra</span><span class="hint">tap to open</span></summary>
       <div class="tier-in">
-<h3 class="sub2">Inside a Transformer</h3>
+<h3 class="sub2">The causal mask</h3>
 
-      <p>Attention is one part of a larger machine. A Transformer is a stack of identical layers, and each token’s vector travels up through all of them. Tap each part to see what it does.</p>
-      <figure class="fig" data-fig="One token through a Transformer">
-        <canvas id="cv-tfb" tabindex="0" role="img" aria-label="A tower of blocks showing the parts of a Transformer from bottom to top: turning tokens into vectors, self-attention, add and normalize, a feed-forward network, the layer repeated many times, and finally scores for every possible next token."></canvas>
-        <div class="ctl chips" id="tf-chips" role="group" aria-label="Parts of a Transformer, bottom to top"></div>
-        <div class="st-card" id="tf-card" aria-live="polite"></div>
-        <figcaption>One token’s path through a Transformer, read from the bottom up. The yellow line at the side is the residual stream, the running copy of the token’s vector that every part reads from and adds to.</figcaption>
-      </figure>
-      <p>One more piece makes training possible. A language model learns by predicting each next token, so it must not be allowed to see that token while predicting it. The causal mask enforces this by blocking attention to every later position.</p>
+      <p>A language model learns by predicting each next token, so it must not be allowed to see that token while predicting it. The causal mask enforces this by blocking attention to every later position.</p>
       <figure class="fig" data-fig="The causal mask">
         <canvas id="cv-mask" tabindex="0" role="img" aria-label="A five by five grid of bars. Each row is one word of the sentence and each bar shows how much attention it pays to another word. With the causal mask on, every bar for a later word drops to zero."></canvas>
         <div class="ctl"><button class="btn go" type="button" id="mask-btn" aria-pressed="false">Apply the causal mask</button></div>
         <div class="status" id="mask-status" aria-live="polite"></div>
         <figcaption>Each row is one word of “the dog chased the ball” and each bar is how much attention it pays to a word in that column. The weights are invented for illustration. Every row always adds up to 1.</figcaption>
       </figure>
-      <p class="srcline">Source: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., Attention Is All You Need, 2017</a>. The original model stacked 6 layers. Current large models stack roughly 30 to 130.</p>
+      <p class="srcline">Source: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., Attention Is All You Need, 2017</a>.</p>
     
 <h3 class="sub2">The algebra</h3>
         <p>A word becomes a list of numbers called a vector. Two vectors are compared with the dot product: multiply them entry by entry and add up the results. A large positive answer means they point the same way.</p>
@@ -1285,6 +1215,159 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
 </section>
 
 
+
+<section class="sec" id="transformer">
+  <h2>The Transformer (the whole stack, put together)</h2>
+  <p class="lead">Tokens, vectors, attention and heads are the parts. A Transformer stacks them into one machine. Each token’s vector travels up through a tall stack of identical layers, and every layer reads it, adds a small change, and passes it on. At the top, the vector becomes a score for every possible next token.</p>
+  <p>Each layer has two parts. Attention lets a token draw on the tokens before it. A feed-forward network then works on each token’s vector by itself. Tap each part of the stack to see what it does.</p>
+  <figure class="fig" data-fig="One token through a Transformer">
+    <canvas id="cv-tfb" tabindex="0" role="img" aria-label="A tower of blocks showing the parts of a Transformer from bottom to top: turning tokens into vectors, self-attention, add and normalize, a feed-forward network, the layer repeated many times, and finally scores for every possible next token."></canvas>
+    <div class="ctl chips" id="tf-chips" role="group" aria-label="Parts of a Transformer, bottom to top"></div>
+    <div class="st-card" id="tf-card" aria-live="polite"></div>
+    <figcaption>One token’s path through a Transformer, read from the bottom up. The yellow line at the side is the residual stream, the running copy of the token’s vector that every part reads from and adds to.</figcaption>
+  </figure>
+  <p>The running copy of a token’s vector is called the residual stream. No part replaces it. Each one reads the stream and adds its result back on, so the vector at the top is the vector that went in plus everything every layer wrote. That shortcut, the residual connection, came from image networks, where it made much deeper networks easier to train. It does the same job here.</p>
+  <p>The two parts have different jobs. Attention is the only step that moves information from one token to another. The feed-forward network sees one token at a time, and it holds about two-thirds of the weights. The next figure is a real Transformer, tiny and untrained, running in your browser. Step through it, then switch the second word.</p>
+  <figure class="fig" data-fig="A tiny Transformer, running" data-try>
+    <canvas id="cv-tfrun" tabindex="0" role="img" aria-label="Five rows of eight bars stacked from bottom to top, one row for each step of a two-layer Transformer: the vectors going in, then attention and feed-forward for layer 1 and layer 2. Each bar is one number in the last word’s vector, up for positive and down for negative. Short white marks show the same numbers for the other sentence."></canvas>
+    <div class="ctl" id="tr-sent" role="group" aria-label="Sentence">
+      <button class="btn" type="button" data-s="0" aria-pressed="true">the cat sat on the</button>
+      <button class="btn" type="button" data-s="1" aria-pressed="false">the dog sat on the</button>
+    </div>
+    <div class="ctl">
+      <button class="btn go" type="button" id="tr-next">Run the next step</button>
+      <button class="btn" type="button" id="tr-reset">Start over</button>
+    </div>
+    <div class="status" id="tr-status" aria-live="polite"></div>
+    <figcaption>Each row is the last word’s vector after one step, read from the bottom up. Blue bars are positive numbers and brown bars are negative. The white marks show the same numbers for the other sentence. The weights are random, not trained, so this model predicts nothing useful. The arithmetic is real: two layers, one attention head, vectors of 8 numbers, and normalization (RMSNorm) before each part, the arrangement GPT-2 uses.</figcaption>
+  </figure>
+  <p>Watch the white marks. Going in, the last word’s vector is identical in both sentences, because it is the same word in the same position. Only the attention step can change that, since it is the only step that looks at the other words. After it, the two vectors differ, and every later step carries the difference upward.</p>
+  <p>Like this one, a real Transformer starts with random weights. One training step then runs in a fixed order. The stack reads the text and makes its predictions, which is called the forward pass. The loss measures how wrong they were. <a href="#backprop">Backpropagation</a> works out each weight’s share of the error, and <a href="#descent">gradient descent</a> takes a small step. The next chapter runs that loop on a model you can train yourself.</p>
+  <p class="srcline">Sources: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., Attention Is All You Need, 2017</a>, <a href="https://transformer-circuits.pub/2021/framework/index.html" target="_blank" rel="noopener">Elhage et al., A Mathematical Framework for Transformer Circuits, 2021</a> (the residual stream), <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">He et al., Deep Residual Learning for Image Recognition, 2015</a>, <a href="https://arxiv.org/abs/2012.14913" target="_blank" rel="noopener">Geva et al., Transformer Feed-Forward Layers Are Key-Value Memories, 2020</a> (the two-thirds share).</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">One layer written out, and where the weights live</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">One layer, written out</h3>
+        <p>Call the stream for one token <var>x</var>. A layer in the GPT style normalizes before each part and adds the result back:</p>
+        <div class="eq"><var>h</var> = <var>x</var> + Attention(Norm(<var>x</var>))</div>
+        <div class="eq"><var>x</var>′ = <var>h</var> + FFN(Norm(<var>h</var>))</div>
+        <p>The feed-forward network is two matrices with a squashing function between them. Its inner width is usually four times the width of the stream:</p>
+        <div class="eq">FFN(<var>u</var>) = <var class="cw">W</var><sub class="cw">2</sub> max(0, <var class="cw">W</var><sub class="cw">1</sub><var>u</var> + <var class="cw">b</var><sub class="cw">1</sub>) + <var class="cw">b</var><sub class="cw">2</sub></div>
+        <p>The original Transformer of 2017 put normalization after the add instead, as LayerNorm(<var>x</var> + Sublayer(<var>x</var>)). GPT-2 moved it to the input of each part, the form above. Normalization itself rescales a vector so its numbers stay in a steady range. Layer normalization subtracts the mean and divides by the spread. RMSNorm, a cheaper variant, only divides by the root mean square.</p>
+        <p>Stack <var>N</var> of these layers. Before the first, each token is looked up in the embedding table and its position is marked. After the last, GPT-2 adds one more normalization, and a matrix turns the final vector into a score for every token in the vocabulary, and softmax turns the scores into probabilities.</p>
+<h3 class="sub2">Where the weights live</h3>
+        <p>Write <var>d</var> for the width of the stream. Attention has four <var>d</var> × <var>d</var> matrices, for queries, keys, values and the output, so 4<var>d</var><sup>2</sup> weights. The feed-forward network has two matrices of <var>d</var> × 4<var>d</var>, so 8<var>d</var><sup>2</sup>. A whole stack therefore holds about</p>
+        <div class="eq"><var>N</var><sub>params</sub> ≈ 12 · <var>n</var><sub>layers</sub> · <var>d</var><sup>2</sup></div>
+        <p>plus the embedding table, one row of <var>d</var> numbers per token in the vocabulary. For GPT-3, 12 × 96 × 12,288<sup>2</sup> is about 173.9 billion, and the table adds 50,257 × 12,288, about 0.6 billion. That gives 174.6 billion against the published 175.0 billion. The rest is biases and normalization, which the formula leaves out.</p>
+        <figure class="fig" data-fig="Where the weights live" data-try>
+          <canvas id="cv-tfp" tabindex="0" role="img" aria-label="One column split into three blocks, stacked: the embedding table at the bottom, attention in the middle and the feed-forward networks on top. Each block’s height is its share of all the weights for the chosen number of layers and width."></canvas>
+          <div class="ctl" id="tp-pre" role="group" aria-label="Published models">
+            <button class="btn" type="button" data-p="0" aria-pressed="false">GPT-3 Small</button>
+            <button class="btn" type="button" data-p="1" aria-pressed="false">GPT-2, largest</button>
+            <button class="btn" type="button" data-p="2" aria-pressed="true">GPT-3</button>
+          </div>
+          <div class="sliders">
+            <label for="tp-l">Layers</label><input id="tp-l" type="range" min="1" max="128" step="1" value="96"><output id="tp-l-o" for="tp-l">96</output>
+            <label for="tp-d">Width <var>d</var></label><input id="tp-d" type="range" min="64" max="16384" step="64" value="12288"><output id="tp-d-o" for="tp-d">12,288</output>
+          </div>
+          <div class="status" id="tp-status" aria-live="polite"></div>
+          <figcaption>The counts come from the formula above with a vocabulary of 50,257 tokens, the one GPT-2 and GPT-3 use. Biases, normalization and position tables are left out, which is why the totals land within about 1 to 2 percent of the published ones. Layer counts and widths are from the GPT-2 and GPT-3 papers.</figcaption>
+        </figure>
+        <p>Slide the width up and the feed-forward block settles at two-thirds of the total, the share Geva and colleagues report. Shrink the model and the embedding table takes a bigger share, because it grows with <var>d</var> while the layers grow with <var>d</var><sup>2</sup>.</p>
+        <div class="tblwrap"><table class="facts">
+          <thead><tr><th>Model</th><th>Layers</th><th>Width <var>d</var></th><th>Feed-forward width</th><th>Weights</th></tr></thead>
+          <tbody>
+            <tr><td>Original Transformer, base, 2017</td><td>6 + 6</td><td>512</td><td>2,048</td><td>about 65 million</td></tr>
+            <tr><td>GPT-2, largest, 2019</td><td>48</td><td>1,600</td><td>6,400</td><td>1,542 million</td></tr>
+            <tr><td>GPT-3, 2020</td><td>96</td><td>12,288</td><td>49,152</td><td>175.0 billion</td></tr>
+          </tbody>
+        </table></div>
+        <p class="srcline">Sources: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., 2017</a> (6 encoder and 6 decoder layers, widths 512 and 2,048), <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">Radford et al., Language Models are Unsupervised Multitask Learners, 2019</a> (GPT-2 sizes, vocabulary, normalization moved to the input), <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Brown et al., Language Models are Few-Shot Learners, 2020</a> (GPT-3 sizes, feed-forward four times the width), <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al., Scaling Laws for Neural Language Models, 2020</a> (the 12 · <var>n</var><sub>layers</sub> · <var>d</var><sup>2</sup> count), <a href="https://arxiv.org/abs/1607.06450" target="_blank" rel="noopener">Ba, Kiros and Hinton, Layer Normalization, 2016</a>, <a href="https://arxiv.org/abs/1910.07467" target="_blank" rel="noopener">Zhang and Sennrich, Root Mean Square Layer Normalization, 2019</a>.</p>
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Why the stack works, and whether it has to be a Transformer</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">What the structure guarantees</h3>
+        <p>Because every part adds to the stream, the final vector is a sum. Write <var>x</var><sub>0</sub> for the vector going in and <var>f</var><sub><var>i</var></sub> for what part <var>i</var> writes:</p>
+        <div class="eq"><var>x</var><sub>final</sub> = <var>x</var><sub>0</sub> + <var>f</var><sub>1</sub> + <var>f</var><sub>2</sub> + … + <var>f</var><sub>2<var>N</var></sub></div>
+        <p>Each <var>f</var><sub><var>i</var></sub> depends on everything written before it, so this is not a simple sum of independent pieces. But it does mean every layer reads from and writes to one shared space, the view Elhage and colleagues build on. It is also why the stream can be read part way up. Decoding each layer’s vector into the vocabulary shows the model’s guess taking shape, sharpening layer by layer toward the final answer.</p>
+        <p>The sum also keeps learning possible in a deep stack. In backpropagation, the gradient flows back along the plain additions without passing through every layer’s squashing functions, the problem chapter 4 shows with vanishing gradients.</p>
+      <h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Where should normalization go?</dt><dd>The original Transformer normalized after each add. <a href="https://arxiv.org/abs/2002.04745" target="_blank" rel="noopener">Xiong et al., 2020</a> showed that normalizing first, inside each part, lets training work without the slow warm-up of the learning rate that the original placement needed. The pushback is that the instability has a deeper cause: <a href="https://arxiv.org/abs/2004.08249" target="_blank" rel="noopener">Liu et al., 2020</a> traced it to how heavily each layer leans on its residual branch, and proposed a change to how the weights start, called Admin, to stabilize training. GPT-2 and GPT-3 both normalize first.</dd><dt>Is the stack a sequence of separate stages?</dt><dd>Reading the stream part way up, the <a href="https://arxiv.org/abs/2303.08112" target="_blank" rel="noopener">tuned lens</a> (Belrose et al., 2023) finds predictions refined layer by layer, which suggests each layer builds on the last. <a href="https://arxiv.org/abs/2407.09298" target="_blank" rel="noopener">Sun et al., 2024</a> found a surprising amount of uniformity in the middle layers: for some kinds of problem, skipping or reordering them lowers accuracy gradually instead of breaking the model. Both results fit a picture of gradual refinement more than a fixed assembly line, at least in the models tested.</dd><dt>Does it have to be attention?</dt><dd>Attention’s cost grows with the square of the text length, so researchers keep looking for alternatives. <a href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener">Gu and Dao, 2023</a> introduced Mamba, a state space model whose cost grows in a straight line, and reported that Mamba-3B outperforms Transformers of the same size and matches Transformers twice its size. The pushback is about memory for the text in front of the model. <a href="https://arxiv.org/abs/2402.01032" target="_blank" rel="noopener">Jelassi et al., 2024</a> found Transformers dramatically better at copying and retrieving information from context. <a href="https://arxiv.org/abs/2406.07887" target="_blank" rel="noopener">Waleffe et al., 2024</a> found pure Mamba models lagging on tasks that need copying or in-context learning, while a hybrid with a small share of attention layers beat a pure Transformer of the same size on all 12 standard tasks they tested. Where it stands: a little attention seems hard to give up, and how much a model needs is an open question.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="sec" id="training">
+  <h2>Training a language model</h2>
+  <p class="lead">Everything so far comes together here. Take a network, show it text, have it guess what comes next, measure the surprise, send the blame backward and take a step downhill. Then do it again.</p>
+  <figure class="fig" data-fig="A letter model, training" data-try>
+    <canvas id="cv-lm" tabindex="0" role="img" aria-label="A 3D landscape over a 27 by 27 grid of letter pairs. It starts flat. As the model trains, ridges rise where one letter is often followed by another."></canvas>
+    <div class="ctl">
+      <button class="btn go" type="button" id="lm-5">Train 5 steps</button>
+      <button class="btn" type="button" id="lm-100">Train 100 steps</button>
+      <button class="btn" type="button" id="lm-write">Write again</button>
+      <button class="btn" type="button" id="lm-reset">Start over</button>
+    </div>
+    <div class="status" id="lm-status" aria-live="polite"></div>
+    <figcaption>A real language model, training in your browser. It is tiny: it reads a 460-letter story and learns to guess each letter from the one before. The floor is every pair of letters, and height is how likely the model thinks the second follows the first.</figcaption>
+  </figure>
+  <p>Before training, the surface is flat. Every letter is as likely as any other and the model writes noise. After a few steps ridges appear: t is followed by h, h by e, a space by t. Its writing starts to look like words. The objective and the loop are the ones used to pre-train ChatGPT or Claude: predict the next token, measure the loss, step downhill. The model inside those systems is vastly larger and built differently.</p>
+  <p>The differences are scale and memory. This model has 729 weights and looks back one letter. The largest models with published sizes range from about 400 billion weights (Meta’s Llama 3) to about a trillion (Kimi K2, a design that uses only 32 billion of them for any one token). Most closed labs do not publish their sizes. They read tokens where this one reads letters, and they use attention, from chapter 7, to look back across whole documents. Getting there is mostly a matter of compute, as <a href="#compute">the section on compute</a> showed.</p>
+  <div class="tiers">
+    <details class="tier">
+      <summary><b>201</b><span class="tt">Loss, softmax and cross-entropy</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">From scores to a choice: softmax and temperature</h3>
+<p>The network does not output a word. It outputs one raw score, called a logit, for every token it knows. Softmax turns the scores into probabilities, and one token is then drawn at random according to them. A setting called temperature divides the scores first. It is the main control over how predictable a model’s writing is.</p>
+<figure class="fig" data-fig="Temperature and softmax" data-try>
+  <canvas id="cv-temp" tabindex="0" role="img" aria-label="Six bars showing the probability of six possible next words. Lowering the temperature makes the tallest bar dominate. Raising it flattens the bars toward equal heights."></canvas>
+  <div class="sliders"><label for="temp-t">Temperature</label><input id="temp-t" type="range" min="0.2" max="2" step="0.05" value="1"><output id="temp-t-o" for="temp-t">1.00</output></div>
+  <div class="status" id="temp-status" aria-live="polite"></div>
+  <figcaption>Probabilities for the next word after “the whole team went out for”. The raw scores are invented. The softmax arithmetic is real.</figcaption>
+</figure>
+
+<h3 class="sub2">The algebra</h3>
+        <p>The model gives every possible next letter a probability. If it gave the letter that really came next a probability <var>p</var>, its <span class="cl">loss</span> on that guess is:</p>
+        <div class="eq"><var class="cl">loss</var> = −log<sub>2</sub> <var>p</var></div>
+        <p>A confident correct guess, <var>p</var> = 1, costs 0. A coin flip, <var>p</var> = ½, costs 1. One chance in 27 costs 4.75, which is where the figure starts. The unit is the bit, the same bit Claude Shannon defined in 1948. He estimated that English carries about one bit per letter once you account for everything a reader knows.</p>
+      <h3 class="sub2">With probability</h3>
+        <p>The network outputs one raw score <var>z</var> per possible token. Softmax turns scores into probabilities:</p>
+        <div class="eq"><var>p</var><sub><var>i</var></sub> = <span class="frac"><span><var>e</var><sup><var>z</var><sub><var>i</var></sub></sup></span><span>Σ<sub><var>j</var></sub> <var>e</var><sup><var>z</var><sub><var>j</var></sub></sup></span></span></div>
+        <p>The training loss is the average surprise over the whole text, called the cross-entropy:</p>
+        <div class="eq"><var class="cl">L</var>(<var class="cw">θ</var>) = − <span class="frac"><span>1</span><span><var>N</var></span></span> Σ<sub><var>t</var></sub> log <var>p</var><sub><var class="cw">θ</var></sub>(<var>x</var><sub><var>t</var></sub> | <var>x</var><sub>1</sub>, …, <var>x</var><sub><var>t</var>−1</sub>)</div>
+        <p>Here <var>x</var><sub><var>t</var></sub> is the token at position <var>t</var> and <var class="cw">θ</var> is all the weights. The model in the figure conditions on one previous letter. A Transformer conditions on everything in its context window.</p>
+      
+      </div>
+    </details>
+    <details class="tier">
+      <summary><b>301</b><span class="tt">Likelihood, scaling laws and what the model has really learned</span><span class="hint">tap to open</span></summary>
+      <div class="tier-in">
+<h3 class="sub2">What can be proven</h3>
+        <p>By the chain rule of probability, any distribution over text factors into next-token predictions, <var>p</var>(<var>x</var>) = Π<sub><var>t</var></sub> <var>p</var>(<var>x</var><sub><var>t</var></sub> | <var>x</var><sub>&lt;<var>t</var></sub>). So a model of the next token is a complete model of text, with nothing left out. Minimising cross-entropy is maximum likelihood estimation, and since</p>
+        <div class="eq"><var>H</var>(<var>p</var>, <var>q</var>) = <var>H</var>(<var>p</var>) + <var>D</var><sub>KL</sub>(<var>p</var> ‖ <var>q</var>)</div>
+        <p>it is the same as minimising the KL divergence from the true distribution of text <var>p</var> to the model <var>q</var>. The entropy <var>H</var>(<var>p</var>) is a floor no model can beat.</p>
+        <p>How close a model gets is an empirical matter. Kaplan and co-authors found in 2020 that the loss of Transformer language models falls as a power law in the number of parameters, the size of the dataset and the compute spent, across many orders of magnitude. That regularity is what made it rational to build ever larger models. Hoffmann and co-authors refined it in 2022, showing that parameters and training tokens should be scaled up together.</p>
+      <h3 class="sub2">The scaling trade-off, drawn</h3>
+<p>Hoffmann and co-authors fitted one formula to hundreds of training runs. It predicts the loss from the number of parameters <var>N</var> and the number of training tokens <var>D</var>:</p>
+<div class="eq"><var class="cl">L</var>(<var>N</var>, <var>D</var>) = <var>E</var> + <span class="frac"><span><var>A</var></span><span><var>N</var><sup>α</sup></span></span> + <span class="frac"><span><var>B</var></span><span><var>D</var><sup>β</sup></span></span></div>
+<p>The surface below is that formula. A fixed compute budget buys a fixed product of <var>N</var> and <var>D</var>, the yellow line. Spending it all on size or all on data lands high up a wall. The lowest point on the line is the compute-optimal model.</p>
+<figure class="fig" data-fig="The Chinchilla law" data-try>
+  <canvas id="cv-chin" tabindex="0" role="img" aria-label="A 3D surface of predicted loss over model size and training data, sloping down toward large models trained on a lot of data. A yellow line marks every combination a fixed compute budget can buy, and a ball marks the lowest point on that line."></canvas>
+  <div class="sliders"><label for="chin-c">Compute budget</label><input id="chin-c" type="range" min="19.5" max="25" step="0.1" value="22.5"><output id="chin-c-o" for="chin-c"></output></div>
+  <div class="status" id="chin-status" aria-live="polite"></div>
+  <figcaption>Predicted loss from the Chinchilla law, using the constants refitted by Epoch AI in 2024 (<var>E</var> = 1.82, <var>A</var> = 482, <var>B</var> = 2085, α = 0.348, β = 0.366) and the usual estimate of training compute, 6<var>N</var><var>D</var> operations. Both floor axes are logarithmic. The constants printed in the original paper were found to be inconsistent with its own results, so this figure uses the refit. The rule of thumb that survives both is about 20 training tokens per parameter. Source: <a href="https://arxiv.org/abs/2404.10102" target="_blank" rel="noopener">Besiroglu et al., Chinchilla Scaling: A replication attempt</a>.</figcaption>
+</figure>
+
+<h3 class="sub2">Points and counterpoints from the research</h3>
+<dl class="debate"><dt>Bigger model or more data?</dt><dd><a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al., 2020</a> found that loss falls as a power law in parameters, data and compute, and read it as favoring very large models. <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al., 2022</a> pushed back: parameters and data should grow together. Their 70-billion-parameter Chinchilla, trained on more text, beat a 280-billion-parameter model that used the same compute.</dd><dt>Does it understand, or has it memorized?</dt><dd>Both happen. <a href="https://arxiv.org/abs/2012.07805" target="_blank" rel="noopener">Carlini et al., 2021</a> extracted hundreds of passages from GPT-2 word for word, and <a href="https://arxiv.org/abs/2202.07646" target="_blank" rel="noopener">a follow-up</a> found memorization grows with model size and with how often a passage was repeated in training. Yet <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">GPT-3</a> showed the same kind of model solving tasks it was never trained on, from a few examples in its prompt.</dd><dt>Why do models hallucinate?</dt><dd>A 2025 paper from OpenAI argues it is built into how models are trained and scored: tests reward a confident guess over admitting uncertainty, the way a student guesses on an exam with no credit for a blank (<a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener">Kalai et al.</a>).</dd><dt>Is scale all that matters?</dt><dd>Sutton’s <a href="https://en.wikipedia.org/wiki/Bitter_lesson" target="_blank" rel="noopener">Bitter Lesson</a> says general methods plus compute keep winning. Critics answer that it is an essay, not a study, and that architecture and data quality still decide who wins at a given scale.</dd></dl>
+      </div>
+    </details>
+  </div>
+</section>
+
 <section class="sec" id="reinforcement">
   <h2>Reinforcement learning</h2>
   <p class="lead">Some problems come with no answer key, only a score at the end. Reinforcement learning is how a system learns from that score by trial and error.</p>
@@ -1300,7 +1383,7 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
     <figcaption>A six-by-six floor. The agent starts in one corner, the reward is in the opposite corner, and three squares are pits. Height is how good the agent currently believes each square is.</figcaption>
   </figure>
   <p>At first the agent knows nothing and wanders. When it stumbles on the reward, the square beside the reward gets marked as valuable. On a later run, the square before that one does. Value spreads backward from the goal an episode at a time, until the whole floor slopes toward it and the agent only has to walk uphill.</p>
-  <p>The same idea trained AlphaGo, which improved by playing against itself. It is also what comes after the pre-training of chapter 7. In RLHF, people compare pairs of answers, a separate reward model learns to predict their preferences, and reinforcement learning tunes the language model to score well on that learned reward, as described under <a href="#lifecycle">how a model is made</a>.</p>
+  <p>The same idea trained AlphaGo, which improved by playing against itself. It is also what comes after the pre-training of chapter 10. In RLHF, people compare pairs of answers, a separate reward model learns to predict their preferences, and reinforcement learning tunes the language model to score well on that learned reward, as described under <a href="#lifecycle">how a model is made</a>.</p>
   <div class="tiers">
     <details class="tier">
       <summary><b>201</b><span class="tt">Exploration, value and the Q-learning rule</span><span class="hint">tap to open</span></summary>
@@ -1424,7 +1507,7 @@ repeat:
   <div class="status" id="rag-status" aria-live="polite"></div>
   <figcaption>The five stored sentences are about gradient descent, backpropagation, tokenizers, reinforcement learning and the harness. The cosine arithmetic is real, but the vectors here are plain word counts. Real systems use learned embeddings, which also match words that differ in spelling and agree in meaning. Ask the same question in different words and watch the scores change, which is the weakness learned embeddings fix.</figcaption>
 </figure>
-  <p>The starting question shares the word “learn” with the sentence about reinforcement learning, so that sentence wins. The backpropagation sentence, which is the one about mistakes, comes second. Word counts match spelling and miss meaning. Real systems use learned vectors of the kind in chapter 8, which place “error” and “mistake” close together.</p>
+  <p>The starting question shares the word “learn” with the sentence about reinforcement learning, so that sentence wins. The backpropagation sentence, which is the one about mistakes, comes second. Word counts match spelling and miss meaning. Real systems use learned vectors of the kind in chapter 7, which place “error” and “mistake” close together.</p>
   <p class="srcline">Sources: <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al., 2020</a>, <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener">Karpukhin et al., Dense Passage Retrieval, 2020</a>.</p>
   <div class="tiers">
     <details class="tier">
@@ -1765,10 +1848,10 @@ function axes(s,surf,xl,yl,zl,zc){var e=surf.ext,m=e*1.2,cs=[[-e,-e],[e,-e],[e,e
    {k:'Random weights',n:5,x:'Engineers build the whole network and set its weights at random. It can do nothing useful yet.',h:'#neuron',c:'Chapter 1'},
    {k:'A way to improve',n:12,x:'Gradient descent gives the network a rule for getting less wrong, one small step at a time.',h:'#descent',c:'Chapter 3'},
    {k:'Blame for every weight',n:24,x:'Backpropagation tells each weight which way to move.',h:'#backprop',c:'Chapter 4'},
-   {k:'A task: predict the next word',n:46,x:'The network is trained to guess what comes next in text. You can train a tiny one yourself.',h:'#training',c:'Chapter 7'},
-   {k:'Attention, at scale',n:140,x:'Attention lets the network use a whole passage, and the same training is run across an enormous amount of text. Nearly all of the growth happens here.',h:'#attention',c:'Chapter 8'},
-   {k:'Feedback from people',n:140,x:'People rate its answers and it is tuned toward the helpful ones. The yellow tips mark what changed.',h:'#reinforcement',c:'Chapter 10'},
-   {k:'Put to work',n:140,x:'A harness surrounds the model with tools, files and skills so it can carry out real tasks.',h:'#harness',c:'Chapter 11'}];
+   {k:'A task: predict the next word',n:46,x:'The network is trained to guess what comes next in text. You can train a tiny one yourself.',h:'#training',c:'Chapter 10'},
+   {k:'Attention, at scale',n:140,x:'Attention lets the network use a whole passage, and the same training is run across an enormous amount of text. Nearly all of the growth happens here.',h:'#attention',c:'Chapter 7'},
+   {k:'Feedback from people',n:140,x:'People rate its answers and it is tuned toward the helpful ones. The yellow tips mark what changed.',h:'#reinforcement',c:'Chapter 11'},
+   {k:'Put to work',n:140,x:'A harness surrounds the model with tools, files and skills so it can carry out real tasks.',h:'#harness',c:'Chapter 12'}];
   var seed=29,T=[{x:0,y:0,z:0,p:-1}],i;
   function rnd(){seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
   for(i=1;i<140;i++){var par=Math.min(i-1,Math.floor(i*(1-rnd()*rnd()))),q0=T[par],dx=rnd()-0.5,dy=rnd()-0.5,dz=0.3+rnd()*0.5,m=0.22/Math.sqrt(dx*dx+dy*dy+dz*dz);T.push({x:q0.x+dx*m,y:q0.y+dy*m,z:q0.z+dz*m,p:par});}
@@ -2124,10 +2207,10 @@ function axes(s,surf,xl,yl,zl,zc){var e=surf.ext,m=e*1.2,cs=[[-e,-e],[e,-e],[e,e
    {k:'Neurons',d:'the building block',t:'Neurons, the building block',x:'A neuron is a tiny calculation that takes a few numbers in and gives one number out. A model is a huge number of them wired together in layers.',ch:1,href:'#neuron',built:1},
    {k:'Learning',d:'improving from mistakes',t:'Learning from mistakes',x:'The network measures how wrong its answer was and nudges every setting a little in the direction that makes it less wrong. The method is called gradient descent.',ch:3,href:'#descent',built:1},
    {k:'Backprop',d:'tracing the blame',t:'Backpropagation',x:'A model has billions of settings. Backpropagation works out how much each one contributed to a mistake, so every setting can be corrected at once.',ch:4,href:'#backprop',built:1},
-   {k:'Prediction',d:'guess the next word',t:'Predicting the next word',x:'The training task. The network guesses what comes next in a piece of text, is scored on the guess, and adjusts. Chapter 7 does this with a tiny model you can train yourself.',ch:7,href:'#training',more:[['chapter 6, Tokenization','#tokens']],built:1},
-   {k:'Attention',d:'reading whole passages',t:'Words as numbers, and attention',x:'Each word becomes a list of numbers, and attention lets every word in a passage draw on the others. This design, the Transformer, is what lets next-word training scale to an enormous amount of text on thousands of chips.',ch:8,href:'#attention',more:[['chapter 9, Attention heads','#heads']],built:1},
-   {k:'Feedback',d:'coaching by people',t:'Feedback from people',x:'The coaching phase. People rate the model’s answers, and it is adjusted toward the kind of answer that gets rated well. The method comes from reinforcement learning.',ch:10,href:'#reinforcement',built:1},
-   {k:'Harness',d:'the model put to work',t:'Harness and skills',x:'What turns a model into a tool. The harness is the software around the model that hands it your files, runs the tools it asks for and checks the results. Skills are instructions it loads for a particular kind of job.',ch:11,href:'#harness',more:[['chapter 12, Retrieval','#retrieval']],built:1}
+   {k:'Prediction',d:'guess the next word',t:'Predicting the next word',x:'The training task. The network guesses what comes next in a piece of text, is scored on the guess, and adjusts. Chapter 10 does this with a tiny model you can train yourself.',ch:10,href:'#training',more:[['chapter 6, Tokenization','#tokens']],built:1},
+   {k:'Attention',d:'reading whole passages',t:'Words as numbers, and attention',x:'Each word becomes a list of numbers, and attention lets every word in a passage draw on the others. This design, the Transformer, is what lets next-word training scale to an enormous amount of text on thousands of chips.',ch:7,href:'#attention',more:[['chapter 8, Attention heads','#heads'],['chapter 9, The Transformer','#transformer']],built:1},
+   {k:'Feedback',d:'coaching by people',t:'Feedback from people',x:'The coaching phase. People rate the model’s answers, and it is adjusted toward the kind of answer that gets rated well. The method comes from reinforcement learning.',ch:11,href:'#reinforcement',built:1},
+   {k:'Harness',d:'the model put to work',t:'Harness and skills',x:'What turns a model into a tool. The harness is the software around the model that hands it your files, runs the tools it asks for and checks the results. Skills are instructions it loads for a particular kind of job.',ch:12,href:'#harness',more:[['chapter 13, Retrieval','#retrieval']],built:1}
   ];
   var n=L.length,HW=1.5,HD=0.75,DZ=0.8,TOP=(n-1)*DZ,sel=1,hov=-1,quads=[],scene;
   var YEARS=[1943,1949,1951,1958,1969,1974,1982,1986,1989,1997,2012,2017,2022,2024];
@@ -2332,7 +2415,7 @@ function boxAt(faces,x,y){for(var i=faces.length-1;i>=0;i--)if(quadHit(faces[i].
     ['Machine learning','The part of AI in which a system improves at a task by learning from data. Deep learning is machine learning with many-layered neural networks.'],
     ['Token','The unit a model reads and writes. A common word is often one token and a rare word is split into several. In English a token averages about four characters.'],
     ['Embedding','The list of numbers a model uses to represent a token or a passage. Similar meanings get similar numbers.'],
-    ['Transformer','The network design, introduced in 2017, that nearly all large language models use. Its key part is attention.'],
+    ['Transformer','The network design, introduced in 2017, that nearly all large language models use. Its key part is attention.'],['Residual stream','The running copy of a token’s vector inside a Transformer. Each layer reads it and adds its result, instead of replacing it.'],['Feed-forward network','The part of each Transformer layer that works on one token’s vector at a time. It holds about two-thirds of the weights.'],['Layer normalization','A step that rescales a vector so its numbers stay in a steady range. RMSNorm is a cheaper variant.'],
     ['Context window','The maximum number of tokens, input plus output, that the model can work with at once. Anything outside it, the model cannot see.'],
     ['Tokenizer','The program that cuts text into tokens before the model sees it. Its vocabulary is fixed before training starts.'],
     ['Byte-pair encoding, BPE','The usual way to build a tokenizer: keep merging the most frequent pair of neighboring symbols until the vocabulary is the size you want.'],
@@ -2842,6 +2925,94 @@ function boxAt(faces,x,y){for(var i=faces.length-1;i>=0;i--)if(quadHit(faces[i].
   say();
 })();
 
+/* ---------- transformer: a tiny, untrained Transformer, run for real ----------
+   Two layers, vectors of 8 numbers, one attention head, a feed-forward network 32 wide, normalization first (as in GPT-2).
+   The weights are seeded random numbers. The arithmetic is the real thing. */
+(function(){
+  var cv=document.getElementById('cv-tfrun');if(!cv)return;
+  var D=8,F=32,L=2;
+  var seed=20170612;function R(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+  function rn(){var u=R()||1e-9,v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185307*v);}
+  function mat(r,c,sc){var m=[],i,j;for(i=0;i<r;i++){var row=[];for(j=0;j<c;j++)row.push(rn()*sc);m.push(row);}return m;}
+  function mv(m,x){return m.map(function(r){var t=0;for(var j=0;j<x.length;j++)t+=r[j]*x[j];return t;});}
+  function add(a,b){return a.map(function(v,i){return v+b[i];});}
+  function rms(x){var m=0;x.forEach(function(v){m+=v*v;});m=Math.sqrt(m/x.length+1e-6);return x.map(function(v){return v/m;});}
+  function dist(a,b){var t=0;a.forEach(function(v,i){t+=(v-b[i])*(v-b[i]);});return Math.sqrt(t);}
+  var EMB={};['the','cat','dog','sat','on'].forEach(function(w){EMB[w]=mat(1,D,0.7)[0];});
+  function pos(p){var v=[];for(var i=0;i<D;i++){var f=Math.pow(10000,-2*Math.floor(i/2)/D);v.push(i%2?Math.cos(p*f):Math.sin(p*f));}return v;}
+  var g=1/Math.sqrt(D),LY=[];for(var l=0;l<L;l++)LY.push({q:mat(D,D,g),k:mat(D,D,g),v:mat(D,D,g),o:mat(D,D,g),w1:mat(F,D,Math.sqrt(2/D)),w2:mat(D,F,1/Math.sqrt(F))});
+
+  /* Runs the whole sentence and records the last word's vector after every step, and who it attended to. */
+  function run(toks){
+    var n=toks.length,x=toks.map(function(w,p){return add(EMB[w],pos(p));}),st=[x[n-1].slice()],at=[];
+    LY.forEach(function(ly){
+      var h=x.map(rms),Q=h.map(function(v){return mv(ly.q,v);}),K=h.map(function(v){return mv(ly.k,v);}),V=h.map(function(v){return mv(ly.v,v);});
+      x=x.map(function(xp,p){var sc=[],mx=-1e9,j,i,t,z=0;
+        for(j=0;j<=p;j++){t=0;for(i=0;i<D;i++)t+=Q[p][i]*K[j][i];t/=Math.sqrt(D);sc.push(t);if(t>mx)mx=t;}   /* j<=p: the causal mask */
+        sc=sc.map(function(s){var e=Math.exp(s-mx);z+=e;return e;}).map(function(e){return e/z;});
+        if(p===n-1)at.push(sc);
+        var a=[];for(i=0;i<D;i++)a.push(0);sc.forEach(function(w,j){for(var i=0;i<D;i++)a[i]+=w*V[j][i];});
+        return add(xp,mv(ly.o,a));});
+      st.push(x[n-1].slice());
+      x=x.map(function(xp){var u=mv(ly.w1,rms(xp)).map(function(v){return Math.max(0,v);});return add(xp,mv(ly.w2,u));});
+      st.push(x[n-1].slice());});
+    return {toks:toks,st:st,at:at};}
+  var S=[run(['the','cat','sat','on','the']),run(['the','dog','sat','on','the'])];
+
+  var NAME=['vectors in','layer 1, attention','layer 1, feed-forward','layer 2, attention','layer 2, feed-forward'];
+  var TAG=['in','attention 1','feed-forward 1','attention 2','feed-forward 2'];
+  var step=0,which=0,scene,nextB=document.getElementById('tr-next'),out=document.getElementById('tr-status');
+  var sB=[].slice.call(document.querySelectorAll('#tr-sent [data-s]'));
+  function pct(v){return Math.round(v*100)+'%';}
+  function say(){
+    var a=S[which],b=S[1-which],d=dist(a.st[step],b.st[step]).toFixed(3),h='Step <b>'+(step+1)+'</b> of 5: <b>'+NAME[step]+'</b>. ';
+    if(step===0)h+='Each word’s vector plus a pattern that marks its position. The last word is “the” in both sentences, so its vector is the same in both: they differ by <b>'+d+'</b>.';
+    else if(step%2){var w=a.at[(step-1)/2];h+='The last word takes '+a.toks.map(function(t,j){return pct(w[j])+' from “'+t+'”';}).join(', ')+'. Its vector now differs between the two sentences by <b>'+d+'</b>.';}
+    else h+='This part works on the last word’s vector by itself and sees no other word. The two sentences differ by <b>'+d+'</b>.';
+    out.innerHTML=h;nextB.disabled=step>=4;sB.forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.s===which?'true':'false');});if(scene)scene.dirty=true;}
+  nextB.addEventListener('click',function(){if(step<4){step++;say();}});
+  document.getElementById('tr-reset').addEventListener('click',function(){step=0;say();});
+  sB.forEach(function(x){x.addEventListener('click',function(){which=+x.dataset.s;say();});});
+
+  var bl=rgb(C.blue),br=rgb(C.brown),GAP=0.62,K=0.12,CAP=0.28;
+  function hv(v){return clamp(v*K,-CAP,CAP);}
+  scene=makeScene(cv,{yaw:0.22,pitch:0.32,spin:true,sway:true,cz:1.2,scale:function(s){return s.w>700?Math.min(s.w/5.6,s.h/3.3):Math.min(s.w/4.3,s.h/3.6);},
+    draw:function(s){var a=S[which],b=S[1-which],wide=s.w>700,k,i,boxes=[];
+      for(k=0;k<5;k++){var z=k*GAP;line(s,[-1.75,0,z],[1.5,0,z],k<=step?'rgba(233,230,221,0.35)':'rgba(155,166,179,0.14)',1);
+        if(k>step)continue;
+        for(i=0;i<D;i++){var x=-1.26+i*0.36,v=hv(a.st[k][i]);boxes.push({x:x,y:0,z:v<0?z+v:z,w:0.22,d:0.22,h:Math.abs(v)||0.004,rgb:v<0?br:bl,on:k===step});}}
+      drawBoxes(s,boxes);
+      for(k=0;k<=step;k++)for(i=0;i<D;i++){var xx=-1.26+i*0.36,o=k*GAP+hv(b.st[k][i]);line(s,[xx-0.15,0,o],[xx+0.15,0,o],'rgba(233,230,221,0.9)',2);}
+      for(k=0;k<5;k++)label(s,[wide?-2.15:-1.95,0,k*GAP],TAG[k],k===step?C.yellow:k<step?C.text:C.muted);}});
+  say();
+})();
+
+/* ---------- transformer 201: where the weights live, counted with Kaplan et al.'s formula ----------
+   Per layer: attention 4·d² (queries, keys, values, output) and feed-forward 8·d² (two matrices, inner width 4·d).
+   Plus the embedding table, vocabulary × d, with GPT-2's vocabulary of 50,257 tokens. Biases, normalization and position tables are left out. */
+(function(){
+  var cv=document.getElementById('cv-tfp');if(!cv)return;
+  var V=50257,sl=document.getElementById('tp-l'),sd=document.getElementById('tp-d'),out=document.getElementById('tp-status'),scene;
+  var PRE=[{l:12,d:768,n:'GPT-3 Small',pub:'125 million'},{l:48,d:1600,n:'GPT-2, largest',pub:'1,542 million'},{l:96,d:12288,n:'GPT-3',pub:'175.0 billion'}];
+  var pb=[].slice.call(document.querySelectorAll('#tp-pre [data-p]'));
+  function big(n){return n>=1e9?(n/1e9).toFixed(1)+' billion':n>=1e6?(n/1e6).toFixed(1)+' million':Math.round(n/1e3)+' thousand';}
+  function count(){var l=+sl.value,d=+sd.value;return {l:l,d:d,at:4*l*d*d,ff:8*l*d*d,em:V*d};}
+  function say(){var c=count(),tot=c.at+c.ff+c.em,p=PRE.filter(function(x){return x.l===c.l&&x.d===c.d;})[0];
+    document.getElementById('tp-l-o').textContent=c.l;document.getElementById('tp-d-o').textContent=c.d.toLocaleString('en-US');
+    pb.forEach(function(b){b.setAttribute('aria-pressed',p&&PRE[+b.dataset.p]===p?'true':'false');});
+    out.innerHTML='With <b>'+c.l+'</b> layers of width <b>'+c.d.toLocaleString('en-US')+'</b>: attention holds <b>'+big(c.at)+'</b> weights, the feed-forward networks <b>'+big(c.ff)+'</b> and the embedding table <b>'+big(c.em)+'</b>. Total about <b>'+big(tot)+'</b>.'+(p?' The published count for '+p.n+' is '+p.pub+'.':'');
+    if(scene)scene.dirty=true;}
+  sl.addEventListener('input',say);sd.addEventListener('input',say);
+  pb.forEach(function(b){b.addEventListener('click',function(){var p=PRE[+b.dataset.p];sl.value=p.l;sd.value=p.d;say();});});
+  var H=2.0,PARTS=[['embedding table','em',C.muted],['attention','at',C.blue],['feed-forward','ff',C.deep]];
+  scene=makeScene(cv,{yaw:0.35,pitch:0.3,spin:true,sway:true,cz:H/2,scale:function(s){return s.w>700?Math.min(s.w/5,s.h/2.9):Math.min(s.w/3.9,s.h/2.9);},
+    draw:function(s){var c=count(),tot=c.at+c.ff+c.em,z=0,boxes=[],tags=[];
+      PARTS.forEach(function(pt){var h=c[pt[1]]/tot*H;boxes.push({x:-0.5,y:0,z:z,w:0.8,d:0.8,h:Math.max(h,0.004),rgb:rgb(pt[2]),on:false});var sh=c[pt[1]]/tot*100;tags.push([z+h/2,pt[0]+', '+(sh<1?'under 1%':Math.round(sh)+'%'),pt[2]]);z+=h;});
+      drawBoxes(s,boxes);
+      var last=-9;tags.forEach(function(t){var zz=Math.max(t[0],last+0.24);last=zz;label(s,[s.w>700?1.35:1.2,0,zz],t[1],t[2]===C.blue?C.blue:C.text);});}});
+  say();
+})();
+
 /* ---------- contents: routes by interest, with links straight into 201 and 301 ---------- */
 /* One list of sections, shared by the contents menu and the notes drawer: [id, title, description, chapter number, has 201 and 301]. */
 var SECTIONS=[
@@ -2849,10 +3020,10 @@ var SECTIONS=[
   ['grown','Written software and grown software','The opening figure: how an AI model differs from an ordinary program.'],
   ['what-is-ai','What is AI?','Plain definitions, and why a model is judged on data it has not seen.'],
   ['what-is-llm','What is an LLM?','A next-word predictor, with a demo you can type into.'],
-  ['map','How it all fits together','The whole system as a tower you can tap through, layer by layer.'],
   ['lifecycle','How a model is made, then used','Pre-training, post-training and inference, in order.'],
   ['compute','Why it works now: compute','How much computing power the recent progress took.'],
-  ['path','The path','All thirteen chapters in order, with a switch that opens every 201 or 301 block.']]],
+  ['map','How it all fits together','The whole system as a tower you can tap through, layer by layer.'],
+  ['path','The path','All fourteen chapters in order, with a switch that opens every 201 or 301 block.']]],
  ['The chapters',[
   ['neuron','A neuron is a small function','The building block, and how layers of them make a network.',1,1],
   ['history','Where the idea came from','A timeline from Alan Turing in 1936 to today.',2,0],
@@ -2860,13 +3031,14 @@ var SECTIONS=[
   ['backprop','Backpropagation','How each weight finds out its share of a mistake.',4,1],
   ['conv','Convolutional networks','How machines learned to see.',5,1],
   ['tokens','Tokenization','How text is cut into the pieces a model reads.',6,1],
-  ['training','Training a language model','Learning to predict the next word, and what scale adds.',7,1],
-  ['attention','Words as vectors, and attention','How words become numbers, and how a Transformer relates them.',8,1],
-  ['heads','Attention heads','Many questions asked of a sentence at once, and what they cost in memory.',9,1],
-  ['reinforcement','Reinforcement learning','Learning from reward, and how human feedback shapes a model.',10,1],
-  ['harness','Skills and harnesses','The software around a model that lets it use tools and finish work.',11,1],
-  ['retrieval','Retrieval','Giving a model something to read before it answers.',12,1],
-  ['interp','Interpretability','Looking inside a trained model.',13,1]]],
+  ['attention','Words as vectors, and attention','How words become numbers, and how a Transformer relates them.',7,1],
+  ['heads','Attention heads','Many questions asked of a sentence at once, and what they cost in memory.',8,1],
+  ['transformer','The Transformer','Attention and feed-forward layers stacked into one model, and where its weights live.',9,1],
+  ['training','Training a language model','Learning to predict the next word, and what scale adds.',10,1],
+  ['reinforcement','Reinforcement learning','Learning from reward, and how human feedback shapes a model.',11,1],
+  ['harness','Skills and harnesses','The software around a model that lets it use tools and finish work.',12,1],
+  ['retrieval','Retrieval','Giving a model something to read before it answers.',13,1],
+  ['interp','Interpretability','Looking inside a trained model.',14,1]]],
  ['Reference',[
   ['people','The people','Who did what, and where to read more about each.'],
   ['terms','The vocabulary','The field’s common terms in plain words.']]]
@@ -2875,15 +3047,15 @@ var SECTIONS=[
 var openNotes=null;
 (function(){
   var host=document.getElementById('toc'),host2=document.getElementById('toc2'),dlg=document.getElementById('toc-dlg'),fab=document.getElementById('toc-fab');if(!host)return;
-  ['neuron','descent','backprop','conv','tokens','training','attention','heads','reinforcement','harness','retrieval','interp'].forEach(function(id){var t=document.querySelectorAll('#'+id+' .tiers > .tier');if(t[0])t[0].id=id+'-201';if(t[1])t[1].id=id+'-301';});
+  ['neuron','descent','backprop','conv','tokens','attention','heads','transformer','training','reinforcement','harness','retrieval','interp'].forEach(function(id){var t=document.querySelectorAll('#'+id+' .tiers > .tier');if(t[0])t[0].id=id+'-201';if(t[1])t[1].id=id+'-301';});
   var S=SECTIONS;
   var R=[
-   ['new','I’m new to AI','Start with the big picture, in this order. Every chapter opens at its 101 level.',['grown','what-is-ai','what-is-llm','map','lifecycle','neuron','terms']],
-   ['learn','How models learn','The maths builds up in this order. Tap 201 on any row to go straight to the working.',['neuron','descent','backprop','conv','training','reinforcement']],
-   ['chat','How chatbots work','From the text you type to the answer you get back.',['what-is-llm','tokens','training','attention','heads','lifecycle','retrieval','harness']],
+   ['new','I’m new to AI','Start with the big picture, in this order. Every chapter opens at its 101 level.',['grown','what-is-ai','what-is-llm','lifecycle','map','neuron','terms']],
+   ['learn','How models learn','The maths builds up in this order. Tap 201 on any row to go straight to the working.',['neuron','descent','backprop','conv','transformer','training','reinforcement']],
+   ['chat','How chatbots work','From the text you type to the answer you get back.',['what-is-llm','tokens','attention','heads','transformer','training','lifecycle','retrieval','harness']],
    ['hist','History and people','Who built this, when, and what made it possible.',['history','compute','conv','people']],
    ['work','Using AI at work','What surrounds a model in a real product, and the words people use for it.',['lifecycle','tokens','harness','retrieval','terms']],
-   ['deb','Research debates','Each link opens a chapter’s 301 block, which ends with points and counterpoints from published papers.',['neuron-301','descent-301','backprop-301','conv-301','tokens-301','training-301','attention-301','heads-301','reinforcement-301','harness-301','retrieval-301','interp-301']],
+   ['deb','Research debates','Each link opens a chapter’s 301 block, which ends with points and counterpoints from published papers.',['neuron-301','descent-301','backprop-301','conv-301','tokens-301','attention-301','heads-301','transformer-301','training-301','reinforcement-301','harness-301','retrieval-301','interp-301']],
    ['all','Everything','',null]
   ];
   var E={},ORDER=[];S.forEach(function(g){g[1].forEach(function(e){E[e[0]]={t:e[1],d:e[2],n:e[3]||0,lv:!!e[4]};ORDER.push(e[0]);});});

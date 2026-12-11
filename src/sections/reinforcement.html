@@ -13,7 +13,7 @@
     <figcaption>A six-by-six floor. The agent starts in one corner, the reward is in the opposite corner, and three squares are pits. Height is how good the agent currently believes each square is.</figcaption>
   </figure>
   <p>At first the agent knows nothing and wanders. When it stumbles on the reward, the square beside the reward gets marked as valuable. On a later run, the square before that one does. Value spreads backward from the goal an episode at a time, until the whole floor slopes toward it and the agent only has to walk uphill.</p>
-  <p>The same idea trained AlphaGo, which improved by playing against itself. It is also what comes after the pre-training of chapter 7. In RLHF, people compare pairs of answers, a separate reward model learns to predict their preferences, and reinforcement learning tunes the language model to score well on that learned reward, as described under <a href="#lifecycle">how a model is made</a>.</p>
+  <p>The same idea trained AlphaGo, which improved by playing against itself. It is also what comes after the pre-training of chapter 10. In RLHF, people compare pairs of answers, a separate reward model learns to predict their preferences, and reinforcement learning tunes the language model to score well on that learned reward, as described under <a href="#lifecycle">how a model is made</a>.</p>
   <div class="tiers">
     <details class="tier">
       <summary><b>201</b><span class="tt">Exploration, value and the Q-learning rule</span><span class="hint">tap to open</span></summary>
