@@ -44,8 +44,8 @@ export const KINDS = ['note', 'suggestion'];
 export const REACTIONS = ['👍', '❤️', '💡', '🎯', '🤔', '😂', '🙏', '🎉'];
 export const LIMITS = { nameMin: 2, nameMax: 32, body: 1500, reply: 1000, links: 2, requestBytes: 8192 };
 export const REPORTS_TO_HIDE = 3;
-export const SECTION_IDS = ['grown', 'what-is-ai', 'what-is-llm', 'map', 'lifecycle', 'compute', 'path',
-  'neuron', 'history', 'descent', 'backprop', 'conv', 'tokens', 'training', 'attention', 'heads',
+export const SECTION_IDS = ['grown', 'what-is-ai', 'what-is-llm', 'lifecycle', 'compute', 'map', 'path',
+  'neuron', 'history', 'descent', 'backprop', 'conv', 'tokens', 'attention', 'heads', 'transformer', 'training',
   'reinforcement', 'harness', 'retrieval', 'interp', 'people', 'terms'];
 export const RATE = {
   post:    [{ per: 'visitor', max: 5, seconds: 600 }, { per: 'visitor', max: 30, seconds: 86400 }, { per: 'ip', max: 30, seconds: 600 }, { per: 'ip', max: 150, seconds: 86400 }],
@@ -167,7 +167,7 @@ Production uses the Neon branch `main` and previews use the branch `develop`.
 
 ## The drawer
 
-- **Tab.** A button fixed to the right edge of the window, labelled "Notes", with the number of notes on the section in view once there is at least one. At 600 px wide or less it is a pill 10 px above the Contents button. It is not rendered when the page is opened from a file.
+- **Tab.** A button fixed to the right edge of the window, labelled "Notes", with the number of notes on the section in view once there is at least one. At 600 px wide or less it is a pill 80 px above the bottom of the window, clear of the previous and next bar that chapters show on phones. The same drawer also opens from the Notes button in the top bar, the Notes card on the path, and the "Add a note on this chapter" button at the end of each section, which opens it on that section. It is not rendered when the page is opened from a file.
 - **Drawer.** Slides in from the right, `min(440px, 100vw)` wide and the full height of the window. The page behind stays scrollable on wide screens. `Esc` and the Close button close it and return focus to the tab. While closed it is `inert` and hidden from assistive technology.
 - **Section.** A select with the same three groups and titles as the contents menu. It opens on the section in view and stays there until the reader changes it. A "Go to section" link scrolls the page to it.
 - **List.** Filter chips All, Notes, Suggestions. Sort by Top (score, then newest) or Newest. Each note shows the author, a relative time, a kind badge, the body, up and down vote buttons around the score, reaction chips, and Reply, Report, and Delete on the reader's own notes. Replies sit under their note behind a left rule.

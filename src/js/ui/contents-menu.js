@@ -6,10 +6,10 @@ var SECTIONS=[
   ['grown','Written software and grown software','The opening figure: how an AI model differs from an ordinary program.'],
   ['what-is-ai','What is AI?','Plain definitions, and why a model is judged on data it has not seen.'],
   ['what-is-llm','What is an LLM?','A next-word predictor, with a demo you can type into.'],
-  ['map','How it all fits together','The whole system as a tower you can tap through, layer by layer.'],
   ['lifecycle','How a model is made, then used','Pre-training, post-training and inference, in order.'],
   ['compute','Why it works now: compute','How much computing power the recent progress took.'],
-  ['path','The path','All thirteen chapters in order, with a switch that opens every 201 or 301 block.']]],
+  ['map','How it all fits together','The whole system as a tower you can tap through, layer by layer.'],
+  ['path','The path','All fourteen chapters in order, with a switch that opens every 201 or 301 block.']]],
  ['The chapters',[
   ['neuron','A neuron is a small function','The building block, and how layers of them make a network.',1,1],
   ['history','Where the idea came from','A timeline from Alan Turing in 1936 to today.',2,0],
@@ -17,28 +17,31 @@ var SECTIONS=[
   ['backprop','Backpropagation','How each weight finds out its share of a mistake.',4,1],
   ['conv','Convolutional networks','How machines learned to see.',5,1],
   ['tokens','Tokenization','How text is cut into the pieces a model reads.',6,1],
-  ['training','Training a language model','Learning to predict the next word, and what scale adds.',7,1],
-  ['attention','Words as vectors, and attention','How words become numbers, and how a Transformer relates them.',8,1],
-  ['heads','Attention heads','Many questions asked of a sentence at once, and what they cost in memory.',9,1],
-  ['reinforcement','Reinforcement learning','Learning from reward, and how human feedback shapes a model.',10,1],
-  ['harness','Skills and harnesses','The software around a model that lets it use tools and finish work.',11,1],
-  ['retrieval','Retrieval','Giving a model something to read before it answers.',12,1],
-  ['interp','Interpretability','Looking inside a trained model.',13,1]]],
+  ['attention','Words as vectors, and attention','How words become numbers, and how a Transformer relates them.',7,1],
+  ['heads','Attention heads','Many questions asked of a sentence at once, and what they cost in memory.',8,1],
+  ['transformer','The Transformer','Attention and feed-forward layers stacked into one model, and where its weights live.',9,1],
+  ['training','Training a language model','Learning to predict the next word, and what scale adds.',10,1],
+  ['reinforcement','Reinforcement learning','Learning from reward, and how human feedback shapes a model.',11,1],
+  ['harness','Skills and harnesses','The software around a model that lets it use tools and finish work.',12,1],
+  ['retrieval','Retrieval','Giving a model something to read before it answers.',13,1],
+  ['interp','Interpretability','Looking inside a trained model.',14,1]]],
  ['Reference',[
   ['people','The people','Who did what, and where to read more about each.'],
   ['terms','The vocabulary','The field’s common terms in plain words.']]]
 ];
+/* Set by notes-drawer.js when the notes API is reachable: openNotes(sectionId) opens the drawer on that section. */
+var openNotes=null;
 (function(){
   var host=document.getElementById('toc'),host2=document.getElementById('toc2'),dlg=document.getElementById('toc-dlg'),fab=document.getElementById('toc-fab');if(!host)return;
-  ['neuron','descent','backprop','conv','tokens','training','attention','heads','reinforcement','harness','retrieval','interp'].forEach(function(id){var t=document.querySelectorAll('#'+id+' .tiers > .tier');if(t[0])t[0].id=id+'-201';if(t[1])t[1].id=id+'-301';});
+  ['neuron','descent','backprop','conv','tokens','attention','heads','transformer','training','reinforcement','harness','retrieval','interp'].forEach(function(id){var t=document.querySelectorAll('#'+id+' .tiers > .tier');if(t[0])t[0].id=id+'-201';if(t[1])t[1].id=id+'-301';});
   var S=SECTIONS;
   var R=[
-   ['new','I’m new to AI','Start with the big picture, in this order. Every chapter opens at its 101 level.',['grown','what-is-ai','what-is-llm','map','lifecycle','neuron','terms']],
-   ['learn','How models learn','The maths builds up in this order. Tap 201 on any row to go straight to the working.',['neuron','descent','backprop','conv','training','reinforcement']],
-   ['chat','How chatbots work','From the text you type to the answer you get back.',['what-is-llm','tokens','training','attention','heads','lifecycle','retrieval','harness']],
+   ['new','I’m new to AI','Start with the big picture, in this order. Every chapter opens at its 101 level.',['grown','what-is-ai','what-is-llm','lifecycle','map','neuron','terms']],
+   ['learn','How models learn','The maths builds up in this order. Tap 201 on any row to go straight to the working.',['neuron','descent','backprop','conv','transformer','training','reinforcement']],
+   ['chat','How chatbots work','From the text you type to the answer you get back.',['what-is-llm','tokens','attention','heads','transformer','training','lifecycle','retrieval','harness']],
    ['hist','History and people','Who built this, when, and what made it possible.',['history','compute','conv','people']],
    ['work','Using AI at work','What surrounds a model in a real product, and the words people use for it.',['lifecycle','tokens','harness','retrieval','terms']],
-   ['deb','Research debates','Each link opens a chapter’s 301 block, which ends with points and counterpoints from published papers.',['neuron-301','descent-301','backprop-301','conv-301','tokens-301','training-301','attention-301','heads-301','reinforcement-301','harness-301','retrieval-301','interp-301']],
+   ['deb','Research debates','Each link opens a chapter’s 301 block, which ends with points and counterpoints from published papers.',['neuron-301','descent-301','backprop-301','conv-301','tokens-301','attention-301','heads-301','transformer-301','training-301','reinforcement-301','harness-301','retrieval-301','interp-301']],
    ['all','Everything','',null]
   ];
   var E={},ORDER=[];S.forEach(function(g){g[1].forEach(function(e){E[e[0]]={t:e[1],d:e[2],n:e[3]||0,lv:!!e[4]};ORDER.push(e[0]);});});
@@ -64,11 +67,17 @@ var SECTIONS=[
     chips.addEventListener('click',function(ev){var b=ev.target.closest('.btn');if(!b)return;cur=(inline&&cur===b.dataset.r)?null:b.dataset.r;draw();});
     root.addEventListener('click',function(ev){var a=ev.target.closest('a[data-go]');if(!a)return;ev.preventDefault();go(a.dataset.go);});
     draw();return{show:function(k,here){cur=k;draw(here);}};}
-  build(host,true);
+  var inline=build(host,true);
+  /* Route buttons in the hero: pick that route in the menu, then go to its first section outside the hero. */
+  document.querySelectorAll('[data-route]').forEach(function(a){a.addEventListener('click',function(ev){
+    var r=R.filter(function(x){return x[0]===a.dataset.route;})[0];if(!r||!r[3])return;ev.preventDefault();inline.show(r[0]);
+    var first=r[3].filter(function(id){var t=document.getElementById(id);return t&&!t.closest('.hero');})[0];if(first)go(first);});});
   if(!dlg||!fab||!dlg.showModal)return;
   var panel=build(host2,false);
   function where(){var best=null;ORDER.forEach(function(id){var t=document.getElementById(id);if(t&&t.getBoundingClientRect().top<=innerHeight*0.45)best=id;});return best;}
-  fab.addEventListener('click',function(){var h=where();dlg.showModal();panel.show('all',h);});
+  function openMenu(){var h=where();dlg.showModal();panel.show('all',h);}
+  fab.addEventListener('click',openMenu);
+  var tb=document.getElementById('tb-contents');if(tb)tb.addEventListener('click',openMenu);
   document.getElementById('toc-close').addEventListener('click',function(){dlg.close();});
   dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close();});
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){fab.hidden=en[0].isIntersecting;}).observe(host);else fab.hidden=false;

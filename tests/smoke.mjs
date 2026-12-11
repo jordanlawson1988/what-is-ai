@@ -32,7 +32,7 @@ for (const [size, width, height] of sizes) {
 
   const facts = await page.evaluate(() => {
     const ids = (sel) => Array.from(document.querySelectorAll(sel));
-    const chapters = ids('.path li a.t').map((a) => a.getAttribute('href').slice(1));
+    const chapters = ids('.path a.ch-card').map((a) => a.getAttribute('href').slice(1));
     return {
       deadLinks: ids('a[href^="#"]').map((a) => a.getAttribute('href')).filter((h) => h.length > 1 && !document.getElementById(h.slice(1))),
       chapters,
@@ -89,6 +89,17 @@ for (const [size, width, height] of sizes) {
       const menuChapters = await page.$$eval('#toc li', (lis) => lis.filter((li) => li.querySelector('.toc-n')).map((li) => li.dataset.id));
       if (menuChapters.join() !== facts.chapters.join()) fail(size, `contents menu chapters (${menuChapters.join(' ')}) do not match the path (${facts.chapters.join(' ')})`);
     }
+  }
+
+  // The opening figure: Start over closes an open code card and the zoom, and growth plays again from stage 1.
+  if (await page.$('#gr-reset')) {
+    await page.click('#gr-next'); await page.click('#gr-zoom'); await page.click('#gr-langs button');
+    await page.click('#gr-reset');
+    const after = await page.evaluate(() => ({ code: !document.getElementById('gr-code').hidden, zoom: document.getElementById('gr-zoom').getAttribute('aria-pressed'), stage: document.getElementById('gr-status').textContent.match(/Stage (\d+)/)[1] }));
+    if (after.code || after.zoom === 'true' || after.stage !== '1') fail(size, `Start over left the opening figure at stage ${after.stage}, code card open ${after.code}, zoom ${after.zoom}`);
+    await page.waitForTimeout(2000);
+    const later = await page.evaluate(() => document.getElementById('gr-status').textContent.match(/Stage (\d+)/)[1]);
+    if (later === '1') fail(size, 'after Start over the opening figure did not start growing again');
   }
 
   // Every figure draws something, and pressing its buttons does not throw.

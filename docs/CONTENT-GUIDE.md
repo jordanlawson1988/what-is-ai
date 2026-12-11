@@ -36,6 +36,8 @@ Plain, direct and concrete. Short sentences are fine. Analogies are welcome as l
 
 Do not write about the page itself. No "this guide will", no "a university course would", no "as promised", no restating what a section is for. Start teaching.
 
+Exception: the "A note from Jordan" block near the top of the page is Jordan's personal statement in his own words. Do not edit, shorten or reword it, and do not apply the writing rules to it.
+
 ### Never
 
 - Em dashes. Middle-dot separators.

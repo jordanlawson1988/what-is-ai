@@ -1,8 +1,7 @@
 <section class="sec" id="training">
   <h2>Training a language model</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">Everything so far comes together here. Take a network, show it text, have it guess what comes next, measure the surprise, send the blame backward and take a step downhill. Then do it again.</p>
-  <figure class="fig">
+  <figure class="fig" data-fig="A letter model, training" data-try>
     <canvas id="cv-lm" tabindex="0" role="img" aria-label="A 3D landscape over a 27 by 27 grid of letter pairs. It starts flat. As the model trains, ridges rise where one letter is often followed by another."></canvas>
     <div class="ctl">
       <button class="btn go" type="button" id="lm-5">Train 5 steps</button>
@@ -14,14 +13,14 @@
     <figcaption>A real language model, training in your browser. It is tiny: it reads a 460-letter story and learns to guess each letter from the one before. The floor is every pair of letters, and height is how likely the model thinks the second follows the first.</figcaption>
   </figure>
   <p>Before training, the surface is flat. Every letter is as likely as any other and the model writes noise. After a few steps ridges appear: t is followed by h, h by e, a space by t. Its writing starts to look like words. The objective and the loop are the ones used to pre-train ChatGPT or Claude: predict the next token, measure the loss, step downhill. The model inside those systems is vastly larger and built differently.</p>
-  <p>The differences are scale and memory. This model has 729 weights and looks back one letter. The largest models with published sizes range from about 400 billion weights (Meta’s Llama 3) to about a trillion (Kimi K2, a design that uses only 32 billion of them for any one token). Most closed labs do not publish their sizes. They read tokens where this one reads letters, and they use attention, the subject of the next chapter, to look back across whole documents. Getting there is mostly a matter of compute, as <a href="#compute">the section on compute</a> showed.</p>
+  <p>The differences are scale and memory. This model has 729 weights and looks back one letter. The largest models with published sizes range from about 400 billion weights (Meta’s Llama 3) to about a trillion (Kimi K2, a design that uses only 32 billion of them for any one token). Most closed labs do not publish their sizes. They read tokens where this one reads letters, and they use attention, from chapter 7, to look back across whole documents. Getting there is mostly a matter of compute, as <a href="#compute">the section on compute</a> showed.</p>
   <div class="tiers">
     <details class="tier">
       <summary><b>201</b><span class="tt">Loss, softmax and cross-entropy</span><span class="hint">tap to open</span></summary>
       <div class="tier-in">
 <h3 class="sub2">From scores to a choice: softmax and temperature</h3>
 <p>The network does not output a word. It outputs one raw score, called a logit, for every token it knows. Softmax turns the scores into probabilities, and one token is then drawn at random according to them. A setting called temperature divides the scores first. It is the main control over how predictable a model’s writing is.</p>
-<figure class="fig">
+<figure class="fig" data-fig="Temperature and softmax" data-try>
   <canvas id="cv-temp" tabindex="0" role="img" aria-label="Six bars showing the probability of six possible next words. Lowering the temperature makes the tallest bar dominate. Raising it flattens the bars toward equal heights."></canvas>
   <div class="sliders"><label for="temp-t">Temperature</label><input id="temp-t" type="range" min="0.2" max="2" step="0.05" value="1"><output id="temp-t-o" for="temp-t">1.00</output></div>
   <div class="status" id="temp-status" aria-live="polite"></div>
@@ -53,7 +52,7 @@
 <p>Hoffmann and co-authors fitted one formula to hundreds of training runs. It predicts the loss from the number of parameters <var>N</var> and the number of training tokens <var>D</var>:</p>
 <div class="eq"><var class="cl">L</var>(<var>N</var>, <var>D</var>) = <var>E</var> + <span class="frac"><span><var>A</var></span><span><var>N</var><sup>α</sup></span></span> + <span class="frac"><span><var>B</var></span><span><var>D</var><sup>β</sup></span></span></div>
 <p>The surface below is that formula. A fixed compute budget buys a fixed product of <var>N</var> and <var>D</var>, the yellow line. Spending it all on size or all on data lands high up a wall. The lowest point on the line is the compute-optimal model.</p>
-<figure class="fig">
+<figure class="fig" data-fig="The Chinchilla law" data-try>
   <canvas id="cv-chin" tabindex="0" role="img" aria-label="A 3D surface of predicted loss over model size and training data, sloping down toward large models trained on a lot of data. A yellow line marks every combination a fixed compute budget can buy, and a ball marks the lowest point on that line."></canvas>
   <div class="sliders"><label for="chin-c">Compute budget</label><input id="chin-c" type="range" min="19.5" max="25" step="0.1" value="22.5"><output id="chin-c-o" for="chin-c"></output></div>
   <div class="status" id="chin-status" aria-live="polite"></div>

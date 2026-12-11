@@ -56,6 +56,8 @@
     st.open=false;stopLive();root.classList.remove('nt-open');tab.classList.remove('nt-away');tab.setAttribute('aria-expanded','false');
     viewId=inView();updateTab();if(focusTab!==false)tab.focus();dr.setAttribute('inert','');}
   tab.addEventListener('click',open);
+  /* Other ways in (the top bar button, the path card, the end of each chapter) call this. With an id it opens on that section. */
+  openNotes=function(id){var c=st.chosen;if(id&&IDS.indexOf(id)>=0){st.chosen=true;if(id!==st.section)setSection(id);}open();st.chosen=c;};
   $('nt-close').addEventListener('click',function(){close();});
   dr.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&st.open){ev.preventDefault();close();}});
   sel.addEventListener('change',function(){st.chosen=true;setSection(sel.value);});

@@ -1,25 +1,10 @@
-<style>
-.nw-text{padding:20px 18px 6px;font:400 1.3rem/1.45 var(--display)}
-.nw-text b{font-weight:600;color:var(--yellow)}
-.nw-text .caret{display:inline-block;width:.55em;border-bottom:2px solid var(--muted);margin-left:.25em}
-.nw-bars{padding:10px 18px 18px;display:grid;gap:8px;min-height:11.5rem;align-content:start}
-.nw-row{display:grid;grid-template-columns:6.2rem 1fr 2.8rem;gap:10px;align-items:center;font-size:.95rem}
-.nw-row .bar{height:12px;background:var(--panel);border-radius:2px;overflow:hidden}
-.nw-row .bar i{display:block;height:100%;background:var(--blue-deep)}
-.nw-row.top .bar i{background:var(--yellow)}
-.nw-row.top .w{color:var(--yellow)}
-.nw-row .pc{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-.nw-done{color:var(--muted);font-size:.95rem}
-.parts{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
-.parts dt{font:600 1.15rem/1.4 var(--display);color:var(--blue)}
-.parts dd{margin:0;font-size:.98rem;max-width:58ch}
-</style>
+
 <section class="sec" id="what-is-llm">
   <h2>What is an LLM?</h2>
   <p class="lead">A large language model, or LLM, is an AI trained on one task. Given some text, it predicts what comes next.</p>
   <p>Your phone keyboard does a small version of this when it suggests your next word. An LLM does the same job with a far bigger network that has read far more. During training it works through an enormous amount of text, guessing the next word each time and adjusting whenever it is wrong.</p>
 
-  <figure class="fig">
+  <figure class="fig" data-fig="Scoring the next word">
     <div class="nw-text" id="nw-text" aria-live="polite"></div>
     <div class="nw-bars" id="nw-bars"></div>
     <div class="ctl">

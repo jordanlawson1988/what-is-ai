@@ -1,8 +1,7 @@
 <section class="sec" id="reinforcement">
   <h2>Reinforcement learning</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">Some problems come with no answer key, only a score at the end. Reinforcement learning is how a system learns from that score by trial and error.</p>
-  <figure class="fig">
+  <figure class="fig" data-fig="Q-learning on a small floor" data-try>
     <canvas id="cv-rl" tabindex="0" role="img" aria-label="A six by six grid drawn as a 3D landscape. An agent starts in one corner and a reward sits in the opposite corner, with three pits in between. As the agent plays, the landscape rises toward the reward."></canvas>
     <div class="ctl">
       <button class="btn go" type="button" id="rl-one">Play one episode</button>
@@ -14,7 +13,7 @@
     <figcaption>A six-by-six floor. The agent starts in one corner, the reward is in the opposite corner, and three squares are pits. Height is how good the agent currently believes each square is.</figcaption>
   </figure>
   <p>At first the agent knows nothing and wanders. When it stumbles on the reward, the square beside the reward gets marked as valuable. On a later run, the square before that one does. Value spreads backward from the goal an episode at a time, until the whole floor slopes toward it and the agent only has to walk uphill.</p>
-  <p>The same idea trained AlphaGo, which improved by playing against itself. It is also what comes after the pre-training of chapter 7. In RLHF, people compare pairs of answers, a separate reward model learns to predict their preferences, and reinforcement learning tunes the language model to score well on that learned reward, as described under <a href="#lifecycle">how a model is made</a>.</p>
+  <p>The same idea trained AlphaGo, which improved by playing against itself. It is also what comes after the pre-training of chapter 10. In RLHF, people compare pairs of answers, a separate reward model learns to predict their preferences, and reinforcement learning tunes the language model to score well on that learned reward, as described under <a href="#lifecycle">how a model is made</a>.</p>
   <div class="tiers">
     <details class="tier">
       <summary><b>201</b><span class="tt">Exploration, value and the Q-learning rule</span><span class="hint">tap to open</span></summary>
@@ -22,7 +21,7 @@
 <h3 class="sub2">Explore or exploit</h3>
 
       <p>Every learner that works by trial and reward faces the same choice at every step. It can exploit, by doing what has paid best so far, or explore, by trying something else in case it is better. The simplest setting for studying this is a row of slot machines with unknown odds, which textbooks call the multi-armed bandit.</p>
-      <figure class="fig">
+      <figure class="fig" data-fig="Five slot machines" data-try>
         <canvas id="cv-bandit" tabindex="0" role="img" aria-label="Five bars in 3D, one for each slot machine, showing the learner's current estimate of how often each machine pays. A second row of bars can be revealed showing the true odds."></canvas>
         <div class="ctl"><button class="btn go" type="button" id="bd-1">Pull once</button><button class="btn" type="button" id="bd-100">Pull 100 times</button><button class="btn" type="button" id="bd-true" aria-pressed="false">Reveal the true odds</button><button class="btn" type="button" id="bd-reset">Start over</button></div>
         <div class="sliders"><label for="bd-eps">Exploration rate <var class="ce">ε</var></label><input id="bd-eps" type="range" min="0" max="0.5" step="0.01" value="0.1"><output id="bd-eps-o" for="bd-eps">0.10</output></div>
@@ -55,7 +54,7 @@
         <p>Those guarantees do not carry over once the table is replaced by a neural network. That is the main reason deep reinforcement learning is hard to keep stable.</p>
       <h3 class="sub2">RLHF, stage by stage</h3>
 <p>Reinforcement learning from human feedback is often described as people rewarding the model. The real pipeline has a stand-in for the people in the middle of it. Tap each stage.</p>
-<figure class="fig">
+<figure class="fig" data-fig="The four stages of RLHF">
   <canvas id="cv-rlhf" tabindex="0" role="img" aria-label="Four blocks in a row showing the stages of reinforcement learning from human feedback: the model writes two answers, a person picks the better one, a reward model learns to predict those picks, and the language model is tuned against the reward model."></canvas>
   <div class="ctl chips" id="rh-chips" role="group" aria-label="Stages of RLHF"></div>
   <div class="st-card" id="rh-card" aria-live="polite"></div>

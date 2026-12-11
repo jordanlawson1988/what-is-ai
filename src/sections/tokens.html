@@ -1,9 +1,8 @@
 <section class="sec" id="tokens">
   <h2>Tokenization (how text becomes pieces)</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">A model cannot read letters or words. It reads numbered pieces called tokens, and a program called a tokenizer decides where the cuts go.</p>
   <p>Common words get a single token. Rare words are spelled out of smaller pieces, the way a phrasebook has entries for frequent phrases and leaves you to spell the rest. The usual way to build the list of pieces is byte-pair encoding: start with single characters, find the pair of neighbors that occurs most often, merge that pair into one new symbol, and repeat.</p>
-<figure class="fig">
+<figure class="fig" data-fig="Byte-pair merges" data-try>
   <canvas id="cv-bpe" tabindex="0" role="img" aria-label="Bars showing how often each adjacent pair of symbols occurs in a small set of words. The tallest pair is merged at each step."></canvas>
   <div class="ctl"><button class="btn go" type="button" id="bpe-merge">Merge the most frequent pair</button><button class="btn" type="button" id="bpe-reset">Start over</button><input class="txtin" id="bpe-in" type="text" value="bugs" aria-label="A word to tokenize" maxlength="14"></div>
   <div class="status" id="bpe-status" aria-live="polite"></div>
@@ -25,7 +24,7 @@
 <div class="tblwrap"><table class="facts"><tr><th>Tokenizer</th><th>Vocabulary size</th></tr><tr><td>BERT (WordPiece)</td><td>30,522</td></tr><tr><td>GPT-2</td><td>50,257</td></tr><tr><td>GPT-3.5 and GPT-4 (cl100k)</td><td>about 100,000</td></tr><tr><td>Llama 3</td><td>128,000</td></tr><tr><td>GPT-4o and later (o200k)</td><td>about 200,000</td></tr><tr><td>Claude</td><td>not published</td></tr></table></div>
 <p>Byte-pair encoding has two common relatives. WordPiece, used in BERT, chooses each merge by how much it improves the fit to the training text. The unigram method starts with a very large vocabulary and prunes it down.</p>
 <h3 class="sub2">The trade-off in vocabulary size</h3>
-<p>Every token needs its own row in the embedding table of chapter 8. For GPT-2’s smallest model that is 50,257 rows of 768 numbers, about 38.6 million <span class="cw">weights</span> before the first layer. A larger vocabulary makes each text shorter in tokens, which saves computation in every layer. It also makes the table larger and leaves rare tokens with few examples to learn from.</p>
+<p>Every token needs its own row in the embedding table of chapter 7. For GPT-2’s smallest model that is 50,257 rows of 768 numbers, about 38.6 million <span class="cw">weights</span> before the first layer. A larger vocabulary makes each text shorter in tokens, which saves computation in every layer. It also makes the table larger and leaves rare tokens with few examples to learn from.</p>
 <p class="srcline">Sources: <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">Radford et al., 2019 (GPT-2)</a>, <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">the Llama 3 paper</a>.</p>
       </div>
     </details>

@@ -20,18 +20,20 @@ scripts/dev-server.mjs      local server: page, public/ and /api
 public/                     files served beside the page: share card, touch icon, favicon.ico
 vercel.json                 hosting: what is served, when a build runs
 src/manifest.json           ordered list of every part
-src/shell/                  the fixed wrapper: head, the footer and contents pop-up, the notes drawer markup and style, closing tags
-src/css/base.css            colour tokens, type, page column
+src/shell/                  the fixed wrapper: head, the top bar, the footer and contents pop-up, the notes drawer markup and style, closing tags
+src/css/base.css            colour tokens, type
+src/css/components.css      rules shared by several sections, moved out of the section files
+src/css/redesign.css        the page design: tokens, top bar, hero, chapter chrome, figure windows, cards, footer
 src/sections/<id>.html      one file per section, named by the section's id
 src/js/core.js              opens the closure: colours, small maths helpers
 src/js/engine/              the 3D stage, surfaces, boxes, line and label helpers
 src/js/figures/             one file per figure, named <section>-<what it shows>
 src/js/data/                the timeline and people, and the glossary
-src/js/ui/                  the contents menu, the notes drawer and the 101/201/301 switch
+src/js/ui/                  the contents menu, the notes drawer, the chapter chrome (chapters.js) and the 101/201/301 switches
 src/js/start.js             starts the animation loop and closes the closure
 ```
 
-Sections in page order: `opening`, `what-is-ai`, `what-is-llm`, `map`, `lifecycle`, `compute`, `path`, then the thirteen chapters `neuron`, `history`, `descent`, `backprop`, `conv`, `tokens`, `training`, `attention`, `heads`, `reinforcement`, `harness`, `retrieval`, `interp`, then the appendices `people` and `terms`.
+Sections in page order: `opening`, `what-is-ai`, `what-is-llm`, `lifecycle`, `compute`, `map`, `path`, then the fourteen chapters `neuron`, `history`, `descent`, `backprop`, `conv`, `tokens`, `attention`, `heads`, `transformer`, `training`, `reinforcement`, `harness`, `retrieval`, `interp`, then the appendices `people` and `terms`.
 
 ### Community notes
 
@@ -49,24 +51,30 @@ The favicon is an inline PNG in `src/shell/head-open.html`, so a downloaded copy
 
 All three, and the inline icon, are cut from one screenshot of the network figure. `og:url` and `og:image` hold the full site address (`https://whatisai.dev/`), because link previews need an absolute address. If the site moves to another domain, change both in `head-open.html`. The smoke test checks that the tab title matches the page heading and that every file the head names exists in `public/`.
 
-### Where shared CSS lives
+### Where CSS lives
 
-Most CSS sits in a `<style>` block at the top of the section that first needed it, and later sections reuse it. The shared rules are in these places:
+Three files in `src/css/` load in this order, before any section:
 
-| Rules | File |
+| File | What it holds |
 |---|---|
-| Colour tokens, type, column | `src/css/base.css` |
-| Contents menu, pop-up, floating button, figure frame (`.fig`) | `src/sections/opening.html` |
-| `.sec`, `.path`, `.aside`, `.two` | `src/sections/what-is-ai.html` |
-| `.chips`, `.st-card` | `src/sections/map.html` |
-| `.ctl`, `.btn`, `.sliders`, `.eq` | `src/sections/neuron.html` |
-| `.srcline`, `.sub` | `src/sections/history.html` |
-| `.status` | `src/sections/descent.html` |
-| `.code`, `.practice` | `src/sections/attention.html` |
-| Tables (`.facts`), text inputs, aspect ratios of newer figures | `src/sections/people.html` |
-| 101/201/301 blocks (`.lvl`, `.tier`, `.sub2`, `.debate`) | `src/sections/terms.html` |
+| `base.css` | Colour tokens, type, focus ring |
+| `components.css` | Rules that used to sit in `<style>` blocks inside section files, moved here in their old load order: the timeline, people list, glossary, the next-word demo, tables, canvas aspect ratios |
+| `redesign.css` | The page design. Tokens (`--chalk`, `--slab`, `--ink`, `--ui`, `--mono` and the rest), top bar, hero, Jordan's note, STEM tiles, chapter chrome, figure windows, buttons, Go deeper cards, path cards, contents pop-up, footer |
 
-Moving these into `src/css/` would be tidier. It changes the order the rules load in, so do it as one deliberate change and compare screenshots before and after.
+A rule that only one section uses can still live in that section's file, but anything a second section reuses belongs in `src/css/`. Section files load after `src/css/`, so a rule there overrides the shared ones.
+
+The signature details are 2 px borders, hard offset shadows with no blur (`6px 6px 0 0 var(--slab)` on cards and figures, `5px 5px 0 0 var(--ink)` on buttons) and a dot grid on the page. Titles use Archivo, sentence case, never `text-transform`. Small labels are IBM Plex Mono and are written in capitals in the source or in script, never by CSS.
+
+### Chapter chrome (`ui/chapters.js`)
+
+Each `section.sec` other than the path gets its navigation from script, so no chapter number is typed in two places:
+
+- **Where the facts come from.** Titles, descriptions and chapter numbers from `SECTIONS`. Parts, the letters A to E, field tags and card descriptions from the cards in `#path`.
+- **What it adds.** A part stepper, the eyebrow (`01 CHAPTER ONE`), the title and lead wrapped in a header, "Borrowed from" tags, a Read at switch for chapters with a 201 and a 301 block, a window header on every figure, the end-of-section links (`CHAPTER 1 OF 13`, an "Add a note" button where notes are available, previous and next cards), and on phones a bar with Back and Next that sticks to the bottom while the section is on screen.
+- **Figure windows.** Every `figure.fig` needs `data-fig="Short name"`. Add `data-try` only when the figure computes in the browser: its header then reads `TRY IT / FIG. N / NAME` with `RUNS IN YOUR BROWSER`. Other figures get a quiet header and, if they have a canvas, `DRAG TO ROTATE`. Figures are numbered per section in page order. The first sentence of a caption is set in bold as its takeaway when it is plain text.
+- **Top bar.** An `IntersectionObserver` on the sections picks the part chip and, on phones, the `01 / Title` label. The yellow line under the bar is the reading position on the whole page.
+- **Switches.** `level-switch.js` runs both the path switch (every chapter, and the depth badges on the cards) and each chapter's own switch, which follows a block opened or closed by hand.
+- **Notes.** `notes-drawer.js` sets `openNotes(id)` when the API is reachable. The top bar Notes button, the Notes card in the path and each "Add a note" button call it. On `file://` it stays `null` and those buttons are not shown.
 
 ## The script
 
@@ -119,10 +127,10 @@ On the scene: `s.ctx`, `s.w`, `s.h`, `s.sc`, `s.yaw`, `s.pitch`, `s.dirty` (set 
 
 ## Adding or moving a chapter
 
-1. Write `src/sections/<id>.html` using an existing chapter as the template: `<section class="sec" id="...">`, the `101` label, a lead paragraph, a figure, then `<div class="tiers">` with a 201 and a 301 `<details class="tier">`.
+1. Write `src/sections/<id>.html` using an existing chapter as the template: `<section class="sec" id="...">`, the `h2` title, a lead paragraph, a figure with `data-fig` (and `data-try` if it computes), then `<div class="tiers">` with a 201 and a 301 `<details class="tier">`.
 2. Add the figure script in `src/js/figures/<id>-<name>.js`.
 3. Add both files to `src/manifest.json` in the right position.
-4. Add the chapter to the list in `src/sections/path.html` and fix the chapter count in its lead and in the `claude:search` meta tag in `src/shell/head-open.html`.
+4. Add a card for the chapter in the right part of `src/sections/path.html` (`<li><a class="card ch-card" href="#id">` with its number badge, depth badges, title, one-line description and field tags; copy a neighbour). The chapter navigation, part stepper and "Borrowed from" tags are built from these cards. If the chapter starts a part, update the chip in `src/shell/head-close.html`. Fix the chapter count in the path lead and in the `claude:search` meta tag in `src/shell/head-open.html`.
 5. In `src/js/ui/contents-menu.js`: add the id to the list at the top that names the depth blocks, add a row to `S` with its number, renumber the rows after it, and add it to the routes in `R` where it fits (always to `deb`).
 6. Renumber `ch:` in `src/js/figures/map-tower.js` and the `c:'Chapter N'` labels in `src/js/figures/opening-grown.js`.
 7. Search the prose for "chapter " followed by a number and fix every reference: `grep -rn "chapter [0-9]" src/`.

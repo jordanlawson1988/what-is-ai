@@ -14,22 +14,25 @@
    {k:'Random weights',n:5,x:'Engineers build the whole network and set its weights at random. It can do nothing useful yet.',h:'#neuron',c:'Chapter 1'},
    {k:'A way to improve',n:12,x:'Gradient descent gives the network a rule for getting less wrong, one small step at a time.',h:'#descent',c:'Chapter 3'},
    {k:'Blame for every weight',n:24,x:'Backpropagation tells each weight which way to move.',h:'#backprop',c:'Chapter 4'},
-   {k:'A task: predict the next word',n:46,x:'The network is trained to guess what comes next in text. You can train a tiny one yourself.',h:'#training',c:'Chapter 7'},
-   {k:'Attention, at scale',n:140,x:'Attention lets the network use a whole passage, and the same training is run across an enormous amount of text. Nearly all of the growth happens here.',h:'#attention',c:'Chapter 8'},
-   {k:'Feedback from people',n:140,x:'People rate its answers and it is tuned toward the helpful ones. The yellow tips mark what changed.',h:'#reinforcement',c:'Chapter 10'},
-   {k:'Put to work',n:140,x:'A harness surrounds the model with tools, files and skills so it can carry out real tasks.',h:'#harness',c:'Chapter 11'}];
+   {k:'A task: predict the next word',n:46,x:'The network is trained to guess what comes next in text. You can train a tiny one yourself.',h:'#training',c:'Chapter 10'},
+   {k:'Attention, at scale',n:140,x:'Attention lets the network use a whole passage, and the same training is run across an enormous amount of text. Nearly all of the growth happens here.',h:'#attention',c:'Chapter 7'},
+   {k:'Feedback from people',n:140,x:'People rate its answers and it is tuned toward the helpful ones. The yellow tips mark what changed.',h:'#reinforcement',c:'Chapter 11'},
+   {k:'Put to work',n:140,x:'A harness surrounds the model with tools, files and skills so it can carry out real tasks.',h:'#harness',c:'Chapter 12'}];
   var seed=29,T=[{x:0,y:0,z:0,p:-1}],i;
   function rnd(){seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
   for(i=1;i<140;i++){var par=Math.min(i-1,Math.floor(i*(1-rnd()*rnd()))),q0=T[par],dx=rnd()-0.5,dy=rnd()-0.5,dz=0.3+rnd()*0.5,m=0.22/Math.sqrt(dx*dx+dy*dy+dz*dz);T.push({x:q0.x+dx*m,y:q0.y+dy*m,z:q0.z+dz*m,p:par});}
   var mz=0,mr=0;T.forEach(function(n){mz=Math.max(mz,n.z);mr=Math.max(mr,Math.abs(n.x),Math.abs(n.y));});
   T.forEach(function(n){n.x*=1.05/mr;n.y*=1.05/mr;n.z*=2.3/mz;});
   var stage=RM?6:0,vis=ST[stage].n,scene,pop=-1,last=0,pa=0,zoomOn=false,za=0,quads=[],treeP=null;
-  var auto=RM?0:setInterval(function(){if(stage<6)go(stage+1);else stop();},1700);
+  var auto=0;
+  /* Grow one stage every 1.7 s until the reader takes over. Not with reduced motion. */
+  function play(){stop();if(!RM)auto=setInterval(function(){if(stage<6)go(stage+1);else stop();},1700);}
   function stop(){if(auto){clearInterval(auto);auto=0;}}
   function go(k){stage=k;var o=ST[k];document.getElementById('gr-status').innerHTML='Stage <b>'+(k+1)+'</b> of 7: <b>'+o.k+'</b>. '+o.x+' <a href="'+o.h+'">'+o.c+'</a>.';
     document.getElementById('gr-next').disabled=k>=6;if(scene)scene.dirty=true;}
   document.getElementById('gr-next').addEventListener('click',function(){stop();if(stage<6)go(stage+1);});
-  document.getElementById('gr-reset').addEventListener('click',function(){stop();vis=ST[0].n;go(0);});
+  /* Start over: put away any open code card and the zoom, return to stage 1 and grow again. */
+  document.getElementById('gr-reset').addEventListener('click',function(){setPop(-1);setZoom(false);vis=ST[0].n;go(0);play();});
   var zb=document.getElementById('gr-zoom');
   function setZoom(v){zoomOn=v;zb.setAttribute('aria-pressed',v?'true':'false');zb.textContent=v?'Zoom back out':'Zoom in on the grown model';if(v)setPop(-1);if(scene)scene.dirty=true;}
   zb.addEventListener('click',function(){setZoom(!zoomOn);});
@@ -73,5 +76,5 @@
         ctx.fillStyle='rgba(11,14,19,'+(0.82*pa).toFixed(3)+')';ctx.fillRect(0,0,s.w,s.h);
         for(k=0;k<6;k++)Mx.push(M0[k]+(M1[k]-M0[k])*e2);card(s,Mx,CARDS[last],true);}
     }});
-  go(stage);
+  go(stage);play();
 })();

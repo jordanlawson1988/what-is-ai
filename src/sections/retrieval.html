@@ -1,16 +1,15 @@
 <section class="sec" id="retrieval">
   <h2>Retrieval (giving a model something to read)</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">A model answering from its weights alone is taking a closed-book exam. Retrieval makes the exam open-book: the system finds relevant text first and places it in the context window, and the model answers with that text in front of it.</p>
   <p>The full name is retrieval-augmented generation, or RAG. Web search inside a chat product is the same idea with a search engine doing the finding.</p>
   <p>To find relevant text, every stored passage is turned into a vector, and so is the question. The passages whose vectors point most nearly the same way as the question’s are retrieved. That closeness is measured by cosine similarity, which is 1 for the same direction and 0 for unrelated ones.</p>
-<figure class="fig">
+<figure class="fig" data-fig="Retrieval by cosine similarity" data-try>
   <canvas id="cv-rag" tabindex="0" role="img" aria-label="Five bars, one for each stored sentence, showing its cosine similarity to the question typed below. The tallest bar is the sentence that would be retrieved."></canvas>
   <div class="ctl"><input class="txtin" id="rag-q" type="text" value="how does a model learn from its mistakes" aria-label="Your question"></div>
   <div class="status" id="rag-status" aria-live="polite"></div>
   <figcaption>The five stored sentences are about gradient descent, backpropagation, tokenizers, reinforcement learning and the harness. The cosine arithmetic is real, but the vectors here are plain word counts. Real systems use learned embeddings, which also match words that differ in spelling and agree in meaning. Ask the same question in different words and watch the scores change, which is the weakness learned embeddings fix.</figcaption>
 </figure>
-  <p>The starting question shares the word “learn” with the sentence about reinforcement learning, so that sentence wins. The backpropagation sentence, which is the one about mistakes, comes second. Word counts match spelling and miss meaning. Real systems use learned vectors of the kind in chapter 8, which place “error” and “mistake” close together.</p>
+  <p>The starting question shares the word “learn” with the sentence about reinforcement learning, so that sentence wins. The backpropagation sentence, which is the one about mistakes, comes second. Word counts match spelling and miss meaning. Real systems use learned vectors of the kind in chapter 7, which place “error” and “mistake” close together.</p>
   <p class="srcline">Sources: <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al., 2020</a>, <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener">Karpukhin et al., Dense Passage Retrieval, 2020</a>.</p>
   <div class="tiers">
     <details class="tier">
