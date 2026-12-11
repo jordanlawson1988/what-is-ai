@@ -17,13 +17,19 @@
 .nt-live.bad{color:var(--red)}
 .nt-intro{color:var(--muted);font-size:.9rem;line-height:1.45;margin:0 0 12px}
 .nt-sec{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
-.nt-sel{flex:1 1 200px;min-width:0;font:400 .95rem/1.2 var(--body);color:var(--text);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:9px 10px;min-height:42px;width:100%}
+.nt-sel{flex:1 1 200px;min-width:0;font:400 .95rem/1.2 var(--body);color:var(--text);background:var(--bg);border:2px solid var(--edge);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}
 .nt-go{font-size:.9rem;display:inline-flex;align-items:center;min-height:40px}
-.nt .btn{min-height:40px;padding:8px 12px;font-size:.9rem}
-.nt-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 4px}
-.nt-chips{display:flex;flex-wrap:wrap;gap:6px}
-.nt-chips .btn[aria-pressed="true"]{border-color:var(--yellow);color:var(--yellow)}
-.nt-sort{display:flex;gap:6px}
+.nt .btn{min-height:40px;padding:8px 12px;font-size:.9rem;border-radius:8px;box-shadow:3px 3px 0 0 var(--ink)}
+.nt .btn:hover{box-shadow:5px 5px 0 0 var(--ink)}
+.nt .btn:active{box-shadow:0 0 0 0 var(--ink)}
+.nt-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 8px}
+.nt-chips,.nt-sort,.nt-kind{display:inline-flex;flex:none;border:2px solid var(--chalk);border-radius:8px;overflow:hidden;background:var(--panel);box-shadow:3px 3px 0 0 var(--ink)}
+.nt-chips .btn,.nt-sort .btn,.nt-kind .btn{min-height:40px;padding:0 12px;border:0;border-right:2px solid var(--rule);border-radius:0;box-shadow:none;background:var(--panel);color:var(--text);font:600 13px/1 var(--mono)}
+.nt-chips .btn:last-child,.nt-sort .btn:last-child,.nt-kind .btn:last-child{border-right:0}
+.nt-chips .btn:hover,.nt-sort .btn:hover,.nt-kind .btn:hover{transform:none;box-shadow:none;background:var(--chip-bg)}
+.nt-chips .btn:active,.nt-sort .btn:active,.nt-kind .btn:active{transform:none}
+.nt-chips .btn[aria-pressed="true"],.nt-sort .btn[aria-pressed="true"],.nt-kind .btn[aria-pressed="true"]{background:var(--blue);color:var(--blue-ink)}
+.nt-chips .btn:focus-visible,.nt-sort .btn:focus-visible,.nt-kind .btn:focus-visible{outline-offset:-4px}
 .nt-list{margin:6px 0 0;border-top:1px solid var(--rule)}
 .nt-msg{color:var(--muted);margin:14px 0}
 .nt-msg .btn{margin-top:8px;display:block}
@@ -48,13 +54,14 @@
 .nt-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:none}
 .nt-text a{overflow-wrap:anywhere}
 .nt-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
-.nt-chip,.nt-add{font:500 .88rem/1 var(--body);color:var(--text);background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:6px 10px;min-height:32px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.nt-chip[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.nt-chip,.nt-add{font:500 .88rem/1 var(--body);color:var(--text);background:var(--panel-2);border:2px solid var(--edge);border-radius:14px;padding:5px 10px;min-height:32px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.nt-chip:hover,.nt-add:hover{border-color:var(--chalk)}
+.nt-chip[aria-pressed="true"]{border-color:var(--blue);background:var(--analogy-bg);color:var(--blue)}
 .nt-chip-n{font-variant-numeric:tabular-nums}
 .nt-add{color:var(--muted);min-width:40px;justify-content:center}
 .nt-pick{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.nt-pick button,.nt-emoji button{font:400 1.15rem/1 var(--body);background:var(--bg);border:1px solid var(--rule);border-radius:4px;width:40px;height:40px;cursor:pointer;padding:0}
-.nt-pick button:hover,.nt-emoji button:hover{border-color:var(--muted)}
+.nt-pick button,.nt-emoji button{font:400 1.15rem/1 var(--body);background:var(--panel-2);border:2px solid var(--edge);border-radius:8px;width:40px;height:40px;cursor:pointer;padding:0}
+.nt-pick button:hover,.nt-emoji button:hover{border-color:var(--chalk);background:var(--chip-bg)}
 .nt-acts{display:flex;flex-wrap:wrap;gap:0 4px;align-items:center;margin-top:2px}
 .nt-act{font:400 .85rem/1 var(--body);color:var(--muted);background:none;border:0;border-radius:4px;padding:0 8px;min-height:32px;min-width:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .nt-act:hover{color:var(--text)}
@@ -64,18 +71,18 @@
 .nt-replies .nt-v{width:34px}
 .nt-reply-form{margin-top:8px}
 .nt-reply-form .nt-count{display:block;margin-top:4px}
-.nt-field{width:100%;font:400 .95rem/1.45 var(--body);color:var(--text);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:9px 10px;min-height:42px}
+.nt-field{width:100%;font:400 .95rem/1.45 var(--body);color:var(--text);background:var(--bg);border:2px solid var(--edge);border-radius:8px;padding:8px 10px;min-height:44px}
+.nt-field:hover{border-color:var(--muted)}
+.nt-field:focus{border-color:var(--chalk)}
 .nt-field::placeholder{color:var(--muted)}
 .nt-field:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
 textarea.nt-field{resize:vertical;min-height:84px;display:block}
 .nt-comp{margin:10px 0 4px}
-.nt-fake{display:block;width:100%;text-align:left;font:400 .95rem/1.45 var(--body);color:var(--muted);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:9px 10px;min-height:42px;cursor:text}
+.nt-fake{display:block;width:100%;text-align:left;font:400 .95rem/1.45 var(--body);color:var(--muted);background:var(--bg);border:2px solid var(--edge);border-radius:8px;padding:8px 10px;min-height:44px;cursor:text}
 .nt-fake[hidden]{display:none}
 .nt-fake:hover{border-color:var(--muted)}
 .nt-comp-top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .nt-comp-top .nt-field{flex:1 1 150px;width:auto;min-width:0}
-.nt-kind{display:flex;gap:6px}
-.nt-kind .btn[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
 .nt-emoji{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
 .nt-foot-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .nt-count{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
