@@ -28,6 +28,8 @@ var SECTIONS=[
   ['people','The people','Who did what, and where to read more about each.'],
   ['terms','The vocabulary','The field’s common terms in plain words.']]]
 ];
+/* Set by notes-drawer.js when the notes API is reachable: openNotes(sectionId) opens the drawer on that section. */
+var openNotes=null;
 (function(){
   var host=document.getElementById('toc'),host2=document.getElementById('toc2'),dlg=document.getElementById('toc-dlg'),fab=document.getElementById('toc-fab');if(!host)return;
   ['neuron','descent','backprop','conv','tokens','training','attention','heads','reinforcement','harness','retrieval','interp'].forEach(function(id){var t=document.querySelectorAll('#'+id+' .tiers > .tier');if(t[0])t[0].id=id+'-201';if(t[1])t[1].id=id+'-301';});
@@ -64,11 +66,17 @@ var SECTIONS=[
     chips.addEventListener('click',function(ev){var b=ev.target.closest('.btn');if(!b)return;cur=(inline&&cur===b.dataset.r)?null:b.dataset.r;draw();});
     root.addEventListener('click',function(ev){var a=ev.target.closest('a[data-go]');if(!a)return;ev.preventDefault();go(a.dataset.go);});
     draw();return{show:function(k,here){cur=k;draw(here);}};}
-  build(host,true);
+  var inline=build(host,true);
+  /* Route buttons in the hero: pick that route in the menu, then go to its first section outside the hero. */
+  document.querySelectorAll('[data-route]').forEach(function(a){a.addEventListener('click',function(ev){
+    var r=R.filter(function(x){return x[0]===a.dataset.route;})[0];if(!r||!r[3])return;ev.preventDefault();inline.show(r[0]);
+    var first=r[3].filter(function(id){var t=document.getElementById(id);return t&&!t.closest('.hero');})[0];if(first)go(first);});});
   if(!dlg||!fab||!dlg.showModal)return;
   var panel=build(host2,false);
   function where(){var best=null;ORDER.forEach(function(id){var t=document.getElementById(id);if(t&&t.getBoundingClientRect().top<=innerHeight*0.45)best=id;});return best;}
-  fab.addEventListener('click',function(){var h=where();dlg.showModal();panel.show('all',h);});
+  function openMenu(){var h=where();dlg.showModal();panel.show('all',h);}
+  fab.addEventListener('click',openMenu);
+  var tb=document.getElementById('tb-contents');if(tb)tb.addEventListener('click',openMenu);
   document.getElementById('toc-close').addEventListener('click',function(){dlg.close();});
   dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close();});
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){fab.hidden=en[0].isIntersecting;}).observe(host);else fab.hidden=false;

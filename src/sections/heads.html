@@ -1,8 +1,7 @@
 <section class="sec" id="heads">
   <h2>Attention heads (many questions at once)</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">A Transformer layer does not run attention once. It runs it many times side by side, and each copy, called a head, can look for something different.</p>
-  <figure class="fig">
+  <figure class="fig" data-fig="Three heads">
     <canvas id="cv-heads" tabindex="0" role="img" aria-label="One sentence laid out in a row in 3D, with three lanes behind it, one for each attention head. In each lane, arcs join the words that head links: every word to the one before it, each the to its noun, and the word it back to cat."></canvas>
     <div class="ctl" role="group" aria-label="Which head to show"><button class="btn" type="button" data-h="all" aria-pressed="true">All three</button><button class="btn" type="button" data-h="a" aria-pressed="false">Head A</button><button class="btn" type="button" data-h="b" aria-pressed="false">Head B</button><button class="btn" type="button" data-h="c" aria-pressed="false">Head C</button></div>
     <div class="status" id="heads-status" aria-live="polite"></div>
@@ -23,7 +22,7 @@
 <div class="tblwrap"><table class="facts"><tr><th>Model</th><th>Layers</th><th>Heads per layer</th><th>Heads in total</th></tr><tr><td>Original Transformer, 2017</td><td>6</td><td>8</td><td>48</td></tr><tr><td>GPT-2 small</td><td>12</td><td>12</td><td>144</td></tr><tr><td>GPT-2, largest</td><td>48</td><td>25</td><td>1,200</td></tr><tr><td>GPT-3</td><td>96</td><td>96</td><td>9,216</td></tr><tr><td>Llama 3, 70 billion weights</td><td>80</td><td>64</td><td>5,120</td></tr><tr><td>Llama 3, 405 billion weights</td><td>126</td><td>128</td><td>16,128</td></tr></table></div>
 <h3 class="sub2">Why long conversations use so much memory</h3>
 <p>While a model writes, it keeps the keys and values of every earlier token so it does not have to recompute them for each new word. This store is the KV cache, and it grows with every token in the conversation. The figure does the arithmetic for the 70-billion-weight Llama 3: 2 stores (keys and values) × 80 layers × 8 heads × 128 numbers × 2 bytes each, which is 327,680 bytes for every token.</p>
-<figure class="fig">
+<figure class="fig" data-fig="The key and value cache" data-try>
   <canvas id="cv-kv" tabindex="0" role="img" aria-label="Two bars in 3D showing the memory used by the cache of keys and values. One bar is for the model as built, with 8 shared heads. The other, eight times taller, is for 64 separate heads. Both grow as the slider raises the number of tokens."></canvas>
   <div class="sliders"><label for="kv-n">Tokens in the conversation</label><input id="kv-n" type="range" min="1000" max="128000" step="1000" value="32000"><output id="kv-n-o" for="kv-n">32,000</output></div>
   <div class="status" id="kv-status" aria-live="polite"></div>

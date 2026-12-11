@@ -32,7 +32,7 @@ for (const [size, width, height] of sizes) {
 
   const facts = await page.evaluate(() => {
     const ids = (sel) => Array.from(document.querySelectorAll(sel));
-    const chapters = ids('.path li a.t').map((a) => a.getAttribute('href').slice(1));
+    const chapters = ids('.path a.ch-card').map((a) => a.getAttribute('href').slice(1));
     return {
       deadLinks: ids('a[href^="#"]').map((a) => a.getAttribute('href')).filter((h) => h.length > 1 && !document.getElementById(h.slice(1))),
       chapters,

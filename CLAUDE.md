@@ -31,6 +31,7 @@ First time only: `npm install` and `npx playwright install chromium`.
 4. **Figures must be honest.** Run a real calculation in the browser where one is possible. If values are invented or drawn by hand, the caption says so.
 5. **Claims carry sources**, linked where the claim appears, from papers, textbooks or primary pages. Do not add a claim you cannot source.
 6. **Teach. Do not describe the page.** No sentences about what the guide is, who it is for, what a course would cover, or what was asked for. This kind of wording has been removed twice.
+   Exception: the "A note from Jordan" block near the top of the page is Jordan's personal statement in his own words. Do not edit, shorten or reword it, and do not apply the writing rules to it.
 7. **New material goes where it belongs in the sequence**, as a full chapter, never in a "bonus" or "going further" section. Then renumber everywhere (checklist in `docs/ARCHITECTURE.md`).
 8. **Chapter titles** give the technical name with a plain phrase in parentheses when the name alone would lose a beginner, for example "Gradient descent (rolling downhill)".
 9. **Phone first.** Check everything at 390 px wide. The page must never scroll sideways.

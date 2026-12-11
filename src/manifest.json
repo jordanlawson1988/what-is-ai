@@ -3,6 +3,8 @@
   "parts": [
     "src/shell/head-open.html",
     "src/css/base.css",
+    "src/css/components.css",
+    "src/css/redesign.css",
     "src/shell/head-close.html",
     "src/sections/opening.html",
     "src/sections/what-is-ai.html",
@@ -66,6 +68,7 @@
     "src/js/figures/heads-kv-cache.js",
     "src/js/ui/contents-menu.js",
     "src/js/ui/notes-drawer.js",
+    "src/js/ui/chapters.js",
     "src/js/ui/level-switch.js",
     "src/js/start.js",
     "src/shell/tail.html"

@@ -1,39 +1,9 @@
-<style>
-.ctl{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px;border-top:1px solid var(--rule);align-items:center}
-.btn{font:500 .95rem/1.2 var(--body);color:var(--text);background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:10px 14px;cursor:pointer;min-height:42px}
-.btn:hover{border-color:var(--muted)}
-.btn[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
-.btn.go{background:var(--blue);border-color:var(--blue);color:#06222a;font-weight:600}
-.btn:disabled{opacity:.4;cursor:default}
-.sliders{display:grid;gap:10px 14px;grid-template-columns:auto 1fr 3.4rem;align-items:center;padding:14px 16px;border-top:1px solid var(--rule)}
-.sliders label{font-size:.95rem}
-.sliders input[type=range]{width:100%;accent-color:var(--blue);min-height:28px}
-.sliders output{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}
-.fixed{padding:14px 16px;border-top:1px solid var(--rule);font-size:.95rem;color:var(--muted)}
-.live{padding:12px 16px;border-top:1px solid var(--rule);font-family:var(--display);font-size:1.12rem;overflow-x:auto;white-space:nowrap}
-var{font-family:var(--display);font-style:italic;font-size:1.06em}
-.cw{color:var(--blue)} .co{color:var(--yellow)} .cl{color:var(--red)} .ce{color:var(--green)}
-.eq{font-family:var(--display);font-size:1.18rem;margin:14px 0;padding:2px 0 2px 16px;border-left:2px solid var(--rule);overflow-x:auto;white-space:nowrap}
-.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15}
-.frac > span:first-child{border-bottom:1px solid currentColor;padding:0 4px 1px}
-.frac > span:last-child{padding:1px 4px 0}
-.deep{margin-top:22px;border-top:1px solid var(--rule)}
-.deep details{border-bottom:1px solid var(--rule)}
-.deep summary{cursor:pointer;padding:14px 0;display:flex;gap:12px;align-items:baseline;list-style:none}
-.deep summary::-webkit-details-marker{display:none}
-.deep summary::before{content:"+";font:600 1.2rem/1 var(--display);color:var(--blue);width:1rem;flex:none}
-.deep details[open] summary::before{content:"\2212"}
-.deep .lv{font:600 1.1rem var(--display)}
-.deep .who{color:var(--muted);font-size:.9rem}
-.deep .in{padding:0 0 16px 28px}
-.deep .in p{font-size:.98rem}
-</style>
+
 <section class="sec" id="neuron">
   <h2>A neuron is a small function</h2>
-  <p class="lvl"><b>101</b> The core idea</p>
   <p class="lead">It takes a few numbers in, multiplies each one by a weight, adds them up, and squashes the total into a value between 0 and 1.</p>
 
-  <figure class="fig">
+  <figure class="fig" data-fig="One neuron, every input" data-try>
     <canvas id="cv-neuron" tabindex="0" role="img" aria-label="A 3D surface showing the output of a neuron for every pair of inputs. The surface changes shape as the weights and bias change."></canvas>
     <div class="ctl" role="group" aria-label="How many neurons">
       <button class="btn" type="button" data-mode="1" aria-pressed="true">One neuron</button>
@@ -54,7 +24,7 @@ var{font-family:var(--display);font-style:italic;font-size:1.06em}
   <p>Switch to two neurons and their slopes combine into a ridge. With five, the network raises a bump over one patch of the floor and stays flat everywhere else. Enough bumps can approximate any continuous function on a bounded region as closely as you like, and that is the reason stacking these simple units works at all.</p>
   <p>This page uses the sigmoid because it is smooth and historically important. Modern networks mostly use a simpler function in their hidden layers, called ReLU, which outputs max(0, <var>z</var>), or smooth relatives of it such as GELU. The sigmoid survives where a yes-or-no probability is needed.</p>
   <p>Wire many of these units together in layers, feed each layer’s outputs into the next, and you have a neural network. Here is a small one at work.</p>
-  <figure class="fig">
+  <figure class="fig" data-fig="A small network">
     <canvas id="cv-net" tabindex="0" role="img" aria-label="A small neural network with four layers of neurons. Signals travel from the input layer on the left to the output layer on the right, lighting each neuron according to its output."></canvas>
     <figcaption>A small network answering one input after another. Each circle is a neuron and its brightness is its output. Blue connections push the next neuron up, brown ones push it down. Drag sideways to rotate.</figcaption>
   </figure>

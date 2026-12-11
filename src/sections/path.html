@@ -1,26 +1,58 @@
-<section class="sec" id="path">
-  <h2>The path</h2>
-  <p class="lead">Thirteen chapters in order, each written at three levels. The 101 level is the core idea with a picture you can move, and it is always showing. The 201 level adds the working details and more figures. The 301 level covers the theory, and the points researchers still argue about, with the papers linked.</p>
-  <div class="levels" role="group" aria-label="How deep to go in every chapter">
-    <button class="btn" type="button" data-open="0" aria-pressed="true">101 only</button>
-    <button class="btn" type="button" data-open="1" aria-pressed="false">Open every 201</button>
-    <button class="btn" type="button" data-open="2" aria-pressed="false">Open 201 and 301</button>
+<section class="sec sec-path" id="path">
+  <div class="path-head">
+    <div class="opener">
+      <span class="eyebrow"><span class="badge">→</span>THE PATH</span>
+      <h2>The path</h2>
+    </div>
+    <div class="levels seg" role="group" aria-label="How deep to go in every chapter">
+      <button type="button" data-open="0" aria-pressed="true"><b>101</b><span>Core idea</span></button>
+      <button type="button" data-open="1" aria-pressed="false"><b>+201</b><span>Working detail</span></button>
+      <button type="button" data-open="2" aria-pressed="false"><b>+301</b><span>Theory, debates</span></button>
+    </div>
   </div>
-  <ol class="path">
-    <li class="built"><div><a class="t" href="#neuron">A neuron is a small function</a><span class="f">Borrowed from neuroscience and algebra.</span></div></li>
-    <li class="built"><div><a class="t" href="#history">Where the idea came from</a><span class="f">Ninety years of people and machines, 1936 to 2025.</span></div></li>
-    <li class="built"><div><a class="t" href="#descent">Gradient descent (rolling downhill)</a><span class="f">How a network learns. Borrowed from calculus.</span></div></li>
-    <li class="built" id="ch-backprop"><div><a class="t" href="#backprop">Backpropagation</a><span class="f">The chain rule, run backward through the network.</span></div></li>
-    <li class="built"><div><a class="t" href="#conv">Convolutional networks (how machines learned to see)</a><span class="f">Signal processing and the biology of vision. The design that won ImageNet in 2012.</span></div></li>
-    <li class="built"><div><a class="t" href="#tokens">Tokenization (how text becomes pieces)</a><span class="f">Borrowed from data compression. How text is cut into the pieces a model reads.</span></div></li>
-    <li class="built" id="ch-training"><div><a class="t" href="#training">Training a language model</a><span class="f">Probability and statistics. A tiny model you train yourself.</span></div></li>
-    <li class="built" id="ch-attention"><div><a class="t" href="#attention">Words as vectors, and attention</a><span class="f">Linear algebra. The Transformer, which makes that training work at scale.</span></div></li>
-    <li class="built"><div><a class="t" href="#heads">Attention heads (many questions at once)</a><span class="f">Linear algebra again. Many attention patterns running side by side, and what they cost in memory.</span></div></li>
-    <li class="built" id="ch-reinforcement"><div><a class="t" href="#reinforcement">Reinforcement learning</a><span class="f">Psychology and control theory. Learning from reward, and how feedback from people tunes a trained model.</span></div></li>
-    <li class="built" id="ch-harness"><div><a class="t" href="#harness">Skills and harnesses</a><span class="f">Software engineering. How models are put to work today.</span></div></li>
-    <li class="built"><div><a class="t" href="#retrieval">Retrieval (giving a model something to read)</a><span class="f">Information retrieval, the science behind search engines.</span></div></li>
-    <li class="built"><div><a class="t" href="#interp">Interpretability (looking inside a model)</a><span class="f">The methods of neuroscience, turned on an artificial network.</span></div></li>
-  </ol>
-  <p class="aside" style="margin-top:16px">Two appendices follow the chapters: <a href="#people">the people</a> behind the timeline and <a href="#terms">the vocabulary</a> of the field.</p>
+  <p class="lead">Thirteen chapters in order, each written at three levels. The 101 level is the core idea with a picture you can move, and it is always showing. The 201 level adds the working details and more figures. The 301 level covers the theory, and the points researchers still argue about, with the papers linked.</p>
+  <div class="part" id="part-start" data-part="start" data-name="BEFORE CHAPTER 1" data-title="The big picture">
+    <div class="part-label"><span class="label">BEFORE CHAPTER 1</span><h3>The big picture</h3></div>
+    <ol class="part-cards">
+      <li><a class="card ch-card" href="#what-is-ai"><span class="ch-card-top"><span class="badge">A</span><span class="depths"><span class="on">101</span></span></span><span class="t">What is AI?</span><span class="f">Plain definitions, and why a model is judged on data it has not seen.</span><span class="tags"><span class="tag">Overview</span></span></a></li>
+      <li><a class="card ch-card" href="#what-is-llm"><span class="ch-card-top"><span class="badge">B</span><span class="depths"><span class="on">101</span></span></span><span class="t">What is an LLM?</span><span class="f">A next-word predictor, with a demo you can type into.</span><span class="tags"><span class="tag">Overview</span></span></a></li>
+      <li><a class="card ch-card" href="#map"><span class="ch-card-top"><span class="badge">C</span><span class="depths"><span class="on">101</span></span></span><span class="t">How it all fits together</span><span class="f">The whole system as a tower you can tap through, layer by layer.</span><span class="tags"><span class="tag">Overview</span></span></a></li>
+      <li><a class="card ch-card" href="#lifecycle"><span class="ch-card-top"><span class="badge">D</span><span class="depths"><span class="on">101</span></span></span><span class="t">How a model is made, then used</span><span class="f">Pre-training, post-training and inference, in order.</span><span class="tags"><span class="tag">Overview</span></span></a></li>
+      <li><a class="card ch-card" href="#compute"><span class="ch-card-top"><span class="badge">E</span><span class="depths"><span class="on">101</span></span></span><span class="t">Why it works now: compute</span><span class="f">How much computing power the recent progress took.</span><span class="tags"><span class="tag">Engineering</span></span></a></li>
+    </ol>
+  </div>
+  <div class="part" id="part-learn" data-part="learn" data-name="PART I" data-title="How networks learn">
+    <div class="part-label"><span class="label">PART I  /  01–05</span><h3>How networks learn</h3><span class="part-sub">From one neuron to a network that can see.</span></div>
+    <ol class="part-cards path">
+      <li><a class="card ch-card" href="#neuron"><span class="ch-card-top"><span class="badge">01</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">A neuron is a small function</span><span class="f">Borrowed from neuroscience and algebra.</span><span class="tags"><span class="tag">Neuroscience</span><span class="tag">Algebra</span></span></a></li>
+      <li><a class="card ch-card" href="#history"><span class="ch-card-top"><span class="badge">02</span><span class="depths"><span class="on">101</span></span></span><span class="t">Where the idea came from</span><span class="f">Ninety years of people and machines, 1936 to 2025.</span><span class="tags"><span class="tag">History</span></span></a></li>
+      <li><a class="card ch-card" href="#descent"><span class="ch-card-top"><span class="badge">03</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Gradient descent (rolling downhill)</span><span class="f">How a network learns. Borrowed from calculus.</span><span class="tags"><span class="tag">Calculus</span></span></a></li>
+      <li><a class="card ch-card" href="#backprop"><span class="ch-card-top"><span class="badge">04</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Backpropagation</span><span class="f">The chain rule, run backward through the network.</span><span class="tags"><span class="tag">Calculus</span></span></a></li>
+      <li><a class="card ch-card" href="#conv"><span class="ch-card-top"><span class="badge">05</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Convolutional networks (how machines learned to see)</span><span class="f">Signal processing and the biology of vision. The design that won ImageNet in 2012.</span><span class="tags"><span class="tag">Signal processing</span><span class="tag">Biology</span></span></a></li>
+    </ol>
+  </div>
+  <div class="part" id="part-lang" data-part="lang" data-name="PART II" data-title="How language models work">
+    <div class="part-label"><span class="label">PART II  /  06–09</span><h3>How language models work</h3><span class="part-sub">Text in, the next token out.</span></div>
+    <ol class="part-cards path">
+      <li><a class="card ch-card" href="#tokens"><span class="ch-card-top"><span class="badge">06</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Tokenization (how text becomes pieces)</span><span class="f">Borrowed from data compression. How text is cut into the pieces a model reads.</span><span class="tags"><span class="tag">Data compression</span></span></a></li>
+      <li><a class="card ch-card" href="#training"><span class="ch-card-top"><span class="badge">07</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Training a language model</span><span class="f">Probability and statistics. A tiny model you train yourself.</span><span class="tags"><span class="tag">Probability</span><span class="tag">Statistics</span></span></a></li>
+      <li><a class="card ch-card" href="#attention"><span class="ch-card-top"><span class="badge">08</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Words as vectors, and attention</span><span class="f">Linear algebra. The Transformer, which makes that training work at scale.</span><span class="tags"><span class="tag">Linear algebra</span></span></a></li>
+      <li><a class="card ch-card" href="#heads"><span class="ch-card-top"><span class="badge">09</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Attention heads (many questions at once)</span><span class="f">Linear algebra again. Many attention patterns running side by side, and what they cost in memory.</span><span class="tags"><span class="tag">Linear algebra</span></span></a></li>
+    </ol>
+  </div>
+  <div class="part" id="part-after" data-part="after" data-name="PART III" data-title="After the base model">
+    <div class="part-label"><span class="label">PART III  /  10–13</span><h3>After the base model</h3><span class="part-sub">Tuning it, putting it to work, looking inside.</span></div>
+    <ol class="part-cards path">
+      <li><a class="card ch-card" href="#reinforcement"><span class="ch-card-top"><span class="badge">10</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Reinforcement learning</span><span class="f">Psychology and control theory. Learning from reward, and how feedback from people tunes a trained model.</span><span class="tags"><span class="tag">Psychology</span><span class="tag">Control theory</span></span></a></li>
+      <li><a class="card ch-card" href="#harness"><span class="ch-card-top"><span class="badge">11</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Skills and harnesses</span><span class="f">Software engineering. How models are put to work today.</span><span class="tags"><span class="tag">Software engineering</span></span></a></li>
+      <li><a class="card ch-card" href="#retrieval"><span class="ch-card-top"><span class="badge">12</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Retrieval (giving a model something to read)</span><span class="f">Information retrieval, the science behind search engines.</span><span class="tags"><span class="tag">Information retrieval</span></span></a></li>
+      <li><a class="card ch-card" href="#interp"><span class="ch-card-top"><span class="badge">13</span><span class="depths"><span class="on">101</span><span>201</span><span>301</span></span></span><span class="t">Interpretability (looking inside a model)</span><span class="f">The methods of neuroscience, turned on an artificial network.</span><span class="tags"><span class="tag">Neuroscience</span></span></a></li>
+    </ol>
+  </div>
+  <div class="appx">
+    <a class="card appx-card" href="#people"><span class="label">APPENDIX A</span><span class="appx-t">The people</span><span class="f">Who did what, and where to read more about each.</span></a>
+    <a class="card appx-card" href="#terms"><span class="label">APPENDIX B</span><span class="appx-t">The vocabulary</span><span class="f">The field’s common terms in plain words.</span></a>
+    <button class="card appx-card" type="button" id="appx-notes" hidden><span class="label">COMMUNITY</span><span class="appx-t">Notes</span><span class="f">Notes and suggestions from readers on any section, with votes and replies.</span></button>
+  </div>
+  <nav class="toc" id="toc" aria-label="Contents"></nav>
 </section>
-
