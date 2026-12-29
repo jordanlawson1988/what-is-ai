@@ -30,8 +30,14 @@ async function newReader(base, width, height, { mod = false, errors } = {}) {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors && errors.push(String(e)));
   await page.goto(base + '/');
-  await page.waitForSelector('#nt-tab');
+  await tabShown(page);
   return { ctx, page };
+}
+// On a phone the tab hides while it would cover the opening buttons, so scroll past them as a reader would.
+async function tabShown(page) {
+  await page.waitForSelector('#nt-tab:not([hidden])', { state: 'attached' });
+  if (page.viewportSize().width <= 600) await page.evaluate(() => scrollTo({ top: document.querySelector('.routes').getBoundingClientRect().bottom + scrollY, behavior: 'instant' }));
+  await page.waitForSelector('#nt-tab');
 }
 async function openDrawer(page, section) {
   if (await page.locator('#nt-drawer[inert]').count()) await page.click('#nt-tab');
@@ -56,6 +62,30 @@ for (const [label, width, height] of sizes) {
   const errors = [];
   const opened = [];
   const reader = async (opts) => { const r = await newReader(base, width, height, { errors, ...opts }); opened.push(r.ctx); return r; };
+
+  await step('the Notes tab steps aside for the opening buttons', async () => {
+    const { page } = await reader();
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+    const end = await page.evaluate(() => Math.round(document.querySelector('.routes').getBoundingClientRect().bottom + scrollY));
+    const covered = [];
+    for (let y = 0; y <= end; y += 40) {
+      await page.evaluate((to) => scrollTo(0, to), y);
+      await page.waitForTimeout(60);
+      covered.push(...await page.evaluate(() => {
+        const tab = document.getElementById('nt-tab'), t = tab.getBoundingClientRect();
+        if (getComputedStyle(tab).visibility === 'hidden') return [];
+        return Array.from(document.querySelectorAll('.routes a')).filter((a) => {
+          const r = a.getBoundingClientRect();
+          return t.left < r.right && t.right > r.left && t.top + 6 < r.bottom && t.bottom - 6 > r.top;
+        }).map((a) => a.textContent);
+      }));
+    }
+    check(!covered.length, `the Notes tab covers ${[...new Set(covered)].join(', ')}`);
+    await page.evaluate((to) => scrollTo(0, to), end + 300);
+    await page.waitForTimeout(100);
+    check(await page.isVisible('#nt-tab'), 'the Notes tab did not come back after the opening buttons');
+    await page.close();
+  });
 
   await step('tab and drawer open and close', async () => {
     const { page } = await reader();
@@ -96,7 +126,7 @@ for (const [label, width, height] of sizes) {
     check(await page.evaluate(() => window.__xss === undefined), 'script in a note ran');
     check((await page.locator('.nt-text img').count()) === 0, 'an img element was created from note text');
     await page.reload();
-    await page.waitForSelector('#nt-tab');
+    await tabShown(page);
     await openDrawer(page, 'neuron');
     check((await noteBy(page, 'onerror').count()) === 1, 'the note is gone after a reload');
   });
@@ -124,7 +154,7 @@ for (const [label, width, height] of sizes) {
     await b.page.waitForFunction(() => [...document.querySelectorAll('.nt-note .nt-score')].some((s) => s.textContent.trim() === '1'));
     check((await theirs.locator('[data-act="up"]').getAttribute('aria-pressed')) === 'true', 'vote up is not marked pressed');
     check(/Vote up, score 1/.test((await theirs.locator('[data-act="up"]').getAttribute('aria-label')) || ''), 'vote button label does not give the score');
-    await a.page.reload(); await a.page.waitForSelector('#nt-tab'); await openDrawer(a.page, 'history');
+    await a.page.reload(); await tabShown(a.page); await openDrawer(a.page, 'history');
     check((await noteBy(a.page, 'A note to vote on').locator('.nt-score').first().textContent()).trim() === '1', 'the author does not see score 1');
     await theirs.locator('[data-act="up"]').click();
     await b.page.waitForFunction(() => [...document.querySelectorAll('.nt-note .nt-score')].some((s) => s.textContent.trim() === '0'));
@@ -219,11 +249,11 @@ for (const [label, width, height] of sizes) {
     await openDrawer(m.page, 'tokens');
     await noteBy(m.page, 'A note to moderate').locator('[data-act="hide"]').click();
     await m.page.waitForSelector('.nt-note.nt-hidden [data-act="unhide"]');
-    await a.page.reload(); await a.page.waitForSelector('#nt-tab'); await openDrawer(a.page, 'tokens');
+    await a.page.reload(); await tabShown(a.page); await openDrawer(a.page, 'tokens');
     check((await noteBy(a.page, 'A note to moderate').count()) === 0, 'a hidden note is still shown to a reader');
     await m.page.locator('[data-act="unhide"]').click();
     await m.page.waitForSelector('.nt-note:not(.nt-hidden) [data-act="hide"]');
-    await a.page.reload(); await a.page.waitForSelector('#nt-tab'); await openDrawer(a.page, 'tokens');
+    await a.page.reload(); await tabShown(a.page); await openDrawer(a.page, 'tokens');
     check((await noteBy(a.page, 'A note to moderate').count()) === 1, 'an unhidden note does not come back');
   });
 

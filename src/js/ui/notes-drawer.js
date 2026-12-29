@@ -4,6 +4,14 @@
   /* Opened from a file there is no API, so the feature is not rendered at all. */
   if(!/^https?:$/.test(location.protocol)||!window.fetch){tab.remove();dr.remove();return;}
   tab.hidden=false;
+  /* The tab floats over the page. While it would sit on one of the opening buttons it steps aside. */
+  var ways=document.querySelector('.routes'),due=false;
+  function yieldTab(){
+    due=false;var t=tab.getBoundingClientRect();
+    tab.classList.toggle('nt-yield',[].some.call(ways.children,function(a){var r=a.getBoundingClientRect();return t.left<r.right&&t.right>r.left&&t.top+6<r.bottom&&t.bottom-6>r.top;}));
+  }
+  function askYield(){if(!due){due=true;requestAnimationFrame(yieldTab);}}
+  if(ways){addEventListener('scroll',askYield,{passive:true});addEventListener('resize',askYield);askYield();}
   function $(id){return document.getElementById(id);}
   function h(tag,cls,txt){var x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x;}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return '';}
