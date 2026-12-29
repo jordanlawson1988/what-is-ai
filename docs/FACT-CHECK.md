@@ -54,9 +54,9 @@ Recheck these on a schedule: capital spending, largest model sizes, tokenizer vo
 
 ## Which figures compute and which are drawn
 
-Computed live in the browser: neuron surface and forward passes, gradient descent surface, the backpropagation network, optimizer race, computational graph, vanishing gradients, overfitting fit, letter-pair language model, softmax temperature, Chinchilla surface, Q-learning grid, bandit, byte-pair encoding, convolution kernels, cosine retrieval (on word counts), superposition toy model, KV cache arithmetic.
+Computed live in the browser: the next-word demo and the guessing game (both count the text of the page), vectors learned by skip-gram from 75 sentences, the diffusion sampler (exact noise estimate from known data, no network), majority voting, the two-model exam, the coin grid (Q-learning), neuron surface and forward passes, gradient descent surface, the backpropagation network, optimizer race, computational graph, vanishing gradients, overfitting fit, letter-pair language model, softmax temperature, Chinchilla surface, Q-learning grid, bandit, byte-pair encoding, convolution kernels, cosine retrieval (on word counts), superposition toy model, KV cache arithmetic.
 
-Illustrative, and captioned as such: the opening figure, the tower, the lifecycle block heights, the next-word demo numbers, word vectors and word space, attention arcs, the causal mask weights, the three attention heads, the RLHF pipeline, the context-window block sizes.
+Illustrative, and captioned as such: the opening figure, the tower, the lifecycle block heights, word vectors and word space, attention arcs, the causal mask weights, the three attention heads, the RLHF pipeline, the context-window block sizes.
 
 ## December 10, 2026: the Transformer chapter and the new order
 
@@ -76,3 +76,29 @@ Not fully verified:
 
 - Liu et al. 2020: the abstract supports the residual-branch explanation and names Admin. That Admin works by changing initialization is from the paper's name (adaptive model initialization) and has not been checked in the full text.
 - The tiny Transformer figure uses seeded random weights, stated in its caption. Its attention percentages and differences are computed, not illustrative.
+
+## December 29, 2026: four new chapters, a new order and a quiz
+
+New chapters: diffusion (5), reasoning models (12), evaluation (15), safety and alignment (17). History moved to the overview and retrieval now comes before the harness chapter. New passages: electricity use, why models make things up, where training text comes from, how word vectors are learned, and advice on getting better answers.
+
+Checked against the paper's own text, not only its abstract:
+
+- Chain of thought: 17.9 to 56.9 percent on GSM8K for PaLM 540B. Both prompts contained worked examples and only one showed the steps. Self-consistency: 56.5 to 74.4 percent with 40 samples.
+- DDPM: 1,000 steps, large-scale features appear first. Classifier-free guidance formula. Stable Diffusion's factor of 8 and 4 channels, from its model card.
+- Snell et al. 2024, MMLU's 14,079 test questions, Gao et al. on reward-model overoptimization, Grace et al.'s survey (2,778 researchers, median 5 percent), Gender Shades error rates.
+- GPT-3's training mixture (table 2.2) and Llama 3's 15.6 trillion tokens. Kalai et al.'s birthday example. Shannon 1951: 79 of 102 characters on the first try.
+- METR's January 2026 and November 2026 estimates, the 2026 International AI Safety Report, OpenAI's o1 post and its 2016 boat-race post, the Center for AI Safety statement and its signatories.
+- Arithmetic in the text and the figures was recomputed separately, including the tipping point of 0.717 points in the coin figure, margins of error, and the share of wrong rankings at 100 questions.
+
+An independent pass over the same text on the same day corrected about 30 sentences that said more than their sources do. The main ones: the reply to the "collapse" paper is now described as its author describes it (begun as a joke, mostly written by an AI, with serious mistakes); GPT-4's report does name its data in broad terms; the best-of-n formula is no longer attributed to tuning; SWE-bench holds feature requests as well as bug reports; the popular wording of Goodhart's law is credited to Marilyn Strathern's paper; one-step image models exist, so the blur is a property of this kind of training and not of answering in one step.
+
+Read through a search index because the site refuses scripts: the International Energy Agency's figures for 2025 and 2030, the Federal Trade Commission's advice on voice cloning, and the full text of Hoes and Gilardi 2025 (10,800 participants). The two Nature links were confirmed through Crossref.
+
+Not verified:
+
+- Many of the newer papers were checked against their abstracts and the passages quoted, not read in full.
+- The Trade Commission page returned 404 to a script, although search engines list it. Open it once in a browser.
+- The 1785 date for Condorcet's jury theorem is from general knowledge. The page it links to exists.
+- No figure has been tried on a physical phone, in Safari or Firefox, or with a screen reader.
+
+Will go stale soon: the copyright cases (status given as of December 2026), METR's doubling time, the energy per prompt, and the training-data stock estimate.

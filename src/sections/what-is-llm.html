@@ -1,26 +1,44 @@
 
 <section class="sec" id="what-is-llm">
+<style>
+.nwt-in{display:flex;flex-direction:column;gap:6px;padding:14px 16px 4px}
+.nwt-in textarea.txtin{display:block;width:100%;flex:none;resize:vertical;font:400 1.2rem/1.45 var(--display)}
+#nwt-bars{min-height:17rem;gap:4px;padding:10px 16px 16px}
+button.nw-row{width:100%;min-height:44px;grid-template-columns:7.4rem minmax(0,1fr) 3.4rem;padding:4px 8px;border:1px solid var(--rule);border-radius:8px;background:none;color:var(--text);font:400 .95rem/1.25 var(--body);text-align:left;cursor:pointer}
+button.nw-row:hover{border-color:var(--chalk)}
+button.nw-row .w{overflow-wrap:anywhere}
+button.nw-row .bar{display:block}
+.nwt-loop{margin-top:6px;color:var(--yellow)}
+</style>
   <h2>What is an LLM?</h2>
   <p class="lead">A large language model, or LLM, is an AI trained on one task. Given some text, it predicts what comes next.</p>
   <p>Your phone keyboard does a small version of this when it suggests your next word. An LLM does the same job with a far bigger network that has read far more. During training it works through an enormous amount of text, guessing the next word each time and adjusting whenever it is wrong.</p>
 
-  <figure class="fig" data-fig="Scoring the next word">
-    <div class="nw-text" id="nw-text" aria-live="polite"></div>
-    <div class="nw-bars" id="nw-bars"></div>
-    <div class="ctl">
-      <button class="btn go" type="button" id="nw-add">Add the most likely word</button>
-      <button class="btn" type="button" id="nw-reset">Start over</button>
+  <figure class="fig" data-fig="Next word from this page" data-try>
+    <div class="nwt-in">
+      <label class="label" for="nwt-text">TYPE SOMETHING</label>
+      <textarea class="txtin" id="nwt-text" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off">a language model</textarea>
     </div>
-    <figcaption>Made-up numbers for illustration. A real model scores tens of thousands of possible next pieces at every step. It sometimes picks a less likely one on purpose, which is why the same question can get different answers.</figcaption>
+    <div class="nw-bars" id="nwt-bars" role="group" aria-label="The five most likely next words. Choose one to add it."></div>
+    <div class="ctl">
+      <button class="btn go" type="button" id="nwt-add">Add the most likely word</button>
+      <button class="btn" type="button" id="nwt-pick">Pick one by chance</button>
+      <button class="btn" type="button" id="nwt-reset">Start over</button>
+    </div>
+    <div class="status" id="nwt-status" aria-live="polite"></div>
+    <figcaption>This model has read one thing, the text of this page. It counts which word followed each pair of words, and leans on single words and overall frequency when a pair is new to it. There is no neural network in it. A large language model does the same job, scoring every possible next piece of text, with a neural network that has read far more.</figcaption>
   </figure>
+
+  <p>Keep pressing the first button and the little model soon walks in circles, because the likeliest word leads back to a phrase it has already used. Picking by chance breaks the loop. Real models also pick with some randomness, which is one reason the same question can get different answers.</p>
 
   <p>Getting good at that guess takes more than it sounds like. To finish "The capital of France is", it helps to know geography. To continue a line of computer code, it helps to know how the program works. Nobody typed those skills in. They built up as a side effect of getting better at predicting text.</p>
   <p>When you ask ChatGPT, Claude or Gemini a question, this is what happens. The model predicts one likely next word, adds it to the text, and predicts again. It keeps going one word at a time until the answer is finished.</p>
+  <p>Predicting likely text and stating true things are different jobs that usually give the same result. Where the training text is plentiful and consistent, the likeliest continuation is also correct. On a small town, a niche court case or your own medical history, the model can produce a sentence with the right shape and invented contents, in the same confident tone. These errors are called hallucinations, and <a href="#training">chapter 10</a> covers where they come from.</p>
   <p>Two refinements. Models work in tokens, not words: a common word is one token and a rare word is split into several, and in English a token averages about four characters. And chat assistants get further training after the prediction stage, described below, so they are more than raw predictors of web text.</p>
   <dl class="parts">
     <dt>Large</dt><dd>It has billions of adjustable numbers, called weights or parameters. Training is the process of setting them.</dd>
     <dt>Language</dt><dd>It learned from text, so text is what it works in.</dd>
     <dt>Model</dt><dd>It is a mathematical function that computes each answer from its weights. There is no stored list of replies. It can still reproduce passages it memorized during training, and many products add a separate search step that fetches documents for it to read.</dd>
   </dl>
+  <p class="srcline">Sources: <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Brown et al., GPT-3, 2020</a> (what next-token prediction can teach), <a href="https://arxiv.org/abs/2012.07805" target="_blank" rel="noopener">Carlini et al., Extracting Training Data from Large Language Models, 2020</a> (memorized passages), <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" target="_blank" rel="noopener">OpenAI, What are tokens</a>.</p>
 </section>
-

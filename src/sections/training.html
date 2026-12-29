@@ -1,4 +1,23 @@
 <section class="sec" id="training">
+<style>
+.gg{padding:14px 6px;display:flex;flex-direction:column;gap:14px}
+.gg-sent{display:flex;flex-wrap:wrap;gap:8px 2px;padding:0 6px;font:600 20px/1 var(--mono)}
+.gg-w{display:inline-flex;gap:2px}
+.gg-c{display:inline-flex;align-items:flex-end;justify-content:center;width:16px;height:30px;padding-bottom:3px;border-bottom:2px solid var(--muted)}
+.gg-c.free{color:var(--muted)}
+.gg-c.gg-sp{border-bottom-style:dotted;border-bottom-color:var(--edge)}
+.gg-c.now{color:var(--yellow);border-bottom:4px solid var(--yellow)}
+.gg-score{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 6px}
+.gg-s{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:2px solid var(--rule);border-radius:10px;font-size:13px;color:var(--muted)}
+.gg-s b{font:600 26px/1.1 var(--mono);color:var(--text)}
+.gg-kb{display:flex;flex-direction:column;gap:7px;width:100%;max-width:560px;margin:0 auto}
+.gg-row{display:flex;justify-content:center;gap:3px}
+.gg-key{flex:1 1 0;max-width:52px;min-width:0;height:46px;padding:0;border:2px solid var(--edge);border-radius:7px;background:var(--panel);color:var(--text);font:600 18px/1 var(--mono);cursor:pointer;touch-action:manipulation}
+.gg-key:hover{border-color:var(--chalk)}
+.gg-key.gg-space{max-width:260px;font-size:15px}
+.gg-key[aria-disabled="true"]{cursor:default;color:var(--muted);border-color:var(--rule);background:var(--stage)}
+.gg-key.tried{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red)}
+</style>
   <h2>Training a language model</h2>
   <p class="lead">Everything so far comes together here. Take a network, show it text, have it guess what comes next, measure the surprise, send the blame backward and take a step downhill. Then do it again.</p>
   <figure class="fig" data-fig="A letter model, training" data-try>
@@ -14,9 +33,29 @@
   </figure>
   <p>Before training, the surface is flat. Every letter is as likely as any other and the model writes noise. After a few steps ridges appear: t is followed by h, h by e, a space by t. Its writing starts to look like words. The objective and the loop are the ones used to pre-train ChatGPT or Claude: predict the next token, measure the loss, step downhill. The model inside those systems is vastly larger and built differently.</p>
   <p>The differences are scale and memory. This model has 729 weights and looks back one letter. The largest models with published sizes range from about 400 billion weights (Meta’s Llama 3) to about a trillion (Kimi K2, a design that uses only 32 billion of them for any one token). Most closed labs do not publish their sizes. They read tokens where this one reads letters, and they use attention, from chapter 7, to look back across whole documents. Getting there is mostly a matter of compute, as <a href="#compute">the section on compute</a> showed.</p>
+  <h3 class="sub">You against the model</h3>
+  <p>In 1951 Claude Shannon measured how predictable English is by having someone guess a passage one letter at a time. In one run the reader got 79 of 102 characters on the first try. Here is the same game, against a model that has read only this page.</p>
+  <figure class="fig" data-fig="The guessing game" data-try>
+    <div class="gg" id="gg-game" tabindex="0" role="group" aria-label="Guessing game. A hidden sentence, one character at a time. Type a letter or the space bar, or use the keys below.">
+      <div class="gg-sent" id="gg-sent" role="img" aria-label="The hidden sentence"></div>
+      <div class="gg-score" id="gg-score"></div>
+      <div class="gg-kb" id="gg-kb"></div>
+    </div>
+    <div class="ctl">
+      <button class="btn" type="button" id="gg-reveal">Reveal this letter</button>
+      <button class="btn" type="button" id="gg-new">New sentence</button>
+    </div>
+    <div class="status" id="gg-status" aria-live="polite"></div>
+    <figcaption>Guess a sentence one character at a time, against a model that does the same. The model counts which letter or space followed the previous four in the text of this page, falls back to shorter runs when that one is new to it, and guesses the likeliest first. You know far more English than it has read.</figcaption>
+  </figure>
+  <p>When you guess well it is because you know how words are spelled, how grammar runs and what people tend to do in the rain. A model has to pick up all of that from text alone, which is why predicting the next token turns out to teach so much.</p>
+  <h3 class="sub">Why models make things up</h3>
+  <p>A 2025 paper from researchers at OpenAI and Georgia Tech traces hallucination to two sources. The first is in the data. Spelling and grammar follow patterns, but a person’s birthday follows none, and if the date appears once in the training text there is nothing to check it against. The authors argue that if a fifth of the birthdays in the data appear exactly once, a freshly pre-trained model should be expected to get at least a fifth of birthday questions wrong.</p>
+  <p>The second is in the marking. Most tests give a point for a right answer and nothing for either a wrong answer or “I don’t know”. A model tuned to score well on them learns to guess, as a student would on the same exam. Giving a model documents to read, the subject of <a href="#retrieval">chapter 13</a>, helps with the first cause. Rewarding honest uncertainty would help with the second.</p>
+  <p class="srcline">Sources: <a href="https://doi.org/10.1002/j.1538-7305.1951.tb01366.x" target="_blank" rel="noopener">Shannon, Prediction and Entropy of Printed English, 1951</a>, <a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener">Kalai et al., Why Language Models Hallucinate, 2025</a>.</p>
   <div class="tiers">
     <details class="tier">
-      <summary><b>201</b><span class="tt">Loss, softmax and cross-entropy</span><span class="hint">tap to open</span></summary>
+      <summary><b>201</b><span class="tt">Loss, softmax, and where the text comes from</span><span class="hint">tap to open</span></summary>
       <div class="tier-in">
 <h3 class="sub2">From scores to a choice: softmax and temperature</h3>
 <p>The network does not output a word. It outputs one raw score, called a logit, for every token it knows. Softmax turns the scores into probabilities, and one token is then drawn at random according to them. A setting called temperature divides the scores first. It is the main control over how predictable a model’s writing is.</p>
@@ -37,6 +76,18 @@
         <p>The training loss is the average surprise over the whole text, called the cross-entropy:</p>
         <div class="eq"><var class="cl">L</var>(<var class="cw">θ</var>) = − <span class="frac"><span>1</span><span><var>N</var></span></span> Σ<sub><var>t</var></sub> log <var>p</var><sub><var class="cw">θ</var></sub>(<var>x</var><sub><var>t</var></sub> | <var>x</var><sub>1</sub>, …, <var>x</var><sub><var>t</var>−1</sub>)</div>
         <p>Here <var>x</var><sub><var>t</var></sub> is the token at position <var>t</var> and <var class="cw">θ</var> is all the weights. The model in the figure conditions on one previous letter. A Transformer conditions on everything in its context window.</p>
+      <h3 class="sub2">Where the text comes from</h3>
+        <p>GPT-3’s paper from 2020 lists its reading. Training drew about 300 billion tokens from this mixture:</p>
+        <div class="tblwrap"><table class="facts"><thead><tr><th>Source</th><th>Tokens</th><th>Share</th><th>Times read</th></tr></thead><tbody>
+          <tr><td>Common Crawl, filtered web pages</td><td>410 billion</td><td>60%</td><td>0.44</td></tr>
+          <tr><td>WebText2, pages linked from Reddit</td><td>19 billion</td><td>22%</td><td>2.9</td></tr>
+          <tr><td>Books1</td><td>12 billion</td><td>8%</td><td>1.9</td></tr>
+          <tr><td>Books2</td><td>55 billion</td><td>8%</td><td>0.43</td></tr>
+          <tr><td>English Wikipedia</td><td>3 billion</td><td>3%</td><td>3.4</td></tr>
+        </tbody></table></div>
+        <p>The shares are chosen by hand. Wikipedia was read more than three times over and less than half of Common Crawl once, because the authors put more weight on sources they judged better. Four years later Llama 3 was trained on 15.6 trillion tokens, about fifty times as many.</p>
+        <p>Raw web pages are mostly unusable. Builders strip out menus and code, delete near-copies, and train small classifiers to pick out pages that read like good reference material. <a href="https://arxiv.org/abs/2406.17557" target="_blank" rel="noopener">FineWeb</a>, an open dataset of 15 trillion tokens, documents each of those choices and measures what it does to the finished model. Commercial labs have mostly stopped saying what they use. <a href="https://arxiv.org/abs/2303.08774" target="_blank" rel="noopener">OpenAI’s GPT-4 report</a> says it used public data and data licensed from others, and gives no further details.</p>
+        <p class="srcline">Sources: <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Brown et al., GPT-3, 2020, table 2.2</a>, <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">the Llama 3 paper</a>.</p>
       
       </div>
     </details>
@@ -44,9 +95,9 @@
       <summary><b>301</b><span class="tt">Likelihood, scaling laws and what the model has really learned</span><span class="hint">tap to open</span></summary>
       <div class="tier-in">
 <h3 class="sub2">What can be proven</h3>
-        <p>By the chain rule of probability, any distribution over text factors into next-token predictions, <var>p</var>(<var>x</var>) = Π<sub><var>t</var></sub> <var>p</var>(<var>x</var><sub><var>t</var></sub> | <var>x</var><sub>&lt;<var>t</var></sub>). So a model of the next token is a complete model of text, with nothing left out. Minimising cross-entropy is maximum likelihood estimation, and since</p>
+        <p>By the chain rule of probability, any distribution over text factors into next-token predictions, <var>p</var>(<var>x</var>) = Π<sub><var>t</var></sub> <var>p</var>(<var>x</var><sub><var>t</var></sub> | <var>x</var><sub>&lt;<var>t</var></sub>). So a model of the next token is a complete model of text, with nothing left out. Minimizing cross-entropy is maximum likelihood estimation, and since</p>
         <div class="eq"><var>H</var>(<var>p</var>, <var>q</var>) = <var>H</var>(<var>p</var>) + <var>D</var><sub>KL</sub>(<var>p</var> ‖ <var>q</var>)</div>
-        <p>it is the same as minimising the KL divergence from the true distribution of text <var>p</var> to the model <var>q</var>. The entropy <var>H</var>(<var>p</var>) is a floor no model can beat.</p>
+        <p>it is the same as minimizing the KL divergence from the true distribution of text <var>p</var> to the model <var>q</var>. The entropy <var>H</var>(<var>p</var>) is a floor no model can beat.</p>
         <p>How close a model gets is an empirical matter. Kaplan and co-authors found in 2020 that the loss of Transformer language models falls as a power law in the number of parameters, the size of the dataset and the compute spent, across many orders of magnitude. That regularity is what made it rational to build ever larger models. Hoffmann and co-authors refined it in 2022, showing that parameters and training tokens should be scaled up together.</p>
       <h3 class="sub2">The scaling trade-off, drawn</h3>
 <p>Hoffmann and co-authors fitted one formula to hundreds of training runs. It predicts the loss from the number of parameters <var>N</var> and the number of training tokens <var>D</var>:</p>
@@ -60,7 +111,7 @@
 </figure>
 
 <h3 class="sub2">Points and counterpoints from the research</h3>
-<dl class="debate"><dt>Bigger model or more data?</dt><dd><a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al., 2020</a> found that loss falls as a power law in parameters, data and compute, and read it as favoring very large models. <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al., 2022</a> pushed back: parameters and data should grow together. Their 70-billion-parameter Chinchilla, trained on more text, beat a 280-billion-parameter model that used the same compute.</dd><dt>Does it understand, or has it memorized?</dt><dd>Both happen. <a href="https://arxiv.org/abs/2012.07805" target="_blank" rel="noopener">Carlini et al., 2021</a> extracted hundreds of passages from GPT-2 word for word, and <a href="https://arxiv.org/abs/2202.07646" target="_blank" rel="noopener">a follow-up</a> found memorization grows with model size and with how often a passage was repeated in training. Yet <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">GPT-3</a> showed the same kind of model solving tasks it was never trained on, from a few examples in its prompt.</dd><dt>Why do models hallucinate?</dt><dd>A 2025 paper from OpenAI argues it is built into how models are trained and scored: tests reward a confident guess over admitting uncertainty, the way a student guesses on an exam with no credit for a blank (<a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener">Kalai et al.</a>).</dd><dt>Is scale all that matters?</dt><dd>Sutton’s <a href="https://en.wikipedia.org/wiki/Bitter_lesson" target="_blank" rel="noopener">Bitter Lesson</a> says general methods plus compute keep winning. Critics answer that it is an essay, not a study, and that architecture and data quality still decide who wins at a given scale.</dd></dl>
+<dl class="debate"><dt>Bigger model or more data?</dt><dd><a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al., 2020</a> found that loss falls as a power law in parameters, data and compute, and read it as favoring very large models. <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al., 2022</a> pushed back: parameters and data should grow together. Their 70-billion-parameter Chinchilla, trained on more text, beat a 280-billion-parameter model that used the same compute.</dd><dt>Does it understand, or has it memorized?</dt><dd>Both happen. <a href="https://arxiv.org/abs/2012.07805" target="_blank" rel="noopener">Carlini et al., 2021</a> extracted hundreds of passages from GPT-2 word for word, and <a href="https://arxiv.org/abs/2202.07646" target="_blank" rel="noopener">a follow-up</a> found memorization grows with model size and with how often a passage was repeated in training. Yet <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">GPT-3</a> showed the same kind of model solving tasks it was never trained on, from a few examples in its prompt.</dd><dt>Can hallucination be trained away?</dt><dd><a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener">Kalai et al., 2025</a> say much of it could be, if the leading tests stopped punishing “I don’t know”, since a model is always free to decline. <a href="https://arxiv.org/abs/2401.11817" target="_blank" rel="noopener">Xu et al., 2024</a> prove that no computable model can be right about every computable question, so one that always answers must sometimes be wrong. The two results fit together: the way out is a model that knows when to stop.</dd><dt>Is it legal to train on other people’s writing?</dt><dd>In the United States that is still being decided, as of December 2026. In 2025 a federal judge held that training Claude on books was fair use and that keeping a library of pirated copies was not. Anthropic settled the case for <a href="https://techcrunch.com/2026/07/20/anthropics-landmark-1-5b-copyright-settlement-is-approved/" target="_blank" rel="noopener">1.5 billion dollars, approved in July 2026</a>. In September 2026 an appeals court ruled against a company that had trained a legal search tool on a rival’s summaries (<a href="https://www.authorsalliance.org/2026/10/02/third-circuit-affirms-in-thomson-reuters-v-ross-the-court-gets-merger-wrong-and-does-a-disservice-to-fair-use/" target="_blank" rel="noopener">Thomson Reuters v. Ross</a>). That tool did not generate text, and the court said its ruling does not settle the question for systems that do. Meanwhile <a href="https://arxiv.org/abs/2407.14933" target="_blank" rel="noopener">an audit of 14,000 websites</a> found that in one widely used dataset about 28 percent of the most actively maintained sources had closed themselves to AI crawlers within a year.</dd><dt>Will the text run out?</dt><dd><a href="https://arxiv.org/abs/2211.04325" target="_blank" rel="noopener">Villalobos et al.</a> estimate that training sets will match the whole stock of public human text sometime between 2026 and 2032. Models could learn from text written by models, but <a href="https://arxiv.org/abs/2305.17493" target="_blank" rel="noopener">Shumailov et al., 2023</a> found that doing so over and over wears away the rare cases until the output degrades. <a href="https://arxiv.org/abs/2404.01413" target="_blank" rel="noopener">Gerstgrasser et al., 2024</a> found that the damage comes from replacing human text, and that adding to it avoids the collapse.</dd><dt>Is scale all that matters?</dt><dd>Sutton’s <a href="https://en.wikipedia.org/wiki/Bitter_lesson" target="_blank" rel="noopener">Bitter Lesson</a> says general methods plus compute keep winning. Critics answer that it is an essay, not a study, and that architecture and data quality still decide who wins at a given scale.</dd></dl>
       </div>
     </details>
   </div>

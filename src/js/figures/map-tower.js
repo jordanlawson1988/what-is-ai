@@ -3,14 +3,14 @@
 (function(){
   var cv=document.getElementById('cv-stack');if(!cv)return;
   var L=[
-   {k:'History',d:'eighty years of research',t:'Eighty years of research',x:'None of this is new. The first mathematical model of a neuron was published in 1943. The idea was dropped and revived twice before it worked.',ch:2,href:'#history',built:1},
-   {k:'Neurons',d:'the building block',t:'Neurons, the building block',x:'A neuron is a tiny calculation that takes a few numbers in and gives one number out. A model is a huge number of them wired together in layers.',ch:1,href:'#neuron',built:1},
-   {k:'Learning',d:'improving from mistakes',t:'Learning from mistakes',x:'The network measures how wrong its answer was and nudges every setting a little in the direction that makes it less wrong. The method is called gradient descent.',ch:3,href:'#descent',built:1},
-   {k:'Backprop',d:'tracing the blame',t:'Backpropagation',x:'A model has billions of settings. Backpropagation works out how much each one contributed to a mistake, so every setting can be corrected at once.',ch:4,href:'#backprop',built:1},
-   {k:'Prediction',d:'guess the next word',t:'Predicting the next word',x:'The training task. The network guesses what comes next in a piece of text, is scored on the guess, and adjusts. Chapter 10 does this with a tiny model you can train yourself.',ch:10,href:'#training',more:[['chapter 6, Tokenization','#tokens']],built:1},
-   {k:'Attention',d:'reading whole passages',t:'Words as numbers, and attention',x:'Each word becomes a list of numbers, and attention lets every word in a passage draw on the others. This design, the Transformer, is what lets next-word training scale to an enormous amount of text on thousands of chips.',ch:7,href:'#attention',more:[['chapter 8, Attention heads','#heads'],['chapter 9, The Transformer','#transformer']],built:1},
-   {k:'Feedback',d:'coaching by people',t:'Feedback from people',x:'The coaching phase. People rate the model’s answers, and it is adjusted toward the kind of answer that gets rated well. The method comes from reinforcement learning.',ch:11,href:'#reinforcement',built:1},
-   {k:'Harness',d:'the model put to work',t:'Harness and skills',x:'What turns a model into a tool. The harness is the software around the model that hands it your files, runs the tools it asks for and checks the results. Skills are instructions it loads for a particular kind of job.',ch:12,href:'#harness',more:[['chapter 13, Retrieval','#retrieval']],built:1}
+   {k:'History',d:'eighty years of research',t:'Eighty years of research',x:'None of this is new. The first mathematical model of a neuron was published in 1943. The idea was dropped and revived twice before it worked.',ch:0,href:'#history'},
+   {k:'Neurons',d:'the building block',t:'Neurons, the building block',x:'A neuron is a tiny calculation that takes a few numbers in and gives one number out. A model is a huge number of them wired together in layers.',ch:1,href:'#neuron'},
+   {k:'Learning',d:'improving from mistakes',t:'Learning from mistakes',x:'The network measures how wrong its answer was and nudges every setting a little in the direction that makes it less wrong. The method is called gradient descent.',ch:2,href:'#descent'},
+   {k:'Backprop',d:'tracing the blame',t:'Backpropagation',x:'A model has billions of settings. Backpropagation works out how much each one contributed to a mistake, so every setting can be corrected at once.',ch:3,href:'#backprop'},
+   {k:'Prediction',d:'guess the next word',t:'Predicting the next word',x:'The training task. The network guesses what comes next in a piece of text, is scored on the guess, and adjusts. Chapter 10 does this with a tiny model you can train yourself.',ch:10,href:'#training',more:[['chapter 6, Tokenization','#tokens']]},
+   {k:'Attention',d:'reading whole passages',t:'Words as numbers, and attention',x:'Each word becomes a list of numbers, and attention lets every word in a passage draw on the others. This design, the Transformer, is what lets next-word training scale to an enormous amount of text on thousands of chips.',ch:7,href:'#attention',more:[['chapter 8, Attention heads','#heads'],['chapter 9, The Transformer','#transformer']]},
+   {k:'Feedback',d:'coaching by people',t:'Feedback from people',x:'The coaching phase. People rate the model’s answers, and it is adjusted toward the kind of answer that gets rated well. The method comes from reinforcement learning.',ch:11,href:'#reinforcement',more:[['chapter 12, Reasoning models','#reasoning']]},
+   {k:'Harness',d:'the model put to work',t:'Harness and skills',x:'What turns a model into a tool. The harness is the software around the model that hands it your files, runs the tools it asks for and checks the results. Skills are instructions it loads for a particular kind of job.',ch:14,href:'#harness',more:[['chapter 13, Retrieval','#retrieval']]}
   ];
   var n=L.length,HW=1.5,HD=0.75,DZ=0.8,TOP=(n-1)*DZ,sel=1,hov=-1,quads=[],scene;
   var YEARS=[1943,1949,1951,1958,1969,1974,1982,1986,1989,1997,2012,2017,2022,2024];
@@ -21,9 +21,8 @@
     card.innerHTML='';
     var h=document.createElement('h3');h.textContent=l.t;
     var p=document.createElement('p');p.textContent=l.x;
-    var w=document.createElement('p');w.className='where';w.textContent='Chapter '+l.ch+' in the path'+(l.built?'.':', outlined so far.');
-    var a=document.createElement('a');a.className='btn go';a.href=l.href;a.textContent=l.built?'Go to this chapter':'See the outline';
-    if(!l.built)a.addEventListener('click',function(){var li=document.querySelector(l.href),d=li&&li.querySelector('details');if(d)d.open=true;});
+    var w=document.createElement('p');w.className='where';w.textContent=l.ch?'Chapter '+l.ch+' in the path.':'Section D of the big picture.';
+    var a=document.createElement('a');a.className='btn go';a.href=l.href;a.textContent=l.ch?'Go to this chapter':'Go to the timeline';
     var parts=[h,p,w];if(l.more){var r=document.createElement('p');r.className='where';r.appendChild(document.createTextNode('Goes with '));l.more.forEach(function(m){var k=document.createElement('a');k.href=m[1];k.textContent=m[0];r.appendChild(k);});r.appendChild(document.createTextNode('.'));parts.push(r);}
     parts.push(a);parts.forEach(function(x){card.appendChild(x);});
     if(scene)scene.dirty=true;}

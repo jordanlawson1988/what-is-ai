@@ -1,6 +1,6 @@
 <section class="sec" id="retrieval">
   <h2>Retrieval (giving a model something to read)</h2>
-  <p class="lead">A model answering from its weights alone is taking a closed-book exam. Retrieval makes the exam open-book: the system finds relevant text first and places it in the context window, and the model answers with that text in front of it.</p>
+  <p class="lead">A model answering from its weights alone is taking a closed-book exam. Retrieval makes the exam open-book: the system finds relevant text first and places it in the context window, the stretch of text a model can see at once. The model then answers with that text in front of it.</p>
   <p>The full name is retrieval-augmented generation, or RAG. Web search inside a chat product is the same idea with a search engine doing the finding.</p>
   <p>To find relevant text, every stored passage is turned into a vector, and so is the question. The passages whose vectors point most nearly the same way as the question’s are retrieved. That closeness is measured by cosine similarity, which is 1 for the same direction and 0 for unrelated ones.</p>
 <figure class="fig" data-fig="Retrieval by cosine similarity" data-try>

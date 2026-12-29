@@ -1,28 +1,43 @@
 # What is Artificial Intelligence?
 
-An interactive, single-page guide to how AI and large language models work, starting from one artificial neuron and ending with the tools and harnesses that put models to work. Every idea has a 3D figure you can rotate and play with, and most of the figures run the real calculation in your browser: a small network trains, a tokenizer learns its merges, a gradient vanishes layer by layer.
+An interactive, single-page guide to how AI and large language models work, starting from one artificial neuron and ending with how finished models are used, tested and kept safe. Every idea has a 3D figure you can rotate and play with, and most of the figures run the real calculation in your browser: a small network trains, a tokenizer learns its merges, a gradient vanishes layer by layer.
 
 **Read it at [whatisai.dev](https://whatisai.dev/).** You can also open `index.html` in any browser: it is one self-contained file with no install and no server.
 
 ## What it covers
 
-Each chapter is written at three depths. **101** is the core idea and is always visible. **201** opens the working detail. **301** covers the theory and the arguments researchers are still having, with the papers linked.
+Each chapter is written at three depths. **101** is the core idea and is always visible. **201** opens the working detail. **301** covers the theory and the arguments researchers are still having, with the papers linked. A short quiz closes each chapter, and it is marked in your browser and stored nowhere else.
+
+**How networks learn**
 
 1. A neuron is a small function
-2. Where the idea came from (a timeline from 1936 to today)
-3. Gradient descent (rolling downhill)
-4. Backpropagation
-5. Convolutional networks (how machines learned to see)
-6. Tokenization (how text becomes pieces)
-7. Training a language model
-8. Words as vectors, and attention
-9. Attention heads (many questions at once)
-10. Reinforcement learning
-11. Skills and harnesses
-12. Retrieval (giving a model something to read)
-13. Interpretability (looking inside a model)
+2. Gradient descent (rolling downhill)
+3. Backpropagation
+4. Convolutional networks (how machines learned to see)
+5. Diffusion (how machines learned to draw)
 
-Before the chapters there is a plain-language overview of what AI and an LLM are, how a model is made and how the pieces fit together. After them come two appendices: the people behind the timeline, and a glossary.
+**How language models work**
+
+6. Tokenization (how text becomes pieces)
+7. Words as vectors, and attention
+8. Attention heads (many questions at once)
+9. The Transformer (the whole stack, put together)
+10. Training a language model
+
+**After the base model**
+
+11. Reinforcement learning
+12. Reasoning models (thinking before answering)
+13. Retrieval (giving a model something to read)
+14. Skills and harnesses
+
+**Judging a finished model**
+
+15. Evaluation (how to tell whether a model is any good)
+16. Interpretability (looking inside a model)
+17. Safety and alignment (getting a model to do what we mean)
+
+Before the chapters there is a plain-language overview: what AI and an LLM are, how a model is made, where the idea came from (a timeline from 1936 to 2025), what it costs in computing and electricity, and how the pieces fit together. After them come two appendices: the people behind the timeline, and a glossary.
 
 ## Working on it
 
@@ -39,11 +54,11 @@ npm run serve                     # preview at http://localhost:4173, with /api 
 
 The page is built from small files in `src/` that are joined in the order given by `src/manifest.json`. There is no framework and no bundler. Edit the files in `src/`, run the build, and commit `src/` and `index.html` together.
 
-- `src/css/` the colour tokens and type (`base.css`), shared component rules (`components.css`) and the page design (`redesign.css`)
+- `src/css/` the color tokens and type (`base.css`), shared component rules (`components.css`) and the page design (`redesign.css`)
 - `src/sections/` one file per section of the page
 - `src/js/engine/` the small 3D engine, drawn on a plain 2D canvas
 - `src/js/figures/` one file per interactive figure
-- `src/js/data/` the timeline, the people and the glossary
+- `src/js/data/` the timeline, the people, the glossary and the quiz questions
 - `src/js/ui/` the contents menu, the notes drawer, the chapter navigation and the 101/201/301 switches
 - `public/` the share card and icons that are served beside the page
 - `docs/` how the project is organized, the writing rules, the fact-check log and the roadmap

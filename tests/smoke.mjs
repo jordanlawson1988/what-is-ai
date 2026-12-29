@@ -3,6 +3,7 @@
 // and the chapter list, contents menu and page falling out of step with each other.
 //   npm test            (needs: npm install, then npx playwright install chromium)
 //   PAGE_URL=https://... node tests/smoke.mjs    runs the same checks against a deployed copy
+//   SIZE=phone node tests/smoke.mjs    one size only, so both can run side by side
 import { chromium } from 'playwright';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -10,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const page_url = process.env.PAGE_URL || pathToFileURL(join(root, 'index.html')).href;
-const sizes = [['phone', 390, 844], ['desktop', 1280, 900]];
+const sizes = [['phone', 390, 844], ['desktop', 1280, 900]].filter(([name]) => !process.env.SIZE || name === process.env.SIZE);
 const failures = [];
 const fail = (size, msg) => failures.push(`[${size}] ${msg}`);
 
@@ -43,7 +44,7 @@ for (const [size, width, height] of sizes) {
   });
   if (facts.deadLinks.length) fail(size, `links with no target: ${[...new Set(facts.deadLinks)].join(', ')}`);
   if (facts.chapters.join() !== facts.chaptersInPageOrder.join()) fail(size, `the path lists chapters as ${facts.chapters.join(' ')} but the page has them as ${facts.chaptersInPageOrder.join(' ')}`);
-  for (const [id, n] of facts.tiersPerChapter) if (id !== 'history' && n !== 2) fail(size, `chapter "${id}" has ${n} depth blocks, expected a 201 and a 301`);
+  for (const [id, n] of facts.tiersPerChapter) if (n !== 2) fail(size, `chapter "${id}" has ${n} depth blocks, expected a 201 and a 301`);
   if (facts.closedTiers) fail(size, `${facts.closedTiers} depth blocks did not open from the path switch`);
 
   // The tab title, description and share card agree with the page, and the files the head points at exist.
@@ -121,6 +122,45 @@ for (const [size, width, height] of sizes) {
     }, id);
   }
   await page.waitForTimeout(300);
+
+  // The next-word demo has no canvas: typing changes its guesses, and adding a word makes the text longer.
+  await page.fill('#nwt-text', 'the model');
+  const guesses = await page.$$eval('#what-is-llm .nw-row', (rows) => rows.map((r) => r.textContent));
+  await page.fill('#nwt-text', 'gradient');
+  const others = await page.$$eval('#what-is-llm .nw-row', (rows) => rows.map((r) => r.textContent));
+  if (!guesses.length || guesses.join() === others.join()) fail(size, 'the next-word demo gives the same guesses for different text');
+  await page.click('#nwt-add');
+  if ((await page.inputValue('#nwt-text')).trim().split(/\s+/).length !== 2) fail(size, 'the next-word demo did not add one word');
+
+  // The guessing game: trying the keys in turn finishes the sentence and scores both players.
+  await page.click('#gg-new');
+  const game = await page.evaluate(() => {
+    for (let i = 0; i < 1200 && document.querySelector('#gg-sent .now'); i++) document.querySelector('#gg-kb [data-c][aria-disabled="false"]').click();
+    return { stuck: !!document.querySelector('#gg-sent .now'), score: document.getElementById('gg-score').textContent };
+  });
+  if (game.stuck) fail(size, 'the guessing game never finished its sentence');
+  if ((game.score.match(/\d+\.\d/g) || []).length !== 2) fail(size, `the guessing game finished with the score "${game.score}"`);
+
+  // Every chapter ends with a quiz in which each question has exactly one right answer, and finishing it is recorded on the path.
+  const quizzes = await page.evaluate((ids) => ids.map((id) => {
+    const qs = Array.from(document.querySelectorAll(`#${id} .quiz .quiz-q`));
+    qs.forEach((q) => q.querySelector('.quiz-opt').click());
+    return { id, n: qs.length, bad: qs.filter((q) => q.querySelectorAll('.is-right').length !== 1 || !q.querySelector('.quiz-why').textContent).length };
+  }), facts.chapters);
+  // Each guess-first box takes a guess and then reveals exactly one right answer.
+  const badGuess = await page.$$eval('.guess', (gs) => gs.filter((g) => {
+    g.querySelector('.quiz-opt').click();
+    g.querySelector(':scope > .btn').click();
+    return g.querySelectorAll('.is-right').length !== 1;
+  }).map((g) => g.closest('.sec').id));
+  if (badGuess.length) fail(size, `guess boxes that did not reveal one right answer: ${badGuess.join(', ')}`);
+  const numbered = await page.$$eval('.path .ch-card', (as) => as.filter((a) => /^\d+$/.test(a.querySelector('.badge').textContent)).map((a) => a.getAttribute('href').slice(1)));
+  for (const q of quizzes) {
+    if (numbered.includes(q.id) && q.n < 2) fail(size, `chapter "${q.id}" has ${q.n} quiz questions`);
+    if (q.bad) fail(size, `chapter "${q.id}" has ${q.bad} quiz question(s) without one marked answer and a reason`);
+  }
+  const counted = await page.textContent('#path .quiz-count');
+  if (!counted.startsWith(`${numbered.length} of ${numbered.length} `)) fail(size, `after every quiz the path reads "${counted}"`);
 
   // Opened from a file there is no API, so the community notes tab and drawer are not rendered. A served copy shows the tab.
   const notesShown = !!(await page.$('#nt-tab') || await page.$('#nt-drawer'));
