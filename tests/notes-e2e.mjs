@@ -1,5 +1,6 @@
 // Browser test of the community notes drawer, run against the local server (real /api, in-memory Postgres).
 //   node tests/notes-e2e.mjs
+//   SIZE=phone node tests/notes-e2e.mjs    one size only, so both can run side by side
 import { chromium } from 'playwright';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -7,7 +8,7 @@ import { startServer } from '../scripts/dev-server.mjs';
 import { SECTION_IDS } from '../api/_lib/vocab.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const sizes = [['phone', 390, 844], ['desktop', 1280, 900]];
+const sizes = [['phone', 390, 844], ['desktop', 1280, 900]].filter(([name]) => !process.env.SIZE || name === process.env.SIZE);
 const MOD = 'dev-mod-token';
 const XSS = '<img src=x onerror="window.__xss=1">';
 const failures = [];

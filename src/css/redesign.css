@@ -42,7 +42,7 @@ a:hover{color:#9be3f2}
 .btn.go{background:var(--blue);color:var(--blue-ink);font-weight:700}
 .btn.go:hover{color:var(--blue-ink)}
 .btn[aria-pressed="true"]{background:var(--chalk);color:var(--bg)}
-.btn:disabled,.btn:disabled:hover,.btn:disabled:active{opacity:.4;cursor:default;transform:none;box-shadow:5px 5px 0 0 var(--ink)}
+.btn:disabled,.btn:disabled:hover,.btn:disabled:active,.btn[aria-disabled="true"],.btn[aria-disabled="true"]:hover,.btn[aria-disabled="true"]:active{opacity:.4;cursor:default;transform:none;box-shadow:5px 5px 0 0 var(--ink)}
 a.btn{text-decoration:none}
 
 /* cards: raised slab shadow */
@@ -217,7 +217,6 @@ main > .sec > h3,main > .sec > .sub{margin-top:22px}
 .st-card h3{font:800 22px/1.15 var(--ui);letter-spacing:-.015em;margin-bottom:10px}
 .st-card a.btn{display:inline-flex}
 .parts dt{font:600 1.05rem/1.4 var(--body);color:var(--blue)}
-.nw-text{padding:20px 18px 6px;font:400 1.3rem/1.45 var(--display)}
 .facts th{font:500 12px/1.3 var(--mono);letter-spacing:.06em}
 .debate dt{font:600 1.04rem/1.35 var(--body);color:var(--yellow);margin-top:18px}
 .tl{margin:10px 0 0;background:var(--stage);border:2px solid var(--edge);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 0 var(--slab)}
