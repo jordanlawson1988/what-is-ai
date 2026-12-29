@@ -1,0 +1,42 @@
+/* ---------- check yourself and guess first (ui/quiz.js) ---------- */
+.quiz,.guess{display:flex;flex-direction:column;gap:16px;min-width:0}
+main > .sec > .quiz{max-width:880px;margin-top:20px}
+main > .sec > .guess{max-width:880px}
+.quiz > .sub{margin:0}
+.quiz-q,.guess{border:2px solid var(--chalk);border-radius:12px;background:var(--panel);box-shadow:5px 5px 0 0 var(--ink);padding:18px 20px}
+.quiz-q{display:flex;flex-direction:column;gap:14px;min-width:0}
+.guess{margin:18px 0 4px;gap:14px}
+.guess > .label{align-self:flex-start;padding:2px 8px;border:1.5px solid var(--yellow);border-radius:5px;font-size:11px;letter-spacing:.1em;color:var(--yellow)}
+.quiz .quiz-ask,.guess .quiz-ask{margin:0;font:600 17px/1.4 var(--body);color:var(--text)}
+.quiz-opts{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--text);font:400 16px/1.4 var(--body);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.quiz-opt:hover{border-color:var(--chalk)}
+.quiz-opt[aria-disabled="true"]{cursor:default}
+.quiz-opt[aria-disabled="true"]:hover:not([aria-pressed="true"]):not(.is-right){border-color:var(--edge)}
+.quiz-t{flex:1 1 14rem;min-width:0}
+.quiz-mark{flex:none;margin-left:auto;padding:2px 8px;border:1.5px solid currentColor;border-radius:5px;font:600 12px/1.4 var(--mono);letter-spacing:.04em}
+/* blue: the choice made; green and red: the verdict, always beside a word */
+.quiz-opt[aria-pressed="true"],.quiz-opt[aria-pressed="true"]:hover{border-color:var(--blue);background:var(--analogy-bg);box-shadow:4px 4px 0 0 var(--blue-deep)}
+.quiz-opt[aria-pressed="true"] .quiz-mark{color:var(--blue)}
+.quiz-opt.is-right,.quiz-opt.is-right:hover{border-color:var(--green)}
+.quiz-opt.is-right .quiz-mark{color:var(--green)}
+.quiz-opt.is-wrong,.quiz-opt.is-wrong:hover{border-color:var(--red)}
+.quiz-opt.is-wrong .quiz-mark{color:var(--red)}
+.quiz-opt.is-wrong[aria-pressed="true"]{box-shadow:4px 4px 0 0 var(--ink)}
+/* empty live regions stay in the page so their first message is announced; the margin takes back the gap */
+.quiz-why:empty,.guess-out:empty{margin-top:-14px}
+.quiz-why p,.guess-out p{margin:0;font-size:16px;color:var(--body-2)}
+.guess > .btn{align-self:flex-start}
+.quiz-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.quiz-foot p,.quiz .quiz-was{margin:0}
+.quiz-tally{font:600 15px/1.4 var(--mono)}
+.quiz-tally:empty{margin-right:-18px}
+.quiz-was{font-size:15px;color:var(--muted)}
+.quiz .btn[hidden],.guess .btn[hidden]{display:none}
+.quiz-done{margin-left:auto;padding:1px 7px;border:1.5px solid var(--green);border-radius:5px;color:var(--green);font:600 12px/1.5 var(--mono);letter-spacing:.04em}
+.path-head .quiz-count{flex-basis:100%;max-width:none;margin:-8px 0 0;font:500 13px/1.4 var(--mono);letter-spacing:.04em;color:var(--green)}
+@media (max-width:600px){.quiz-q,.guess{padding:14px}.quiz-t{flex-basis:100%}.guess > .btn,.quiz-foot .btn{align-self:stretch;width:100%}}
+
+/* sliders whose labels are too long to sit beside the control */
+.sliders.sliders-stack{grid-template-columns:minmax(0,1fr) 3.4rem}
+.sliders-stack label{grid-column:1/-1}

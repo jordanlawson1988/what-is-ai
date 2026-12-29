@@ -14,6 +14,9 @@
     ['Tokenizer','The program that cuts text into tokens before the model sees it. Its vocabulary is fixed before training starts.'],
     ['Byte-pair encoding, BPE','The usual way to build a tokenizer: keep merging the most frequent pair of neighboring symbols until the vocabulary is the size you want.'],
     ['Attention head','One of several attention calculations that run side by side in a layer, each with its own weights.'],
+    ['Diffusion model','A model that generates images, sound or video by starting from random noise and removing a little of it at each step.'],
+    ['Latent space','A compressed version of the data that a model works in. Most image generators remove noise there and unpack the picture at the end.'],
+    ['Multimodal','Able to take in or produce more than one kind of data, such as text, images and audio.'],
     ['Convolution','Sliding one small grid of weights, a kernel, across an image and recording how strongly each spot matches.']]],
    ['Training',[
     ['Training','Any process that changes the weights. Pre-training and post-training are both training.'],
@@ -28,9 +31,11 @@
     ['Post-training','Everything done to a model after pre-training to make it useful and safe: fine-tuning, RLHF and other reinforcement learning.'],
     ['Reinforcement learning, or RL','Learning by trial and reward. The system tries something, gets a score, and shifts toward what scored well.'],
     ['RLHF','Reinforcement learning from human feedback. People compare answers, a reward model learns their preferences, and the language model is tuned to score well on that learned reward.'],
+    ['Distillation','Training a small model to imitate a larger one, so that much of the ability fits in something cheaper to run.'],
     ['Compute','Computing power, usually counted in graphics chips or the hours they run. Often the scarcest ingredient in training.'],
     ['GPU','Graphics processing unit. A chip built to do many small calculations at once, which is exactly what neural networks need.'],
     ['Evals and benchmarks','An eval is any systematic test of a model. A benchmark is a fixed public test set that lets models be compared.'],
+    ['Contamination','Test questions, or close copies of them, appearing in the training data. It makes a model look better than it is.'],
     ['Double descent','The finding that error on unseen data can fall a second time once a model is large enough to fit its training data exactly.']]],
    ['Using it',[
     ['Inference','Running a finished model to get an output. The weights do not change. Every chat message you send is inference.'],
@@ -39,6 +44,9 @@
     ['Temperature','A number that divides the model’s scores before they become probabilities. Below 1 makes the output more predictable, above 1 more varied.'],
     ['In-context learning','A model adapting to examples or instructions placed in its context window, with no change to its weights.'],
     ['Hallucination','A fluent but false statement. It comes partly from how pre-training works, since rare facts are hard to learn, and partly from training and testing that reward a confident guess over saying “I don’t know”.'],
+    ['Chain of thought','Working that a model writes out before its final answer. It helps with problems that take several steps.'],
+    ['Reasoning model','A model trained, mostly by reinforcement learning on checkable answers, to write a long chain of thought before it replies.'],
+    ['Test-time compute','Computing spent while answering, by thinking longer or trying several times, as opposed to computing spent on training.'],
     ['Tool use','The model asking the software around it to do something it cannot do alone, such as run a search or read a file.'],
     ['Agent','A model that works in a loop: it chooses a step, uses a tool, reads the result and decides what to do next.'],
     ['Harness','The software around the model that makes an agent possible. It assembles the context, runs the tools and feeds results back.'],
@@ -50,7 +58,14 @@
    ['Looking inside',[
     ['Mechanistic interpretability','Reverse-engineering what a trained network\u2019s internal parts compute.'],
     ['Superposition','A network storing more concepts than it has neurons by giving each one a direction that overlaps with the others.'],
-    ['Sparse autoencoder','A second network trained to rewrite a model\u2019s activations as a longer list of features, few of which are active at once.']]]
+    ['Sparse autoencoder','A second network trained to rewrite a model\u2019s activations as a longer list of features, few of which are active at once.']]],
+   ['Safety',[
+    ['Alignment','The work of getting a system to pursue what its makers and users intend, instead of something that only looks like it.'],
+    ['Reward hacking, or specification gaming','Scoring well by the letter of the reward while missing its purpose.'],
+    ['Sycophancy','A model\u2019s habit of agreeing with the person it is talking to, learned from people preferring answers that agree with them.'],
+    ['Red teaming','Attacking a system on purpose, before release, to find what it can be made to do.'],
+    ['Jailbreak','A prompt that gets a model to do something it was trained to refuse.'],
+    ['Prompt injection','Instructions hidden in a web page, email or file that an AI system reads and then follows as if its user had written them.']]]
   ];
   G.forEach(function(g){var h=document.createElement('h3');h.textContent=g[0];root.appendChild(h);var dl=document.createElement('dl');
     g[1].forEach(function(t){var d=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=t[0];dd.textContent=t[1];d.appendChild(dt);d.appendChild(dd);dl.appendChild(d);});root.appendChild(dl);});

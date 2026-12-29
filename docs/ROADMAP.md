@@ -9,12 +9,10 @@
 
 ## Content ideas
 
-- **Evaluation and benchmarks**: how models are measured, contamination, why scores saturate.
-- **Diffusion and image generation**: the other large family of generative models.
-- **Embeddings in depth**: how they are trained, and what distance means.
-- **Safety and alignment**: what the field worries about and what is being done, with the same points-and-counterpoints treatment.
-- **Cost and energy of inference**: tokens per second, price per million tokens, what a data center draws.
-- **A reader's quiz at the end of each chapter**, checked in the browser.
+- **Speech and music**: how the diffusion and next-token ideas carry over to sound. The page covers pictures and text only.
+- **What AI is doing to work and school**: the measured effects so far. It needs its own research pass, because the studies are recent and disagree.
+- **Robotics and self-driving**: where learned models meet the physical world.
+- **Learning from sentences, larger**: the skip-gram figure in chapter 7 uses 75 sentences. A few thousand would show analogies.
 
 ## Larger figure upgrades
 
