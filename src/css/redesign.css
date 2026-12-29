@@ -84,8 +84,6 @@ button.card{font:inherit;text-align:left;cursor:pointer;width:100%}
 .hero h1{margin:0;font-size:clamp(44px,9.4vw,88px);text-wrap:balance}
 @media (min-width:1000px){.hero h1{font-size:clamp(56px,5.6vw,80px)}}
 .hero .lead{margin:0;max-width:34em;font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:var(--text)}
-.hero .lead strong{font-weight:600;color:var(--blue)}
-.hero-sub{margin:0;max-width:36em;color:var(--muted)}
 .routes{display:flex;flex-wrap:wrap;gap:14px 12px;padding-top:6px;align-items:center}
 .routes .btn{min-height:48px}
 .routes .more{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;color:var(--muted);font-size:15px}
