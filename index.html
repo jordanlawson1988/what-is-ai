@@ -598,8 +598,8 @@ main > .sec > .guess{max-width:880px}
   <div class="hero-text">
     <p class="project">This is an open source education project by Jordan Lawson. <a href="https://github.com/jordanlawson1988/what-is-ai" target="_blank" rel="noopener">View it on GitHub</a></p>
     <h1>What is artificial intelligence?</h1>
-    <p class="lead">Standard computer applications you are used to are written by people using multiple software languages (C++, SQL, Rust, Python, HTML, Go, etc). AI is not the same. With AI, engineers design the network and the training recipe, and a learning process sets billions of numbers, called <strong>weights</strong>. Nobody types those in. The model learns them by reading a huge amount of text and practicing guessing the next word, which is the “Pre-trained” in GPT (Generative Pre-trained Transformer). When you send an AI a prompt, your words run through those weights and the model writes its answer one piece at a time. That’s the output you receive on the receiving end of an AI Prompt.</p>
-    <p class="hero-sub">Start with one artificial neuron. End with the harnesses that put today’s models to work.</p>
+    <p class="lead">An AI like ChatGPT starts as billions of random numbers called <strong>weights</strong>, learns mostly by guessing the next word, and ends up with abilities its own makers are still working to understand.</p>
+    <p class="hero-sub">Start with one artificial neuron. End with how today’s models are used, tested and made safer.</p>
     <div class="routes">
       <a class="btn go" href="#what-is-ai" data-route="new">Start from zero →</a>
       <a class="btn" href="#neuron" data-route="learn">How models learn</a>
@@ -2031,7 +2031,7 @@ repeat:
 .nt-tab[hidden]{display:none}
 .nt-tab .nt-tab-n{writing-mode:horizontal-tb;font:600 .78rem/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--bg);background:var(--blue);border-radius:9px;min-width:20px;padding:4px 6px;text-align:center}
 .nt-tab .nt-tab-n:empty{display:none}
-.nt-tab.nt-away{visibility:hidden}
+.nt-tab.nt-away,.nt-tab.nt-yield{visibility:hidden}
 @media (max-width:600px){.nt-tab{top:auto;transform:none;right:16px;bottom:80px;writing-mode:horizontal-tb;border:2px solid var(--chalk);border-radius:8px;padding:11px 14px;min-height:44px;box-shadow:3px 3px 0 0 var(--ink)}}
 .nt{position:fixed;top:0;right:0;bottom:0;z-index:50;width:min(440px,100vw);height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--panel);color:var(--text);border-left:1px solid var(--blue);box-shadow:-10px 0 30px rgba(0,0,0,.45);font-size:.95rem;line-height:1.5;transform:translateX(0);transition:transform .22s ease}
 .nt[inert]{transform:translateX(104%);visibility:hidden;box-shadow:none;transition:transform .22s ease,visibility 0s .22s}
@@ -4236,6 +4236,14 @@ var openNotes=null;
   /* Opened from a file there is no API, so the feature is not rendered at all. */
   if(!/^https?:$/.test(location.protocol)||!window.fetch){tab.remove();dr.remove();return;}
   tab.hidden=false;
+  /* The tab floats over the page. While it would sit on one of the opening buttons it steps aside. */
+  var ways=document.querySelector('.routes'),due=false;
+  function yieldTab(){
+    due=false;var t=tab.getBoundingClientRect();
+    tab.classList.toggle('nt-yield',[].some.call(ways.children,function(a){var r=a.getBoundingClientRect();return t.left<r.right&&t.right>r.left&&t.top+6<r.bottom&&t.bottom-6>r.top;}));
+  }
+  function askYield(){if(!due){due=true;requestAnimationFrame(yieldTab);}}
+  if(ways){addEventListener('scroll',askYield,{passive:true});addEventListener('resize',askYield);askYield();}
   function $(id){return document.getElementById(id);}
   function h(tag,cls,txt){var x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x;}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return '';}
